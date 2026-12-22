@@ -215,5 +215,5 @@ Como hemos visto, el algoritmo es el núcleo de cualquier solución informática
 3. **Diseño**: fases (análisis, diseño, codificación, prueba, documentación) · estrategias: descendente, ascendente, divide y vencerás, voraces, dinámica, backtracking.
 4. **Técnicas**: lenguaje natural · pseudocódigo · ordinograma ISO 5807 · N-S 1973 (obliga a estructurar) · tablas de decisión · Jackson, Warnier, UML actividad.
 5. **Eficiencia**: correcto + eficiente · O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ) · 1.000 estudiantes: 1.000 vs 10 comparaciones.
-6. **Aula**: 0485 Programación DAM/DAW · reto «aplicación de notas», fase de diseño · tres técnicas + PSeInt · dosier · rúbrica y coevaluación · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
+6. **Aula**: 0485 Programación DAM/DAW · reto «aplicación de notas», fase de diseño · tres técnicas + PSeInt · dosier · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: núcleo de la solución · I: temas 1 y 15 → 24 → 25 → 65 · N: pensar antes de programar.
