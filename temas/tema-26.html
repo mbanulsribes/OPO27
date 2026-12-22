@@ -6,39 +6,81 @@ Librerías</h1>
 <p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
 <strong>M-D-R-L</strong> («Mi Diario Recuerda Lucía»): Módulos, Diseño
 de funciones, Recursividad, Librerías.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 <h2 id="índice">Índice</h2>
-<ol type="1">
-<li>Introducción</li>
-<li>Programación modular: concepto y criterios</li>
-<li>Diseño de funciones</li>
-<li>Recursividad</li>
-<li>Librerías</li>
-<li>Aplicación en el aula</li>
-<li>Conclusión</li>
-<li>Bibliografía, webgrafía y normativa</li>
-</ol>
+<ul>
+<li>1. Introducción
+<ul>
+<li>1.1. Importancia del tema</li>
+<li>1.2. El viaje del dato</li>
+<li>1.3. Secciones del tema</li>
+</ul></li>
+<li>2. Programación modular: concepto y criterios
+<ul>
+<li>2.1. Concepto de módulo</li>
+<li>2.2. Criterios de calidad: cohesión y acoplamiento</li>
+<li>2.3. Los módulos en los lenguajes actuales</li>
+</ul></li>
+<li>3. Diseño de funciones
+<ul>
+<li>3.1. Reglas de diseño</li>
+<li>3.2. Sobrecarga y parámetros variables</li>
+</ul></li>
+<li>4. Recursividad
+<ul>
+<li>4.1. Concepto: caso base y caso recursivo</li>
+<li>4.2. Recursividad y pila de llamadas</li>
+<li>4.3. Tipos de recursividad</li>
+<li>4.4. Recursividad frente a iteración</li>
+<li>4.5. Aplicaciones</li>
+</ul></li>
+<li>5. Librerías
+<ul>
+<li>5.1. Concepto y tipos de librerías</li>
+<li>5.2. Librerías, frameworks y API</li>
+<li>5.3. Buenas prácticas</li>
+</ul></li>
+<li>6. Aplicación en el aula
+<ul>
+<li>6.1. Marco normativo y módulos</li>
+<li>6.2. Situación de aprendizaje: «El instituto necesita una aplicación
+de notas»</li>
+<li>6.3. Evaluación e inclusión</li>
+</ul></li>
+<li>7. Conclusión
+<ul>
+<li>7.1. Fundamental: síntesis</li>
+<li>7.2. Interrelación con otros temas</li>
+<li>7.3. Nuestro alumnado</li>
+</ul></li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
 <h2 id="1-introducción">1. Introducción</h2>
-<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
-datos son el activo más valioso de cualquier organización, también de un
-centro educativo. Las aplicaciones que gestionan esos datos tienen miles
-de líneas y las desarrollan equipos enteros. Nadie puede tener todo el
-programa en la cabeza, así que hay que dividirlo en piezas
-independientes: módulos.</p>
-<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
-cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
-inicia un viaje por el sistema informático del instituto hasta llegar al
-móvil de su familia. Seguimos en el aula de programación. Con la
-programación estructurada (tema 25) ya sabemos validar el 8 y calcular
-la media; ahora la aplicación crece y se reparte en módulos: uno para
-las notas, otro para los informes y otro para las notificaciones, que
-además usan librerías ya hechas para generar el PDF del boletín o enviar
-el aviso al móvil.</p>
-<p><strong>[S]</strong> Para ello, el tema se estructura en los
-siguientes apartados: el concepto y los criterios de la programación
-modular; el diseño de funciones; la recursividad; las librerías; y, por
-último, su aplicación en el aula.</p>
+<h3 id="11-importancia-del-tema">1.1. Importancia del tema</h3>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Las
+aplicaciones que gestionan esos datos tienen miles de líneas y las
+desarrollan equipos enteros. Nadie puede tener todo el programa en la
+cabeza, así que hay que dividirlo en piezas independientes: módulos.</p>
+<h3 id="12-el-viaje-del-dato">1.2. El viaje del dato</h3>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Seguimos en el aula de programación. Con la programación estructurada
+(tema 25) ya sabemos validar el 8 y calcular la media; ahora la
+aplicación crece y se reparte en módulos: uno para las notas, otro para
+los informes y otro para las notificaciones, que además usan librerías
+ya hechas para generar el PDF del boletín o enviar el aviso al
+móvil.</p>
+<h3 id="13-secciones-del-tema">1.3. Secciones del tema</h3>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto y los criterios de la programación modular; el diseño de
+funciones; la recursividad; las librerías; y, por último, su aplicación
+en el aula.</p>
 <h2 id="2-programación-modular-concepto-y-criterios">2. Programación
 modular: concepto y criterios</h2>
+<h3 id="21-concepto-de-módulo">2.1. Concepto de módulo</h3>
 <p>La <strong>programación modular</strong> divide un programa en
 <strong>módulos</strong>: unidades con una función concreta, que se
 pueden diseñar, programar, probar y mantener por separado, y que se
@@ -51,6 +93,8 @@ cómo se le llama).</li>
 <li><strong>Implementación</strong>: cómo lo hace, oculta al resto
 (<strong>ocultación de información</strong>, Parnas, 1972).</li>
 </ul>
+<h3 id="22-criterios-de-calidad-cohesión-y-acoplamiento">2.2. Criterios
+de calidad: cohesión y acoplamiento</h3>
 <p>Criterios de calidad:</p>
 <table>
 <thead>
@@ -87,6 +131,8 @@ parámetros)</td>
 </table>
 <p>Ventajas: trabajo en equipo en paralelo, pruebas unitarias de cada
 módulo (tema 30), mantenimiento localizado y reutilización.</p>
+<h3 id="23-los-módulos-en-los-lenguajes-actuales">2.3. Los módulos en
+los lenguajes actuales</h3>
 <p>En los lenguajes actuales el módulo toma forma de
 <strong>paquete</strong> y <strong>clase</strong> en Java (y desde Java
 9, el <strong>sistema de módulos</strong> con
@@ -94,6 +140,7 @@ módulo (tema 30), mantenimiento localizado y reutilización.</p>
 <strong>paquete</strong> en Python o de <strong>módulos ES</strong>
 (<code>import</code>/<code>export</code>) en JavaScript.</p>
 <h2 id="3-diseño-de-funciones">3. Diseño de funciones</h2>
+<h3 id="31-reglas-de-diseño">3.1. Reglas de diseño</h3>
 <p>Una buena función (tema 25) en un programa modular cumple estas
 reglas:</p>
 <ol type="1">
@@ -125,10 +172,14 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> suma <span class="op">+=</span> n<span class="op">;</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="32-sobrecarga-y-parámetros-variables">3.2. Sobrecarga y
+parámetros variables</h3>
 <p>Otros conceptos: <strong>sobrecarga</strong> (varias funciones con el
 mismo nombre y distintos parámetros) y <strong>parámetros
 variables</strong> (<code>double... notas</code>).</p>
 <h2 id="4-recursividad">4. Recursividad</h2>
+<h3 id="41-concepto-caso-base-y-caso-recursivo">4.1. Concepto: caso base
+y caso recursivo</h3>
 <p>Una función es <strong>recursiva</strong> cuando se llama a sí misma
 para resolver una versión más pequeña del mismo problema. Necesita:</p>
 <ul>
@@ -142,14 +193,19 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>n <span class="op">&lt;=</span> <span class="dv">1</span><span class="op">)</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span>          <span class="co">// caso base</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> <span class="fu">factorial</span><span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">);</span>   <span class="co">// caso recursivo</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="42-recursividad-y-pila-de-llamadas">4.2. Recursividad y pila de
+llamadas</h3>
 <p>Cada llamada ocupa un marco en la <strong>pila de llamadas</strong>;
 si no se alcanza el caso base, se produce un desbordamiento de pila
 (<code>StackOverflowError</code>).</p>
+<h3 id="43-tipos-de-recursividad">4.3. Tipos de recursividad</h3>
 <p>Tipos: <strong>directa</strong> (se llama a sí misma) e
 <strong>indirecta</strong> (A llama a B y B a A);
 <strong>lineal</strong> (una llamada) y <strong>múltiple</strong>
 (varias, como Fibonacci); <strong>de cola</strong> (la llamada es lo
 último que se hace; algunos compiladores la optimizan).</p>
+<h3 id="44-recursividad-frente-a-iteración">4.4. Recursividad frente a
+iteración</h3>
 <table>
 <thead>
 <tr class="header">
@@ -176,6 +232,7 @@ si no se alcanza el caso base, se produce un desbordamiento de pila
 </tr>
 </tbody>
 </table>
+<h3 id="45-aplicaciones">4.5. Aplicaciones</h3>
 <p>Aplicaciones: recorrido de árboles y grafos (tema 12), algoritmos
 <em>divide y vencerás</em> como la búsqueda binaria, <em>quicksort</em>
 y <em>mergesort</em> (tema 23), <em>backtracking</em> y estructuras de
@@ -185,6 +242,8 @@ calculados para evitar repetirlos.</p>
 grupos del instituto (centro → ciclo → curso → grupo) para calcular la
 media de cada nivel.</p>
 <h2 id="5-librerías">5. Librerías</h2>
+<h3 id="51-concepto-y-tipos-de-librerías">5.1. Concepto y tipos de
+librerías</h3>
 <p>Una <strong>librería</strong> (biblioteca) es un conjunto de módulos
 ya programados y probados que se pueden reutilizar en otros
 programas.</p>
@@ -203,22 +262,30 @@ la biblioteca estándar de Python.</li>
 dependencias</strong> como Maven o Gradle (Java), pip (Python) o npm
 (JavaScript), que descargan la versión indicada y sus dependencias.</li>
 </ul>
+<h3 id="52-librerías-frameworks-y-api">5.2. Librerías, frameworks y
+API</h3>
 <p>Una <strong>librería</strong> se llama desde nuestro código; un
 <strong>framework</strong> llama a nuestro código (inversión del
 control), como Spring o Angular. Una <strong>API</strong> es la interfaz
 pública que ofrece cualquiera de ellos.</p>
+<h3 id="53-buenas-prácticas">5.3. Buenas prácticas</h3>
 <p>Buenas prácticas: fijar versiones, revisar licencias (GPL, MIT,
 Apache) y vigilar las vulnerabilidades de las dependencias.</p>
 <p>En la aplicación de notas: Apache PDFBox o iText para generar el
 boletín en PDF, y una librería de notificaciones para avisar al móvil de
 la familia, todas declaradas en el <code>pom.xml</code> de Maven.</p>
 <h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<h3 id="61-marco-normativo-y-módulos">6.1. Marco normativo y
+módulos</h3>
 <p>Estos contenidos se trabajan en el módulo <strong>0485
 Programación</strong> de DAM y DAW (programación modular, subprogramas,
 recursividad y uso de librerías) y en <strong>0487 Entornos de
 Desarrollo</strong> (gestión de dependencias con Maven o Gradle).</p>
-<p><strong>Situación de aprendizaje: «El instituto necesita una
-aplicación de notas»</strong> (versión modular).</p>
+<h3
+id="62-situación-de-aprendizaje-el-instituto-necesita-una-aplicación-de-notas">6.2.
+Situación de aprendizaje: «El instituto necesita una aplicación de
+notas»</h3>
+<p><em>Versión modular.</em></p>
 <ul>
 <li><strong>Reto</strong>: el programa de consola del tema 25 se
 reorganiza en paquetes (<code>notas</code>, <code>informes</code>,
@@ -230,31 +297,41 @@ la media por niveles; se integran los módulos y se gestiona la
 dependencia con Maven.</li>
 <li><strong>Producto final</strong>: el proyecto en un repositorio Git
 con su documentación Javadoc y un boletín en PDF generado.</li>
+</ul>
+<h3 id="63-evaluación-e-inclusión">6.3. Evaluación e inclusión</h3>
+<ul>
 <li><strong>Evaluación</strong>: rúbrica sobre cohesión y acoplamiento,
 calidad de las funciones, recursividad correcta e integración;
 coevaluación entre parejas.</li>
-<li><strong>Atención a la diversidad</strong>: interfaces ya escritas
-para quien lo necesite; ampliación con memoización o con una segunda
-librería.</li>
+<li><strong>Inclusión educativa</strong>: interfaces ya escritas para
+quien lo necesite; ampliación con memoización o con una segunda
+librería. Se aplican los principios del Diseño Universal para el
+Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión
+del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="7-conclusión">7. Conclusión</h2>
-<p><strong>[F]</strong> Como hemos visto, la programación modular divide
-el programa en piezas con alta cohesión y bajo acoplamiento, se apoya en
-funciones bien diseñadas, en la recursividad para los problemas que se
-definen a sí mismos y en librerías para no reinventar lo que ya
-existe.</p>
-<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
-la nota de Lucía llega aquí desde la programación estructurada (tema
-25); los módulos dan paso a las clases y objetos (tema 27), la
-recursividad recorre las estructuras dinámicas (tema 12), las librerías
-las gestionan las herramientas de desarrollo (tema 29) y cada módulo se
-prueba por separado (tema 30) antes de que el boletín viaje por la
-red.</p>
-<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
-dominar estos contenidos es una competencia clave para su empleabilidad
-en un sector en constante evolución, como se trabaja en los módulos de
-Programación y Entornos de Desarrollo de DAM y DAW, porque en la empresa
-nunca programarán solos: trabajarán en módulos de un proyecto común.</p>
+<h3 id="71-fundamental-síntesis">7.1. Fundamental: síntesis</h3>
+<p>Como hemos visto, la programación modular divide el programa en
+piezas con alta cohesión y bajo acoplamiento, se apoya en funciones bien
+diseñadas, en la recursividad para los problemas que se definen a sí
+mismos y en librerías para no reinventar lo que ya existe.</p>
+<h3 id="72-interrelación-con-otros-temas">7.2. Interrelación con otros
+temas</h3>
+<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
+llega aquí desde la programación estructurada (tema 25); los módulos dan
+paso a las clases y objetos (tema 27), la recursividad recorre las
+estructuras dinámicas (tema 12), las librerías las gestionan las
+herramientas de desarrollo (tema 29) y cada módulo se prueba por
+separado (tema 30) antes de que el boletín viaje por la red.</p>
+<h3 id="73-nuestro-alumnado">7.3. Nuestro alumnado</h3>
+<p>Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de Programación y
+Entornos de Desarrollo de DAM y DAW, porque en la empresa nunca
+programarán solos: trabajarán en módulos de un proyecto común. Como
+reflexión personal, trabajar por módulos en el aula reproduce la forma
+real de trabajar de los equipos de desarrollo y fomenta la cooperación y
+la responsabilidad compartida.</p>
 <h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -266,8 +343,13 @@ McGraw-Hill.</li>
 <li>Cormen, T. H. y otros. <em>Introduction to Algorithms</em>. MIT
 Press.</li>
 <li>Documentación oficial de Java (Oracle) y de Apache Maven.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
 <li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
 Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
 <li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
 Comunitat Valenciana.</li>
 </ul>

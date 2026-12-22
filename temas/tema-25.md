@@ -2,34 +2,65 @@
 
 **Parada 3 · Aula de programación** · Sigla del índice: **S-S-I-F** («Sin Saber Inglés Funciona»): Secuencia, Selección, Iteración, Funciones.
 
+*Truco: «Lucía» es solo para recordar la historia; en el examen escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).*
+
 [← Todos los temas](../) · [Descargar en PDF](pdf/tema-25.pdf)
 
 ## Índice
 
-1. Introducción
-2. Origen y principios de la programación estructurada
-3. Estructuras básicas de control
-4. Funciones y procedimientos
-5. Ventajas, limitaciones y situación actual
-6. Aplicación en el aula
-7. Conclusión
-8. Bibliografía, webgrafía y normativa
+- 1\. Introducción
+    - 1.1. Importancia del tema
+    - 1.2. El viaje del dato
+    - 1.3. Secciones del tema
+- 2\. Origen y principios de la programación estructurada
+    - 2.1. Origen: la crisis del software
+    - 2.2. Principios
+- 3\. Estructuras básicas de control
+    - 3.1. Secuencia
+    - 3.2. Selección (alternativa)
+    - 3.3. Iteración (repetitiva)
+- 4\. Funciones y procedimientos
+    - 4.1. Funciones y procedimientos
+    - 4.2. Parámetros, paso de argumentos y ámbito
+- 5\. Ventajas, limitaciones y situación actual
+    - 5.1. Ventajas
+    - 5.2. Limitaciones
+    - 5.3. Situación actual
+- 6\. Aplicación en el aula
+    - 6.1. Marco normativo y módulos
+    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+    - 6.3. Evaluación e inclusión
+- 7\. Conclusión
+    - 7.1. Fundamental: síntesis
+    - 7.2. Interrelación con otros temas
+    - 7.3. Nuestro alumnado
+- 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
 
-**[I]** Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. El software que maneja esos datos tiene que ser fiable y fácil de mantener, y eso empieza por cómo se organiza el código. La programación estructurada fue la primera gran respuesta a ese problema y sigue siendo la base de todo lo que se programa hoy.
+### 1.1. Importancia del tema
 
-**[E]** Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. Seguimos en el aula de programación: el algoritmo que valida el 8 (tema 23) ya tiene lenguaje (tema 24) y ahora hay que escribirlo con orden. Comprobar que la nota está entre 0 y 10 es una selección; recorrer todas las notas de la clase es una iteración; calcular la media es una función.
+Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. El software que maneja esos datos tiene que ser fiable y fácil de mantener, y eso empieza por cómo se organiza el código. La programación estructurada fue la primera gran respuesta a ese problema y sigue siendo la base de todo lo que se programa hoy.
 
-**[S]** Para ello, el tema se estructura en los siguientes apartados: el origen y los principios de la programación estructurada; las estructuras básicas de control; las funciones y procedimientos; sus ventajas y su situación actual; y, por último, su aplicación en el aula.
+### 1.2. El viaje del dato
+
+Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. Seguimos en el aula de programación: el algoritmo que valida el 8 (tema 23) ya tiene lenguaje (tema 24) y ahora hay que escribirlo con orden. Comprobar que la nota está entre 0 y 10 es una selección; recorrer todas las notas de la clase es una iteración; calcular la media es una función.
+
+### 1.3. Secciones del tema
+
+Para ello, el tema se estructura en los siguientes apartados: el origen y los principios de la programación estructurada; las estructuras básicas de control; las funciones y procedimientos; sus ventajas y su situación actual; y, por último, su aplicación en el aula.
 
 ## 2. Origen y principios de la programación estructurada
+
+### 2.1. Origen: la crisis del software
 
 En los años sesenta los programas se escribían con saltos incondicionales (`GOTO`), lo que producía un código enmarañado, difícil de leer y de corregir: el llamado **código espagueti**. Es la época de la «crisis del software».
 
 - **Teorema de la estructura (Böhm y Jacopini, 1966)**: todo programa propio, con una sola entrada y una sola salida, puede escribirse usando solo tres estructuras de control: **secuencia, selección e iteración**.
 - **Dijkstra (1968)**, en su carta *Go To Statement Considered Harmful*, defendió eliminar el `GOTO`.
 - **Wirth** creó Pascal (1970) como lenguaje para enseñar estos principios.
+
+### 2.2. Principios
 
 Principios:
 
@@ -92,6 +123,8 @@ Conceptos asociados: **contador**, **acumulador**, **centinela** (valor que marc
 
 ## 4. Funciones y procedimientos
 
+### 4.1. Funciones y procedimientos
+
 Un **subprograma** es un bloque de código con nombre que resuelve una parte del problema y puede llamarse desde otros puntos del programa. Es la herramienta del diseño descendente.
 
 | | Función | Procedimiento |
@@ -112,6 +145,8 @@ static void mostrarBoletin(String alumna, double nota) {   // procedimiento
 }
 ```
 
+### 4.2. Parámetros, paso de argumentos y ámbito
+
 Elementos clave:
 
 - **Parámetros formales** (en la definición) y **argumentos** o parámetros reales (en la llamada).
@@ -121,31 +156,49 @@ Elementos clave:
 
 ## 5. Ventajas, limitaciones y situación actual
 
+### 5.1. Ventajas
+
 **Ventajas**: programas más legibles, fáciles de probar (tema 30) y de mantener; reparto del trabajo en equipo; reutilización de subprogramas.
 
+### 5.2. Limitaciones
+
 **Limitaciones**: en programas muy grandes, los datos y las funciones quedan separados y cuesta controlar quién modifica cada dato. De ahí nacen la programación modular (tema 26) y la orientada a objetos (tema 27).
+
+### 5.3. Situación actual
 
 **Hoy**: las estructuras de control siguen dentro de cada método de Java, Python o JavaScript. Toda la programación actual es estructurada «por dentro».
 
 ## 6. Aplicación en el aula
 
+### 6.1. Marco normativo y módulos
+
 Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, en los resultados de aprendizaje relativos a la estructura de un programa, el uso de estructuras de control y la programación con subprogramas.
 
-**Situación de aprendizaje: «El instituto necesita una aplicación de notas»** (versión de consola).
+### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+
+*Versión de consola.*
 
 - **Reto**: programar en Java un menú que permita introducir las notas de un grupo, validarlas, calcular media, máxima y mínima y mostrar el número de aprobados.
 - **Desarrollo**: primero, diseño descendente en papel; después, cada opción del menú como un subprograma; por último, pruebas con notas límite (0, 5, 10, −1, 11).
 - **Producto final**: el programa funcionando y su diagrama de estructura.
+### 6.3. Evaluación e inclusión
+
 - **Evaluación**: rúbrica sobre uso correcto de las estructuras, división en funciones, nombres significativos y pruebas; autoevaluación con lista de cotejo.
-- **Atención a la diversidad**: esqueleto del programa con huecos; ampliación con estadísticas por evaluación.
+- **Inclusión educativa**: esqueleto del programa con huecos; ampliación con estadísticas por evaluación. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
 
 ## 7. Conclusión
 
-**[F]** Como hemos visto, la programación estructurada demuestra que cualquier programa puede construirse con secuencia, selección e iteración, organizado en funciones y procedimientos mediante diseño descendente.
+### 7.1. Fundamental: síntesis
 
-**[I]** Este tema no puede entenderse de forma aislada: la nota de Lucía llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24); se organiza en módulos y librerías (tema 26), se encapsula en objetos (tema 27), se apoya en estructuras de datos (temas 11 y 12) y se prueba antes de viajar por la red (tema 30).
+Como hemos visto, la programación estructurada demuestra que cualquier programa puede construirse con secuencia, selección e iteración, organizado en funciones y procedimientos mediante diseño descendente.
 
-**[N]** Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque es la primera forma de pensar como programadores.
+### 7.2. Interrelación con otros temas
+
+Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24); se organiza en módulos y librerías (tema 26), se encapsula en objetos (tema 27), se apoya en estructuras de datos (temas 11 y 12) y se prueba antes de viajar por la red (tema 30).
+
+### 7.3. Nuestro alumnado
+
+Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque es la primera forma de pensar como profesionales del desarrollo. Como reflexión personal, las tres estructuras básicas son el mejor punto de partida para cualquier persona que empieza a programar, porque le dan seguridad antes de abordar paradigmas más complejos.
 
 ## 8. Bibliografía, webgrafía y normativa
 
@@ -154,7 +207,9 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 - Wirth, N. *Algoritmos + estructuras de datos = programas*. Ediciones del Castillo.
 - Joyanes Aguilar, L. *Fundamentos de programación*. McGraw-Hill.
 - Documentación oficial de Java (Oracle): *The Java Tutorials*, sección de control de flujo.
+- Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.
+- Decreto 104/2018, de equidad e inclusión en el sistema educativo valenciano, y Orden 20/2019, de organización de la respuesta educativa para la inclusión.
 - RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la Comunitat Valenciana.
 
 ## Esquema para memorizar

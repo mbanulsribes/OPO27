@@ -2,33 +2,51 @@
 
 **Parada 3 · Aula de programación** · Sigla del índice: **T-E-H-P** («Todo Está Hecho, Probado»): Traductores, Etapas, Herramientas, Prueba y depuración.
 
-[← Todos los temas](../) · [Descargar en PDF](pdf/tema-29.pdf)
+*Truco: «Lucía» es solo para recordar la historia; en el examen escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).*
 
-*Índice y estructura de tu tema; contenido reescrito con el molde común.*
+[← Todos los temas](../) · [Descargar en PDF](pdf/tema-29.pdf)
 
 ## Índice
 
-1. Introducción
-2. Traductores
-    1. Concepto de traductor
-    2. Tipos: compiladores, intérpretes, máquinas virtuales, preprocesadores, intérpretes de comandos, ensambladores, transpiladores y enlazadores
-    3. Etapas de traducción: análisis, síntesis y tabla de símbolos
-    4. Herramientas de traducción
-3. Prueba de programas
-    1. Tipos de pruebas
-    2. Herramientas para pruebas
-    3. Depuradores
-4. Aplicación en el aula
-5. Conclusión
-6. Bibliografía, webgrafía y normativa
+- 1\. Introducción
+    - 1.1. Importancia del tema
+    - 1.2. El viaje del dato
+    - 1.3. Secciones del tema
+- 2\. Traductores
+    - 2.1. Concepto de traductor
+    - 2.2. Tipos de traductores
+    - 2.3. Etapas de traducción
+        - 2.3.1. Análisis (parte frontal)
+        - 2.3.2. Síntesis (parte final)
+        - 2.3.3. Tabla de símbolos
+    - 2.4. Herramientas de traducción
+- 3\. Prueba de programas
+    - 3.1. Tipos de pruebas
+    - 3.2. Herramientas para pruebas
+    - 3.3. Depuradores
+- 4\. Aplicación en el aula
+    - 4.1. Marco normativo y módulos
+    - 4.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+    - 4.3. Evaluación e inclusión
+- 5\. Conclusión
+    - 5.1. Fundamental: síntesis
+    - 5.2. Interrelación con otros temas
+    - 5.3. Nuestro alumnado
+- 6\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
 
-**[I]** Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Detrás de cada aplicación que los maneja hay un conjunto de herramientas que convierten el código en programas ejecutables y ayudan a encontrar sus errores. Sin ellas, programar a la escala actual sería imposible.
+### 1.1. Importancia del tema
 
-**[E]** Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, el código que valida y guarda el 8 está escrito en Java, un lenguaje que el procesador no entiende. El compilador lo traduce, la máquina virtual lo ejecuta y, cuando la media sale mal, el depurador permite detener el programa justo en la línea donde se suma el 8 y ver qué está pasando.
+Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Detrás de cada aplicación que los maneja hay un conjunto de herramientas que convierten el código en programas ejecutables y ayudan a encontrar sus errores. Sin ellas, programar a la escala actual sería imposible.
 
-**[S]** Para ello, el tema se estructura en los siguientes apartados: los traductores, sus tipos, etapas y herramientas; la prueba de programas y los depuradores; y, por último, su aplicación en el aula.
+### 1.2. El viaje del dato
+
+Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, el código que valida y guarda el 8 está escrito en Java, un lenguaje que el procesador no entiende. El compilador lo traduce, la máquina virtual lo ejecuta y, cuando la media sale mal, el depurador permite detener el programa justo en la línea donde se suma el 8 y ver qué está pasando.
+
+### 1.3. Secciones del tema
+
+Para ello, el tema se estructura en los siguientes apartados: los traductores, sus tipos, etapas y herramientas; la prueba de programas y los depuradores; y, por último, su aplicación en el aula.
 
 ## 2. Traductores
 
@@ -116,27 +134,39 @@ Un **depurador** (*debugger*) permite ejecutar un programa de forma controlada p
 
 Ejemplos: el depurador integrado en IntelliJ, Eclipse o VS Code; `gdb` para C y C++; `jdb` para Java; las herramientas de desarrollo del navegador para JavaScript. Se complementa con los **registros** (*logs*, por ejemplo con Log4j) y los **perfiladores**, que miden tiempo y memoria.
 
-En la aplicación de notas: un punto de ruptura en `calcularMedia()` muestra que la suma usa una variable `int` y pierde los decimales, y por eso la media de Lucía sale 7 en lugar de 7,5.
+En la aplicación de notas: un punto de ruptura en `calcularMedia()` muestra que la suma usa una variable `int` y pierde los decimales, y por eso la media de la alumna sale 7 en lugar de 7,5.
 
 ## 4. Aplicación en el aula
 
+### 4.1. Marco normativo y módulos
+
 Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DAM y DAW, en los resultados de aprendizaje sobre el reconocimiento de los elementos y herramientas que intervienen en el desarrollo de un programa, la evaluación de entornos integrados y la verificación del funcionamiento mediante pruebas y depuración, y en **0485 Programación**, que los aplica a diario.
 
-**Situación de aprendizaje: «El instituto necesita una aplicación de notas»** (herramientas).
+### 4.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+
+*Herramientas.*
 
 - **Reto**: el equipo recibe una versión de la aplicación con tres errores escondidos y tiene que encontrarlos y corregirlos usando solo las herramientas del entorno.
 - **Desarrollo**: compilar a mano con `javac` y `java` para ver el bytecode; comparar con un lenguaje interpretado; configurar el proyecto en un IDE con Maven; usar el depurador (puntos de ruptura condicionales, paso a paso, inspección) para localizar los errores; escribir una prueba JUnit para cada error corregido.
 - **Producto final**: un informe con capturas de la sesión de depuración, las pruebas que demuestran cada corrección y una comparativa de dos IDE.
+### 4.3. Evaluación e inclusión
+
 - **Evaluación**: rúbrica sobre el uso del depurador, la corrección de los errores, las pruebas añadidas y la comparativa; autoevaluación.
-- **Atención a la diversidad**: guía paso a paso del depurador para quien lo necesite; ampliación con un analizador léxico sencillo con ANTLR o con integración continua en GitHub Actions.
+- **Inclusión educativa**: guía paso a paso del depurador para quien lo necesite; ampliación con un analizador léxico sencillo con ANTLR o con integración continua en GitHub Actions. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
 
 ## 5. Conclusión
 
-**[F]** Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtuales y el resto) convierten el código en programas ejecutables siguiendo unas fases de análisis y síntesis, y las herramientas de prueba y los depuradores permiten encontrar y corregir sus errores.
+### 5.1. Fundamental: síntesis
 
-**[I]** Este tema no puede entenderse de forma aislada: la nota de Lucía llega aquí escrita en un lenguaje (tema 24), organizada en estructuras, módulos y clases (temas 11, 12, 25 a 27); se traduce al lenguaje máquina del procesador (tema 33), se prueba con las técnicas del tema 30 y, una vez libre de errores, viaja por la red hasta el móvil de su familia (tema 66).
+Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtuales y el resto) convierten el código en programas ejecutables siguiendo unas fases de análisis y síntesis, y las herramientas de prueba y los depuradores permiten encontrar y corregir sus errores.
 
-**[N]** Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque saber usar bien el IDE y el depurador es lo que distingue a un programador productivo.
+### 5.2. Interrelación con otros temas
+
+Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí escrita en un lenguaje (tema 24), organizada en estructuras, módulos y clases (temas 11, 12, 25 a 27); se traduce al lenguaje máquina del procesador (tema 33), se prueba con las técnicas del tema 30 y, una vez libre de errores, viaja por la red hasta el móvil de su familia (tema 66).
+
+### 5.3. Nuestro alumnado
+
+Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque saber usar bien el IDE y el depurador es lo que distingue a un perfil profesional productivo. Como reflexión personal, enseñar a depurar es enseñar a afrontar un error con método, una competencia útil mucho más allá de la programación.
 
 ## 6. Bibliografía, webgrafía y normativa
 
@@ -144,7 +174,9 @@ Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DA
 - Louden, K. C. *Construcción de compiladores: principios y práctica*. Thomson.
 - Myers, G. J. *The Art of Software Testing*. Wiley.
 - Documentación oficial de Java (Oracle), JUnit 5, Maven e IntelliJ IDEA.
+- Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.
+- Decreto 104/2018, de equidad e inclusión en el sistema educativo valenciano, y Orden 20/2019, de organización de la respuesta educativa para la inclusión.
 - RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la Comunitat Valenciana.
 
 ## Esquema para memorizar

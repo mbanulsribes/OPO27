@@ -2,34 +2,56 @@
 
 **Parada 3 · Aula de programación** · Sigla del índice: **C-R-L** («Clase, Relación, Lenguaje»), y para los cuatro pilares **A-E-H-P** («A Ella Hay que Premiarla»): Abstracción, Encapsulamiento, Herencia, Polimorfismo.
 
-[← Todos los temas](../) · [Descargar en PDF](pdf/tema-27.pdf)
+*Truco: «Lucía» es solo para recordar la historia; en el examen escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).*
 
-*Índice y estructura de tu tema; contenido reescrito con el molde común.*
+[← Todos los temas](../) · [Descargar en PDF](pdf/tema-27.pdf)
 
 ## Índice
 
-1. Introducción
-2. Características de clases y objetos
-    1. Clases y objetos
-    2. Elementos de clases y objetos
-    3. Visibilidad de los elementos
-    4. Encapsulamiento y ocultación
-3. Relaciones entre clases
-    1. Asociaciones: agregaciones y composiciones
-    2. Herencia: clases abstractas, interfaces, clases anónimas, delegados y expresiones lambda
-    3. Polimorfismo
-4. Lenguajes orientados a objetos: C++, Java, PHP, C#
-5. Aplicación en el aula
-6. Conclusión
-7. Bibliografía, webgrafía y normativa
+- 1\. Introducción
+    - 1.1. Importancia del tema
+    - 1.2. El viaje del dato
+    - 1.3. Secciones del tema
+- 2\. Características de clases y objetos
+    - 2.1. Clases y objetos
+    - 2.2. Elementos de clases y objetos
+    - 2.3. Visibilidad de los elementos
+    - 2.4. Encapsulamiento y ocultación
+- 3\. Relaciones entre clases
+    - 3.1. Asociaciones
+        - 3.1.1. Agregación y composición
+    - 3.2. Herencia
+        - 3.2.1. Clases abstractas
+        - 3.2.2. Interfaces
+        - 3.2.3. Clases anónimas
+        - 3.2.4. Delegados y expresiones lambda
+    - 3.3. Polimorfismo
+- 4\. Lenguajes orientados a objetos
+    - 4.1. Comparativa: C++, Java, PHP y C#
+    - 4.2. Otros lenguajes orientados a objetos
+- 5\. Aplicación en el aula
+    - 5.1. Marco normativo y módulos
+    - 5.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+    - 5.3. Evaluación e inclusión
+- 6\. Conclusión
+    - 6.1. Fundamental: síntesis
+    - 6.2. Interrelación con otros temas
+    - 6.3. Nuestro alumnado
+- 7\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
 
-**[I]** Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Las aplicaciones que los gestionan son cada vez más grandes y cambian constantemente, y la programación orientada a objetos (POO) es hoy el paradigma dominante para construirlas, porque modela el software como el mundo real: con objetos que tienen datos y comportamiento.
+### 1.1. Importancia del tema
 
-**[E]** Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, Lucía deja de ser una fila de una matriz (tema 11) y pasa a ser un objeto de la clase `Alumno`, con sus atributos (NIA, nombre, notas) y sus métodos (`calcularMedia()`, `ponerNota()`). La profesora es otro objeto, y el aviso a la familia puede ser un correo o una notificación al móvil gracias al polimorfismo.
+Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Las aplicaciones que los gestionan son cada vez más grandes y cambian constantemente, y la programación orientada a objetos (POO) es hoy el paradigma dominante para construirlas, porque modela el software como el mundo real: con objetos que tienen datos y comportamiento.
 
-**[S]** Para ello, el tema se estructura en los siguientes apartados: las características de clases y objetos; las relaciones entre clases, incluidas la herencia y el polimorfismo; los principales lenguajes orientados a objetos; y, por último, su aplicación en el aula.
+### 1.2. El viaje del dato
+
+Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, la alumna deja de ser una fila de una matriz (tema 11) y pasa a ser un objeto de la clase `Alumno`, con sus atributos (NIA, nombre, notas) y sus métodos (`calcularMedia()`, `ponerNota()`). La profesora es otro objeto, y el aviso a la familia puede ser un correo o una notificación al móvil gracias al polimorfismo.
+
+### 1.3. Secciones del tema
+
+Para ello, el tema se estructura en los siguientes apartados: las características de clases y objetos; las relaciones entre clases, incluidas la herencia y el polimorfismo; los principales lenguajes orientados a objetos; y, por último, su aplicación en el aula.
 
 ## 2. Características de clases y objetos
 
@@ -41,8 +63,8 @@ La POO surge con **Simula 67** (Dahl y Nygaard) y se consolida con **Smalltalk**
 - Un **objeto** es una **instancia** concreta de una clase, con un **estado** (valores de sus atributos), un **comportamiento** (sus métodos) y una **identidad** propia.
 
 ```java
-Alumno lucia = new Alumno(1234, "Lucía");   // objeto de la clase Alumno
-lucia.ponerNota("Programación", 8);
+Alumno alumna = new Alumno(1234, "Alumna 1");   // objeto de la clase Alumno
+alumna.ponerNota("Programación", 8);
 ```
 
 ### 2.2. Elementos de clases y objetos
@@ -79,15 +101,17 @@ public class Alumno {
 }
 ```
 
-Así nadie puede guardar un 11 a Lucía saltándose la validación. Junto a la **abstracción** (quedarse con lo esencial de cada entidad), la herencia y el polimorfismo, forma los **cuatro pilares de la POO**.
+Así nadie puede guardar un 11 a la alumna saltándose la validación. Junto a la **abstracción** (quedarse con lo esencial de cada entidad), la herencia y el polimorfismo, forma los **cuatro pilares de la POO**.
 
 ## 3. Relaciones entre clases
 
 ### 3.1. Asociaciones
 
-Una **asociación** es una relación estructural entre objetos de distintas clases, con una **multiplicidad** (1, 0..1, 1..\*, \*): un grupo tiene muchos alumnos; un alumno pertenece a un grupo.
+Una **asociación** es una relación estructural entre objetos de distintas clases, con una **multiplicidad** (1, 0..1, 1..\*, \*): un grupo tiene mucho alumnado matriculado; cada estudiante pertenece a un grupo.
 
-- **Agregación** («tiene un», débil): el todo contiene partes que pueden existir por separado. Un grupo agrega alumnos; si el grupo desaparece, los alumnos siguen existiendo. En UML, rombo blanco.
+#### 3.1.1. Agregación y composición
+
+- **Agregación** («tiene un», débil): el todo contiene partes que pueden existir por separado. Un grupo agrega estudiantes; si el grupo desaparece, el alumnado sigue existiendo. En UML, rombo blanco.
 - **Composición** («se compone de», fuerte): las partes no existen sin el todo y se crean y destruyen con él. Un boletín se compone de sus líneas de calificación. En UML, rombo negro.
 - **Dependencia**: una clase usa a otra de forma puntual, por ejemplo como parámetro.
 
@@ -106,7 +130,7 @@ public class Profesor extends Persona { private String departamento; }
 
 #### 3.2.1. Clases abstractas
 
-No se pueden instanciar; definen métodos **abstractos** (sin cuerpo) que las subclases deben implementar. `Persona` puede ser abstracta: no hay personas «genéricas» en el instituto, solo alumnos, profesores o familias.
+No se pueden instanciar; definen métodos **abstractos** (sin cuerpo) que las subclases deben implementar. `Persona` puede ser abstracta: no hay personas «genéricas» en el instituto, solo alumnado, profesorado o familias.
 
 #### 3.2.2. Interfaces
 
@@ -140,13 +164,15 @@ Capacidad de que un mismo mensaje produzca comportamientos distintos según el o
 ```java
 List<Notificador> canales = List.of(new NotificadorCorreo(), new NotificadorMovil());
 for (Notificador n : canales) {
-    n.enviar("familia de Lucía", "Nueva nota: 8 en Programación");   // cada uno a su manera
+    n.enviar("familia", "Nueva nota: 8 en Programación");   // cada uno a su manera
 }
 ```
 
 Los principios **SOLID** (Martin) y los **patrones de diseño** (Gamma y otros, 1994) recogen las buenas prácticas para usar estas relaciones.
 
 ## 4. Lenguajes orientados a objetos
+
+### 4.1. Comparativa: C++, Java, PHP y C#
 
 | Lenguaje | Año | Rasgos | Uso habitual |
 | --- | --- | --- | --- |
@@ -155,27 +181,41 @@ Los principios **SOLID** (Martin) y los **patrones de diseño** (Gamma y otros, 
 | **PHP** | 1995; POO completa desde PHP 5 | Interpretado, de servidor; clases, interfaces y *traits*; tipado cada vez más estricto | Desarrollo web en servidor (WordPress, Laravel) |
 | **C#** | 2000 (Microsoft) | Plataforma .NET; herencia simple + interfaces; propiedades, delegados, eventos, LINQ | Aplicaciones Windows, web con ASP.NET, videojuegos con Unity |
 
+### 4.2. Otros lenguajes orientados a objetos
+
 Otros: Smalltalk (POO pura), Python, Ruby, Kotlin, Swift y JavaScript (orientado a objetos basado en prototipos, con sintaxis de clases desde 2015). La clasificación general de los lenguajes está en el tema 24.
 
 ## 5. Aplicación en el aula
 
+### 5.1. Marco normativo y módulos
+
 Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (clases, objetos, herencia, polimorfismo, interfaces y colecciones), en **0487 Entornos de Desarrollo** (diagramas de clases UML) y se aplican en **0486 Acceso a Datos** y **0613 Desarrollo Web en Entorno Servidor**.
 
-**Situación de aprendizaje: «El instituto necesita una aplicación de notas»** (versión orientada a objetos).
+### 5.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
+
+*Versión orientada a objetos.*
 
 - **Reto**: diseñar y programar el modelo de clases de la aplicación: `Persona`, `Alumno`, `Profesor`, `Grupo`, `Modulo`, `Nota` y una interfaz `Notificador` con dos implementaciones (correo y móvil).
-- **Desarrollo**: diagrama de clases UML en equipo; implementación con encapsulamiento y validación; herencia desde `Persona`; agregación grupo-alumnos y composición boletín-líneas; polimorfismo para los avisos; ordenación con lambdas.
+- **Desarrollo**: diagrama de clases UML en equipo; implementación con encapsulamiento y validación; herencia desde `Persona`; agregación grupo-estudiantes y composición boletín-líneas; polimorfismo para los avisos; ordenación con lambdas.
 - **Producto final**: el diagrama UML, el código en un repositorio Git y una demostración del envío de avisos por los dos canales.
+### 5.3. Evaluación e inclusión
+
 - **Evaluación**: rúbrica sobre el diseño de clases, el uso correcto de visibilidad, herencia y polimorfismo, y la calidad del código; coevaluación de los diagramas.
-- **Atención a la diversidad**: diagrama de partida con algunas clases ya hechas; ampliación con un tercer canal de aviso o con el patrón Observador.
+- **Inclusión educativa**: diagrama de partida con algunas clases ya hechas; ampliación con un tercer canal de aviso o con el patrón Observador. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
 
 ## 6. Conclusión
 
-**[F]** Como hemos visto, la programación orientada a objetos organiza el software en clases y objetos que encapsulan datos y comportamiento, se relacionan por asociación, agregación, composición y herencia, y ganan flexibilidad con el polimorfismo; C++, Java, PHP y C# son sus lenguajes de referencia.
+### 6.1. Fundamental: síntesis
 
-**[I]** Este tema no puede entenderse de forma aislada: la nota de Lucía llega aquí desde la programación estructurada y modular (temas 25 y 26) y las estructuras de datos (temas 11 y 12); el modelo de clases se diseña con UML en la ingeniería del software (temas 50 y 52), se compila y depura con las herramientas del tema 29, se prueba (tema 30) y la clase `Notificador` la hace salir por la red hasta el móvil de su familia (tema 66).
+Como hemos visto, la programación orientada a objetos organiza el software en clases y objetos que encapsulan datos y comportamiento, se relacionan por asociación, agregación, composición y herencia, y ganan flexibilidad con el polimorfismo; C++, Java, PHP y C# son sus lenguajes de referencia.
 
-**[N]** Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque la POO es el paradigma que se encontrarán en casi cualquier empresa de desarrollo.
+### 6.2. Interrelación con otros temas
+
+Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí desde la programación estructurada y modular (temas 25 y 26) y las estructuras de datos (temas 11 y 12); el modelo de clases se diseña con UML en la ingeniería del software (temas 50 y 52), se compila y depura con las herramientas del tema 29, se prueba (tema 30) y la clase `Notificador` la hace salir por la red hasta el móvil de su familia (tema 66).
+
+### 6.3. Nuestro alumnado
+
+Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque la POO es el paradigma que se encontrarán en casi cualquier empresa de desarrollo. Como reflexión personal, modelar con objetos el propio instituto acerca la abstracción al alumnado, porque parte de una realidad que conoce y vive cada día.
 
 ## 7. Bibliografía, webgrafía y normativa
 
@@ -185,7 +225,9 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 - Martin, R. C. *Código limpio*. Anaya Multimedia.
 - Stroustrup, B. *The C++ Programming Language*. Addison-Wesley.
 - Documentación oficial de Java (Oracle), C# (Microsoft Learn) y PHP (php.net).
+- Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.
+- Decreto 104/2018, de equidad e inclusión en el sistema educativo valenciano, y Orden 20/2019, de organización de la respuesta educativa para la inclusión.
 - RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la Comunitat Valenciana.
 
 ## Esquema para memorizar
@@ -193,7 +235,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 1. **IES** · I: datos = activo; POO paradigma dominante · E: Lucía = objeto `Alumno`; avisos por correo o móvil = polimorfismo · S: C-R-L.
 2. **Clases y objetos**: Simula 67, Smalltalk · clase = molde, objeto = instancia (estado, comportamiento, identidad) · atributos de instancia y `static`, métodos, constructores, destructores, mensajes · visibilidad + # ~ − · encapsulamiento y ocultación → nadie pone un 11.
 3. **Pilares**: A-E-H-P (Abstracción, Encapsulamiento, Herencia, Polimorfismo).
-4. **Relaciones**: asociación y multiplicidad · agregación (rombo blanco, grupo-alumnos) · composición (rombo negro, boletín-líneas) · herencia simple y múltiple, override, super · abstractas · interfaces · anónimas · delegados y lambdas.
+4. **Relaciones**: asociación y multiplicidad · agregación (rombo blanco, grupo-estudiantes) · composición (rombo negro, boletín-líneas) · herencia simple y múltiple, override, super · abstractas · interfaces · anónimas · delegados y lambdas.
 5. **Polimorfismo**: inclusión con ligadura dinámica · sobrecarga · genericidad · SOLID y patrones.
 6. **Lenguajes**: C++ 85 (múltiple, memoria manual) · Java 95 (JVM, interfaces, lambdas) · PHP 5 (web, traits) · C# 2000 (.NET, delegados, LINQ).
 7. **Aula**: 0485, 0487 · modelo de clases UML de la aplicación + interfaz Notificador.

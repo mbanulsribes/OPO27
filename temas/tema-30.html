@@ -4,43 +4,87 @@ Prueba y documentación de programas. Técnicas</h1>
 <p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
 <strong>P-C-N-D</strong> («Probar Cada Nota Despacio»): Principios, Caja
 blanca y negra, Niveles, Documentación.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 <h2 id="índice">Índice</h2>
-<ol type="1">
-<li>Introducción</li>
-<li>La prueba del software: conceptos y principios</li>
-<li>Técnicas de diseño de casos de prueba</li>
-<li>Niveles y tipos de prueba</li>
-<li>Herramientas y automatización</li>
-<li>Documentación de programas</li>
-<li>Aplicación en el aula</li>
-<li>Conclusión</li>
-<li>Bibliografía, webgrafía y normativa</li>
-</ol>
+<ul>
+<li>1. Introducción
+<ul>
+<li>1.1. Importancia del tema</li>
+<li>1.2. El viaje del dato</li>
+<li>1.3. Secciones del tema</li>
+</ul></li>
+<li>2. La prueba del software: conceptos y principios
+<ul>
+<li>2.1. Concepto de prueba</li>
+<li>2.2. Conceptos básicos</li>
+<li>2.3. Principios de la prueba</li>
+</ul></li>
+<li>3. Técnicas de diseño de casos de prueba
+<ul>
+<li>3.1. Caja blanca (estructurales)</li>
+<li>3.2. Caja negra (funcionales)</li>
+<li>3.3. Caja gris</li>
+</ul></li>
+<li>4. Niveles y tipos de prueba
+<ul>
+<li>4.1. Niveles (modelo en V)</li>
+<li>4.2. Tipos</li>
+</ul></li>
+<li>5. Herramientas y automatización
+<ul>
+<li>5.1. Herramientas</li>
+<li>5.2. Desarrollo guiado por pruebas (TDD)</li>
+</ul></li>
+<li>6. Documentación de programas
+<ul>
+<li>6.1. Tipos de documentación</li>
+<li>6.2. Buenas prácticas y normas</li>
+</ul></li>
+<li>7. Aplicación en el aula
+<ul>
+<li>7.1. Marco normativo y módulos</li>
+<li>7.2. Situación de aprendizaje: «El instituto necesita una aplicación
+de notas»</li>
+<li>7.3. Evaluación e inclusión</li>
+</ul></li>
+<li>8. Conclusión
+<ul>
+<li>8.1. Fundamental: síntesis</li>
+<li>8.2. Interrelación con otros temas</li>
+<li>8.3. Nuestro alumnado</li>
+</ul></li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
 <h2 id="1-introducción">1. Introducción</h2>
-<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
-datos son el activo más valioso de cualquier organización, también de un
-centro educativo. Un error en el software que los maneja puede costar
-dinero, prestigio o, en un instituto, la nota de un alumno. Por eso
-probar y documentar no es un trámite final, sino una parte del
-desarrollo tan importante como programar.</p>
-<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
-cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
-inicia un viaje por el sistema informático del instituto hasta llegar al
-móvil de su familia. Antes de salir del aula de programación hay que
-asegurarse de que el código que valida y guarda el 8 funciona: ¿qué pasa
-si se teclea un 11, un −1 o «ocho»? ¿Y si la media sale 4,999? Y otra
-persona tiene que poder entender ese código el año que viene.</p>
-<p><strong>[S]</strong> Para ello, el tema se estructura en los
-siguientes apartados: los conceptos y principios de la prueba; las
-técnicas de diseño de casos; los niveles y tipos de prueba; las
-herramientas; la documentación; y, por último, su aplicación en el
-aula.</p>
+<h3 id="11-importancia-del-tema">1.1. Importancia del tema</h3>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Un
+error en el software que los maneja puede costar dinero, prestigio o, en
+un instituto, la nota de un alumno. Por eso probar y documentar no es un
+trámite final, sino una parte del desarrollo tan importante como
+programar.</p>
+<h3 id="12-el-viaje-del-dato">1.2. El viaje del dato</h3>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Antes de salir del aula de programación hay que asegurarse de que el
+código que valida y guarda el 8 funciona: ¿qué pasa si se teclea un 11,
+un −1 o «ocho»? ¿Y si la media sale 4,999? Y otra persona tiene que
+poder entender ese código el año que viene.</p>
+<h3 id="13-secciones-del-tema">1.3. Secciones del tema</h3>
+<p>Para ello, el tema se estructura en los siguientes apartados: los
+conceptos y principios de la prueba; las técnicas de diseño de casos;
+los niveles y tipos de prueba; las herramientas; la documentación; y,
+por último, su aplicación en el aula.</p>
 <h2 id="2-la-prueba-del-software-conceptos-y-principios">2. La prueba
 del software: conceptos y principios</h2>
+<h3 id="21-concepto-de-prueba">2.1. Concepto de prueba</h3>
 <p><strong>Probar</strong> es ejecutar un programa con la intención de
 encontrar errores (Myers). No sirve para demostrar que no los hay: «las
 pruebas pueden mostrar la presencia de errores, nunca su ausencia»
 (Dijkstra).</p>
+<h3 id="22-conceptos-básicos">2.2. Conceptos básicos</h3>
 <p>Conceptos:</p>
 <ul>
 <li><strong>Error</strong> (equivocación humana) →
@@ -53,6 +97,7 @@ y <strong>resultado esperado</strong>.</li>
 <li><strong>Depuración</strong>: localizar y corregir el defecto una vez
 detectado (tema 29).</li>
 </ul>
+<h3 id="23-principios-de-la-prueba">2.3. Principios de la prueba</h3>
 <p>Principios (ISTQB):</p>
 <ol type="1">
 <li>Las pruebas muestran la presencia de defectos.</li>
@@ -191,6 +236,7 @@ revisiones e inspecciones de código y el análisis estático.</li>
 </ul>
 <h2 id="5-herramientas-y-automatización">5. Herramientas y
 automatización</h2>
+<h3 id="51-herramientas">5.1. Herramientas</h3>
 <ul>
 <li><strong>Pruebas unitarias</strong>: JUnit 5 (Java), pytest (Python),
 Jest (JavaScript). Con <strong>Mockito</strong> se crean
@@ -203,6 +249,10 @@ Playwright.</li>
 <li><strong>Análisis estático</strong>: SonarQube, Checkstyle.</li>
 <li><strong>Integración continua</strong>: GitHub Actions o Jenkins
 ejecutan todas las pruebas en cada cambio.</li>
+</ul>
+<h3 id="52-desarrollo-guiado-por-pruebas-tdd">5.2. Desarrollo guiado por
+pruebas (TDD)</h3>
+<ul>
 <li><strong>Desarrollo guiado por pruebas (TDD)</strong>: primero se
 escribe la prueba que falla, después el código mínimo que la pasa y por
 último se refactoriza («rojo, verde, refactorizar»).</li>
@@ -218,6 +268,7 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">assertEquals</span><span class="op">(</span><span class="st">&quot;Aprobado&quot;</span><span class="op">,</span> Nota<span class="op">.</span><span class="fu">calificar</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <h2 id="6-documentación-de-programas">6. Documentación de programas</h2>
+<h3 id="61-tipos-de-documentación">6.1. Tipos de documentación</h3>
 <p>Documentar es explicar el programa para quien lo va a usar, mantener
 o ampliar.</p>
 <table>
@@ -251,6 +302,8 @@ instalación</td>
 </tr>
 </tbody>
 </table>
+<h3 id="62-buenas-prácticas-y-normas">6.2. Buenas prácticas y
+normas</h3>
 <p>Buenas prácticas:</p>
 <ul>
 <li>Comentar <strong>por qué</strong>, no <strong>qué</strong>: el
@@ -266,13 +319,18 @@ ninguna.</li>
 ISO/IEC/IEEE 26514 (documentación de usuario).</li>
 </ul>
 <h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<h3 id="71-marco-normativo-y-módulos">7.1. Marco normativo y
+módulos</h3>
 <p>Estos contenidos se trabajan en el módulo <strong>0487 Entornos de
 Desarrollo</strong> de DAM y DAW, en los resultados de aprendizaje sobre
 diseño y realización de pruebas, optimización y documentación del
 código, y en <strong>0485 Programación</strong>, que aplica pruebas y
 documentación a los programas del alumnado.</p>
-<p><strong>Situación de aprendizaje: «El instituto necesita una
-aplicación de notas»</strong> (calidad).</p>
+<h3
+id="72-situación-de-aprendizaje-el-instituto-necesita-una-aplicación-de-notas">7.2.
+Situación de aprendizaje: «El instituto necesita una aplicación de
+notas»</h3>
+<p><em>Calidad.</em></p>
 <ul>
 <li><strong>Reto</strong>: el equipo de pruebas recibe la aplicación de
 otro equipo y tiene que encontrar todos los errores posibles antes de
@@ -284,29 +342,40 @@ documentación Javadoc y manual de usuario.</li>
 <li><strong>Producto final</strong>: el plan y el informe de pruebas, el
 informe de cobertura, la documentación generada y un manual de usuario
 de una página.</li>
+</ul>
+<h3 id="73-evaluación-e-inclusión">7.3. Evaluación e inclusión</h3>
+<ul>
 <li><strong>Evaluación</strong>: rúbrica sobre calidad de los casos,
 cobertura alcanzada, claridad del informe y de la documentación;
 coevaluación entre equipos.</li>
-<li><strong>Atención a la diversidad</strong>: plantilla de tabla de
-casos y pruebas ya iniciadas; ampliación con TDD o integración continua
-en GitHub Actions.</li>
+<li><strong>Inclusión educativa</strong>: plantilla de tabla de casos y
+pruebas ya iniciadas; ampliación con TDD o integración continua en
+GitHub Actions. Se aplican los principios del Diseño Universal para el
+Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión
+del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="8-conclusión">8. Conclusión</h2>
-<p><strong>[F]</strong> Como hemos visto, probar es buscar errores con
-técnicas de caja blanca y caja negra, en todos los niveles del
-desarrollo y apoyados en herramientas automáticas, y documentar es hacer
-que el programa se pueda usar y mantener.</p>
-<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
-la nota de Lucía llega aquí tras el algoritmo, el lenguaje, la
-programación estructurada y modular y las estructuras de datos (temas 23
-a 26, 11 y 12); se apoya en las herramientas de desarrollo y depuración
-(tema 29), en la ingeniería del software y su calidad (temas 48 y 57), y
-solo cuando supera las pruebas sale del aula hacia la red (tema 66).</p>
-<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
-dominar estos contenidos es una competencia clave para su empleabilidad
-en un sector en constante evolución, como se trabaja en los módulos de
-Entornos de Desarrollo y Programación de DAM y DAW, porque en la empresa
-el código que no está probado ni documentado no se entrega.</p>
+<h3 id="81-fundamental-síntesis">8.1. Fundamental: síntesis</h3>
+<p>Como hemos visto, probar es buscar errores con técnicas de caja
+blanca y caja negra, en todos los niveles del desarrollo y apoyados en
+herramientas automáticas, y documentar es hacer que el programa se pueda
+usar y mantener.</p>
+<h3 id="82-interrelación-con-otros-temas">8.2. Interrelación con otros
+temas</h3>
+<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
+llega aquí tras el algoritmo, el lenguaje, la programación estructurada
+y modular y las estructuras de datos (temas 23 a 26, 11 y 12); se apoya
+en las herramientas de desarrollo y depuración (tema 29), en la
+ingeniería del software y su calidad (temas 48 y 57), y solo cuando
+supera las pruebas sale del aula hacia la red (tema 66).</p>
+<h3 id="83-nuestro-alumnado">8.3. Nuestro alumnado</h3>
+<p>Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de Entornos de
+Desarrollo y Programación de DAM y DAW, porque en la empresa el código
+que no está probado ni documentado no se entrega. Como reflexión
+personal, introducir las pruebas automáticas desde el primer curso crea
+el hábito de la calidad que hoy exige cualquier empresa del sector.</p>
 <h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -318,8 +387,13 @@ práctico</em>. McGraw-Hill.</li>
 <li>ISO/IEC/IEEE 29119 (pruebas del software) e ISO/IEC/IEEE 26514
 (documentación de usuario).</li>
 <li>Documentación oficial de JUnit 5, JaCoCo y Javadoc.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
 <li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
 Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
 <li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
 Comunitat Valenciana.</li>
 </ul>

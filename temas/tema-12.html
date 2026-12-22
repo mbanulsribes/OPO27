@@ -5,38 +5,79 @@ id="tema-12-organización-lógica-de-los-datos-estructuras-dinámicas">Tema
 <p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
 <strong>P-L-P-C-Á-G</strong> («Para Lucía, Paciencia: Con Ánimo Gana»):
 Punteros, Listas, Pilas, Colas, Árboles, Grafos.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 <h2 id="índice">Índice</h2>
-<ol type="1">
-<li>Introducción</li>
-<li>Estructuras dinámicas, memoria y punteros</li>
-<li>Estructuras lineales: listas, pilas y colas</li>
-<li>Estructuras no lineales: árboles y grafos</li>
-<li>Tablas hash y colecciones de los lenguajes actuales</li>
-<li>Aplicación en el aula</li>
-<li>Conclusión</li>
-<li>Bibliografía, webgrafía y normativa</li>
-</ol>
+<ul>
+<li>1. Introducción
+<ul>
+<li>1.1. Importancia del tema</li>
+<li>1.2. El viaje del dato</li>
+<li>1.3. Secciones del tema</li>
+</ul></li>
+<li>2. Estructuras dinámicas, memoria y punteros
+<ul>
+<li>2.1. Concepto y comparación con las estáticas</li>
+<li>2.2. Nodos, punteros y referencias</li>
+<li>2.3. Riesgos de la gestión de memoria</li>
+</ul></li>
+<li>3. Estructuras lineales: listas, pilas y colas
+<ul>
+<li>3.1. Listas enlazadas</li>
+<li>3.2. Pilas (LIFO)</li>
+<li>3.3. Colas (FIFO)</li>
+</ul></li>
+<li>4. Estructuras no lineales: árboles y grafos
+<ul>
+<li>4.1. Árboles</li>
+<li>4.2. Grafos</li>
+</ul></li>
+<li>5. Tablas hash y colecciones de los lenguajes actuales
+<ul>
+<li>5.1. Tablas hash</li>
+<li>5.2. El Java Collections Framework</li>
+</ul></li>
+<li>6. Aplicación en el aula
+<ul>
+<li>6.1. Marco normativo y módulos</li>
+<li>6.2. Situación de aprendizaje: «El instituto necesita una aplicación
+de notas»</li>
+<li>6.3. Evaluación e inclusión</li>
+</ul></li>
+<li>7. Conclusión
+<ul>
+<li>7.1. Fundamental: síntesis</li>
+<li>7.2. Interrelación con otros temas</li>
+<li>7.3. Nuestro alumnado</li>
+</ul></li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
 <h2 id="1-introducción">1. Introducción</h2>
-<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
-datos son el activo más valioso de cualquier organización, también de un
-centro educativo. Esos datos cambian sin parar: llegan alumnos nuevos,
-otros se dan de baja y las notas se añaden durante todo el curso. Una
-estructura de tamaño fijo no basta; hacen falta estructuras que crezcan
-y se reorganicen mientras el programa se ejecuta.</p>
-<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
-cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
-inicia un viaje por el sistema informático del instituto hasta llegar al
-móvil de su familia. En el aula de programación, el 8 se añade a la
-lista de notas de Lucía, que no tiene tamaño fijo; el aviso a la familia
-espera su turno en una cola de notificaciones; el instituto se organiza
-como un árbol (centro, ciclos, cursos, grupos) y la red por la que
-viajará el aviso es un grafo.</p>
-<p><strong>[S]</strong> Para ello, el tema se estructura en los
-siguientes apartados: el concepto de estructura dinámica y la gestión de
-memoria; las estructuras lineales; las no lineales; las tablas hash y
-las colecciones actuales; y, por último, su aplicación en el aula.</p>
+<h3 id="11-importancia-del-tema">1.1. Importancia del tema</h3>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Esos
+datos cambian sin parar: llegan nuevas matrículas, otras se dan de baja
+y las notas se añaden durante todo el curso. Una estructura de tamaño
+fijo no basta; hacen falta estructuras que crezcan y se reorganicen
+mientras el programa se ejecuta.</p>
+<h3 id="12-el-viaje-del-dato">1.2. El viaje del dato</h3>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En el aula de programación, el 8 se añade a la lista de notas de la
+alumna, que no tiene tamaño fijo; el aviso a la familia espera su turno
+en una cola de notificaciones; el instituto se organiza como un árbol
+(centro, ciclos, cursos, grupos) y la red por la que viajará el aviso es
+un grafo.</p>
+<h3 id="13-secciones-del-tema">1.3. Secciones del tema</h3>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto de estructura dinámica y la gestión de memoria; las estructuras
+lineales; las no lineales; las tablas hash y las colecciones actuales;
+y, por último, su aplicación en el aula.</p>
 <h2 id="2-estructuras-dinámicas-memoria-y-punteros">2. Estructuras
 dinámicas, memoria y punteros</h2>
+<h3 id="21-concepto-y-comparación-con-las-estáticas">2.1. Concepto y
+comparación con las estáticas</h3>
 <p>Una <strong>estructura dinámica</strong> reserva y libera memoria
 <strong>durante la ejecución</strong>, de modo que su tamaño se adapta a
 los datos. Frente a las estáticas (tema 11):</p>
@@ -76,6 +117,8 @@ los datos. Frente a las estáticas (tema 11):</p>
 </tr>
 </tbody>
 </table>
+<h3 id="22-nodos-punteros-y-referencias">2.2. Nodos, punteros y
+referencias</h3>
 <p>Se construyen con <strong>nodos</strong>: cada nodo guarda un dato y
 uno o varios <strong>enlaces</strong> a otros nodos.</p>
 <ul>
@@ -86,6 +129,10 @@ dirección de memoria. En C se gestiona de forma explícita
 <strong>referencias</strong> a objetos creados con <code>new</code> en
 el <strong>montón</strong> (<em>heap</em>), y el <strong>recolector de
 basura</strong> libera los que ya nadie referencia.</li>
+</ul>
+<h3 id="23-riesgos-de-la-gestión-de-memoria">2.3. Riesgos de la gestión
+de memoria</h3>
+<ul>
 <li>Riesgos de la gestión manual: <strong>fugas de memoria</strong> (no
 liberar), <strong>punteros colgantes</strong> (usar memoria ya liberada)
 y desreferenciar un puntero nulo.</li>
@@ -185,12 +232,15 @@ topológica.</li>
 </ul>
 <h2 id="5-tablas-hash-y-colecciones-de-los-lenguajes-actuales">5. Tablas
 hash y colecciones de los lenguajes actuales</h2>
+<h3 id="51-tablas-hash">5.1. Tablas hash</h3>
 <p>Una <strong>tabla hash</strong> guarda pares clave-valor y, mediante
 una <strong>función hash</strong>, calcula a partir de la clave la
 posición donde está el valor. El acceso es O(1) de media. Las
 <strong>colisiones</strong> (dos claves en la misma posición) se
 resuelven por <strong>encadenamiento</strong> o por
 <strong>direccionamiento abierto</strong>.</p>
+<h3 id="52-el-java-collections-framework">5.2. El Java Collections
+Framework</h3>
 <p>Hoy rara vez se programan estas estructuras desde cero: los lenguajes
 las ofrecen ya hechas. En Java, el <strong>Java Collections
 Framework</strong>:</p>
@@ -227,53 +277,69 @@ Framework</strong>:</p>
 </tbody>
 </table>
 <p>Saber cómo funcionan por dentro permite elegir la adecuada:
-<code>HashMap</code> para buscar a Lucía por su NIA en O(1),
+<code>HashMap</code> para buscar a la alumna por su NIA en O(1),
 <code>TreeMap</code> si se quiere el listado ordenado o
 <code>ArrayDeque</code> para la cola de avisos.</p>
 <h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<h3 id="61-marco-normativo-y-módulos">6.1. Marco normativo y
+módulos</h3>
 <p>Estos contenidos se trabajan en el módulo <strong>0485
 Programación</strong> de DAM y DAW, en el resultado de aprendizaje sobre
 el uso de colecciones y estructuras dinámicas, y en DAM se amplían en
 <strong>0486 Acceso a Datos</strong> y <strong>0490 Programación de
 Servicios y Procesos</strong> (colas y concurrencia).</p>
-<p><strong>Situación de aprendizaje: «El instituto necesita una
-aplicación de notas»</strong> (estructuras dinámicas).</p>
+<h3
+id="62-situación-de-aprendizaje-el-instituto-necesita-una-aplicación-de-notas">6.2.
+Situación de aprendizaje: «El instituto necesita una aplicación de
+notas»</h3>
+<p><em>Estructuras dinámicas.</em></p>
 <ul>
 <li><strong>Reto</strong>: sustituir la matriz fija del tema 11 por
-colecciones que crezcan: una lista de alumnos, un mapa NIA → alumno, una
-cola de avisos a las familias y un árbol con la organización del
-centro.</li>
+colecciones que crezcan: una lista del alumnado, un mapa NIA →
+expediente, una cola de avisos a las familias y un árbol con la
+organización del centro.</li>
 <li><strong>Desarrollo</strong>: primero se programa a mano una lista
 enlazada y una cola para entender los enlaces; después se pasa al
 Collections Framework; por último se recorre el árbol del centro con
 recursividad para calcular medias por nivel.</li>
 <li><strong>Producto final</strong>: la aplicación con altas y bajas de
-alumnos en tiempo de ejecución y una tabla que justifique la colección
+matrícula en tiempo de ejecución y una tabla que justifique la colección
 elegida para cada caso.</li>
+</ul>
+<h3 id="63-evaluación-e-inclusión">6.3. Evaluación e inclusión</h3>
+<ul>
 <li><strong>Evaluación</strong>: rúbrica sobre corrección de las
 operaciones, elección razonada de la estructura y eficiencia;
 coevaluación de la tabla de justificación.</li>
-<li><strong>Atención a la diversidad</strong>: diagramas de nodos y
-enlaces en papel antes de programar; ampliación con un grafo de las
-aulas y el camino mínimo de Dijkstra.</li>
+<li><strong>Inclusión educativa</strong>: diagramas de nodos y enlaces
+en papel antes de programar; ampliación con un grafo de las aulas y el
+camino mínimo de Dijkstra. Se aplican los principios del Diseño
+Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa
+para la inclusión del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="7-conclusión">7. Conclusión</h2>
-<p><strong>[F]</strong> Como hemos visto, las estructuras dinámicas
-reservan memoria al ejecutar y enlazan nodos para crecer sin límite
-fijo: listas, pilas y colas en lo lineal; árboles y grafos en lo
-jerárquico y en red; y tablas hash para el acceso inmediato.</p>
-<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
-la nota de Lucía pasa de las estructuras estáticas (tema 11) a las
-dinámicas; se recorren con algoritmos y recursividad (temas 23 y 26), se
-encapsulan en clases (tema 27), se apoyan en la gestión de memoria y de
-procesos del sistema operativo (temas 16 y 17) y el grafo de la red la
-lleva hasta el móvil de su familia (tema 66).</p>
-<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
-dominar estos contenidos es una competencia clave para su empleabilidad
-en un sector en constante evolución, como se trabaja en el módulo de
-Programación de DAM y DAW, porque en cada aplicación real tendrán que
-elegir la colección adecuada, y en las entrevistas técnicas se lo
-preguntarán.</p>
+<h3 id="71-fundamental-síntesis">7.1. Fundamental: síntesis</h3>
+<p>Como hemos visto, las estructuras dinámicas reservan memoria al
+ejecutar y enlazan nodos para crecer sin límite fijo: listas, pilas y
+colas en lo lineal; árboles y grafos en lo jerárquico y en red; y tablas
+hash para el acceso inmediato.</p>
+<h3 id="72-interrelación-con-otros-temas">7.2. Interrelación con otros
+temas</h3>
+<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
+pasa de las estructuras estáticas (tema 11) a las dinámicas; se recorren
+con algoritmos y recursividad (temas 23 y 26), se encapsulan en clases
+(tema 27), se apoyan en la gestión de memoria y de procesos del sistema
+operativo (temas 16 y 17) y el grafo de la red la lleva hasta el móvil
+de su familia (tema 66).</p>
+<h3 id="73-nuestro-alumnado">7.3. Nuestro alumnado</h3>
+<p>Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en el módulo de Programación de
+DAM y DAW, porque en cada aplicación real tendrán que elegir la
+colección adecuada, y en las entrevistas técnicas se lo preguntarán.
+Como reflexión personal, aunque las colecciones ya vienen hechas,
+programar una lista enlazada al menos una vez sigue siendo la mejor
+forma de entender qué ocurre por debajo y elegir con criterio.</p>
 <h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -287,8 +353,13 @@ Press.</li>
 Addison-Wesley.</li>
 <li>Documentación oficial de Java (Oracle): <em>Collections
 Framework</em>.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
 <li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
 Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
 <li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
 Comunitat Valenciana.</li>
 </ul>

@@ -4,38 +4,81 @@
 <p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
 <strong>E-C-T-T</strong> («En Clase Todo Tranquilo»): Evolución,
 Características, Tipos, Traducción.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 <h2 id="índice">Índice</h2>
-<ol type="1">
-<li>Introducción</li>
-<li>Concepto y evolución de los lenguajes de programación</li>
-<li>Características de un lenguaje</li>
-<li>Tipos de lenguajes</li>
-<li>Traducción y ejecución</li>
-<li>Aplicación en el aula</li>
-<li>Conclusión</li>
-<li>Bibliografía, webgrafía y normativa</li>
-</ol>
+<ul>
+<li>1. Introducción
+<ul>
+<li>1.1. Importancia del tema</li>
+<li>1.2. El viaje del dato</li>
+<li>1.3. Secciones del tema</li>
+</ul></li>
+<li>2. Concepto y evolución de los lenguajes de programación
+<ul>
+<li>2.1. Concepto: léxico, sintaxis y semántica</li>
+<li>2.2. Generaciones de lenguajes</li>
+<li>2.3. Hitos de la evolución</li>
+</ul></li>
+<li>3. Características de un lenguaje
+<ul>
+<li>3.1. Criterios generales</li>
+<li>3.2. Sistema de tipos</li>
+<li>3.3. Gestión de memoria y otros rasgos</li>
+</ul></li>
+<li>4. Tipos de lenguajes
+<ul>
+<li>4.1. Según su nivel de abstracción</li>
+<li>4.2. Según su paradigma</li>
+<li>4.3. Según su propósito</li>
+<li>4.4. Según su forma de ejecución</li>
+</ul></li>
+<li>5. Traducción y ejecución
+<ul>
+<li>5.1. Compilación, interpretación y máquina virtual</li>
+<li>5.2. Fases de la traducción</li>
+</ul></li>
+<li>6. Aplicación en el aula
+<ul>
+<li>6.1. Marco normativo y módulos</li>
+<li>6.2. Situación de aprendizaje: «El instituto necesita una aplicación
+de notas»</li>
+<li>6.3. Evaluación e inclusión</li>
+</ul></li>
+<li>7. Conclusión
+<ul>
+<li>7.1. Fundamental: síntesis</li>
+<li>7.2. Interrelación con otros temas</li>
+<li>7.3. Nuestro alumnado</li>
+</ul></li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
 <h2 id="1-introducción">1. Introducción</h2>
-<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
-datos son el activo más valioso de cualquier organización, también de un
-centro educativo. Para que un ordenador haga algo con esos datos hay que
-decírselo en un idioma que entienda: un lenguaje de programación. Hoy
-conviven cientos de ellos, y elegir el adecuado es una de las primeras
-decisiones de cualquier proyecto.</p>
-<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
-cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
-inicia un viaje por el sistema informático del instituto hasta llegar al
-móvil de su familia. En este tema seguimos en el aula de programación:
-el algoritmo que valida el 8 (tema 23) tiene que escribirse en un
-lenguaje. La aplicación de notas usa Java en el servidor, JavaScript en
-el navegador y SQL para hablar con la base de datos. ¿Por qué tantos
-lenguajes y en qué se diferencian?</p>
-<p><strong>[S]</strong> Para ello, el tema se estructura en los
-siguientes apartados: el concepto y la evolución de los lenguajes; sus
-características; su clasificación; los procesos de traducción y
-ejecución; y, por último, su aplicación en el aula.</p>
+<h3 id="11-importancia-del-tema">1.1. Importancia del tema</h3>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Para
+que un ordenador haga algo con esos datos hay que decírselo en un idioma
+que entienda: un lenguaje de programación. Hoy conviven cientos de
+ellos, y elegir el adecuado es una de las primeras decisiones de
+cualquier proyecto.</p>
+<h3 id="12-el-viaje-del-dato">1.2. El viaje del dato</h3>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En este tema seguimos en el aula de programación: el algoritmo que
+valida el 8 (tema 23) tiene que escribirse en un lenguaje. La aplicación
+de notas usa Java en el servidor, JavaScript en el navegador y SQL para
+hablar con la base de datos. ¿Por qué tantos lenguajes y en qué se
+diferencian?</p>
+<h3 id="13-secciones-del-tema">1.3. Secciones del tema</h3>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto y la evolución de los lenguajes; sus características; su
+clasificación; los procesos de traducción y ejecución; y, por último, su
+aplicación en el aula.</p>
 <h2 id="2-concepto-y-evolución-de-los-lenguajes-de-programación">2.
 Concepto y evolución de los lenguajes de programación</h2>
+<h3 id="21-concepto-léxico-sintaxis-y-semántica">2.1. Concepto: léxico,
+sintaxis y semántica</h3>
 <p>Un <strong>lenguaje de programación</strong> es un lenguaje formal,
 con un conjunto de símbolos y reglas, que permite expresar algoritmos de
 forma que una máquina pueda ejecutarlos. Se define por su:</p>
@@ -47,6 +90,8 @@ normalmente descritas con notación BNF.</li>
 <li><strong>Semántica</strong>: el significado de cada
 construcción.</li>
 </ul>
+<h3 id="22-generaciones-de-lenguajes">2.2. Generaciones de
+lenguajes</h3>
 <p>La evolución suele contarse por <strong>generaciones</strong>:</p>
 <table>
 <thead>
@@ -90,6 +135,7 @@ construcción.</li>
 </tr>
 </tbody>
 </table>
+<h3 id="23-hitos-de-la-evolución">2.3. Hitos de la evolución</h3>
 <p>Algunos hitos: Fortran (1957, cálculo científico), COBOL (1959,
 gestión), C (1972, sistemas), C++ (1985), Java (1995, «escribe una vez,
 ejecuta en cualquier lugar»), JavaScript (1995, web), Python (1991, hoy
@@ -97,6 +143,7 @@ dominante en ciencia de datos e IA), y lenguajes recientes como Kotlin,
 Go o Rust, centrados en seguridad y concurrencia.</p>
 <h2 id="3-características-de-un-lenguaje">3. Características de un
 lenguaje</h2>
+<h3 id="31-criterios-generales">3.1. Criterios generales</h3>
 <p>Para comparar lenguajes se usan estos criterios:</p>
 <ul>
 <li><strong>Legibilidad y facilidad de escritura</strong>: Python frente
@@ -107,6 +154,9 @@ excepciones.</li>
 plataformas (la JVM de Java).</li>
 <li><strong>Eficiencia</strong>: velocidad y consumo de memoria del
 programa resultante (C, Rust).</li>
+</ul>
+<h3 id="32-sistema-de-tipos">3.2. Sistema de tipos</h3>
+<ul>
 <li><strong>Sistema de tipos</strong>:
 <ul>
 <li><em>Estático</em> (se comprueba al compilar: Java, C) o
@@ -115,6 +165,10 @@ programa resultante (C, Rust).</li>
 <em>débil</em> (conversiones implícitas: JavaScript, donde
 <code>"8" + 1</code> da <code>"81"</code>).</li>
 </ul></li>
+</ul>
+<h3 id="33-gestión-de-memoria-y-otros-rasgos">3.3. Gestión de memoria y
+otros rasgos</h3>
+<ul>
 <li><strong>Gestión de memoria</strong>: manual (C) o automática con
 recolector de basura (Java, Python).</li>
 <li><strong>Soporte de concurrencia</strong>, bibliotecas disponibles y
@@ -193,6 +247,8 @@ ejecución</h3>
 <h2 id="5-traducción-y-ejecución">5. Traducción y ejecución</h2>
 <p>El ordenador solo entiende lenguaje máquina, así que el código fuente
 debe traducirse:</p>
+<h3 id="51-compilación-interpretación-y-máquina-virtual">5.1.
+Compilación, interpretación y máquina virtual</h3>
 <ul>
 <li><strong>Compilación</strong>: un compilador traduce todo el programa
 a código objeto antes de ejecutarlo; el enlazador lo une con las
@@ -206,6 +262,7 @@ intermedio (<em>bytecode</em>) que ejecuta una máquina virtual, a menudo
 con compilación justo a tiempo (JIT). Ejemplo: Java (JVM), C# (.NET
 CLR).</li>
 </ul>
+<h3 id="52-fases-de-la-traducción">5.2. Fases de la traducción</h3>
 <p>Las fases de un compilador son: análisis léxico, sintáctico y
 semántico, generación de código intermedio, optimización y generación de
 código final. Las herramientas que acompañan a la traducción
@@ -214,12 +271,17 @@ código final. Las herramientas que acompañan a la traducción
 bytecode y lo ejecuta la JVM; el JavaScript lo interpreta (y compila con
 JIT) el navegador del móvil de la familia.</p>
 <h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<h3 id="61-marco-normativo-y-módulos">6.1. Marco normativo y
+módulos</h3>
 <p>Estos contenidos se trabajan en el módulo <strong>0485
 Programación</strong> de DAM y DAW, al reconocer la estructura de un
 programa y los entornos de desarrollo, y en <strong>0487 Entornos de
 Desarrollo</strong>, que trata la compilación y ejecución.</p>
-<p><strong>Situación de aprendizaje: «El instituto necesita una
-aplicación de notas»</strong> (elección de lenguajes).</p>
+<h3
+id="62-situación-de-aprendizaje-el-instituto-necesita-una-aplicación-de-notas">6.2.
+Situación de aprendizaje: «El instituto necesita una aplicación de
+notas»</h3>
+<p><em>Elección de lenguajes.</em></p>
 <ul>
 <li><strong>Reto</strong>: cada equipo programa el mismo algoritmo de
 validación de notas en tres lenguajes (Java, Python y JavaScript) y
@@ -230,27 +292,40 @@ ejecución y rendimiento, y provocan errores de tipos a propósito
 (<code>"8" + 1</code>).</li>
 <li><strong>Producto final</strong>: una tabla comparativa y una breve
 presentación ante el «cliente» (el resto de la clase).</li>
+</ul>
+<h3 id="63-evaluación-e-inclusión">6.3. Evaluación e inclusión</h3>
+<ul>
 <li><strong>Evaluación</strong>: rúbrica sobre corrección del código,
 rigor de la comparación y defensa oral; coevaluación.</li>
-<li><strong>Atención a la diversidad</strong>: plantillas de código de
-partida; ampliación con un cuarto lenguaje (Kotlin o Go).</li>
+<li><strong>Inclusión educativa</strong>: plantillas de código de
+partida; ampliación con un cuarto lenguaje (Kotlin o Go). Se aplican los
+principios del Diseño Universal para el Aprendizaje (DUA) y las medidas
+de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden
+20/2019.</li>
 </ul>
 <h2 id="7-conclusión">7. Conclusión</h2>
-<p><strong>[F]</strong> Como hemos visto, los lenguajes de programación
-son el puente entre el algoritmo y la máquina; han evolucionado del
-binario a lenguajes multiparadigma de alto nivel, y se eligen según sus
-características, su paradigma y su forma de ejecución.</p>
-<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
-la nota de Lucía llega aquí con un algoritmo ya diseñado (tema 23), que
-se escribe siguiendo la programación estructurada o la orientada a
-objetos (temas 25 y 27), se traduce con compiladores e intérpretes (tema
-29) y continúa su viaje por la red gracias a protocolos que también se
-programan (tema 66).</p>
-<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
-dominar estos contenidos es una competencia clave para su empleabilidad
-en un sector en constante evolución, como se trabaja en los módulos de
-Programación y Entornos de Desarrollo de DAM y DAW, porque un buen
-profesional no conoce un lenguaje: sabe elegir el adecuado.</p>
+<h3 id="71-fundamental-síntesis">7.1. Fundamental: síntesis</h3>
+<p>Como hemos visto, los lenguajes de programación son el puente entre
+el algoritmo y la máquina; han evolucionado del binario a lenguajes
+multiparadigma de alto nivel, y se eligen según sus características, su
+paradigma y su forma de ejecución.</p>
+<h3 id="72-interrelación-con-otros-temas">7.2. Interrelación con otros
+temas</h3>
+<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
+llega aquí con un algoritmo ya diseñado (tema 23), que se escribe
+siguiendo la programación estructurada o la orientada a objetos (temas
+25 y 27), se traduce con compiladores e intérpretes (tema 29) y continúa
+su viaje por la red gracias a protocolos que también se programan (tema
+66).</p>
+<h3 id="73-nuestro-alumnado">7.3. Nuestro alumnado</h3>
+<p>Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de Programación y
+Entornos de Desarrollo de DAM y DAW, porque un buen profesional no
+conoce un lenguaje: sabe elegir el adecuado. Como reflexión personal,
+más que enseñar un lenguaje concreto, que puede quedar obsoleto,
+conviene enseñar a aprender lenguajes nuevos con rapidez y
+autonomía.</p>
 <h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -262,8 +337,13 @@ McGraw-Hill.</li>
 principios, técnicas y herramientas</em>. Pearson.</li>
 <li>Índice TIOBE y encuesta anual de Stack Overflow, para la popularidad
 actual de los lenguajes.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
 <li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
 Profesional; RD 659/2023, que la desarrolla.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
 <li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023, que los
 actualiza; currículos de la Comunitat Valenciana para estos ciclos.</li>
 </ul>
