@@ -13,8 +13,8 @@
 | 24 | [Lenguajes de programación. Tipos. Características.](temas/tema-24.md) | [Descargar](temas/pdf/tema-24.pdf) |
 | 25 | [Programación estructurada. Estructuras básicas. Funciones y procedimientos.](temas/tema-25.md) | [Descargar](temas/pdf/tema-25.pdf) |
 | 26 | [Programación modular. Diseño de funciones. Recursividad. Librerías.](temas/tema-26.md) | [Descargar](temas/pdf/tema-26.pdf) |
-| 27 | Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes. | Próximamente |
-| 29 | Utilidades para el desarrollo y prueba de programas. Compiladores. Intérpretes. Depuradores. | Próximamente |
+| 27 | [Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes.](temas/tema-27.md) | [Descargar](temas/pdf/tema-27.pdf) |
+| 29 | [Utilidades para el desarrollo y prueba de programas. Compiladores. Intérpretes. Depuradores.](temas/tema-29.md) | [Descargar](temas/pdf/tema-29.pdf) |
 | 30 | [Prueba y documentación de programas. Técnicas.](temas/tema-30.md) | [Descargar](temas/pdf/tema-30.pdf) |
 | 48 | Ingeniería del software. Ciclo de desarrollo del software. Tipos de ciclos de desarrollo. Metodologías de desarrollo. Características distintivas de las principales metodologías de desarrollo utilizadas en la Unión Europea. | Próximamente |
 | 50 | Análisis de sistemas: Modelización conceptual de datos. Técnicas descriptivas. Documentación. | Próximamente |
