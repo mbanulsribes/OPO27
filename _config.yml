@@ -1,4 +1,6 @@
-title: Oposiciones GVA 2027 – Informática (254)
-description: Plan del temario, hilo común y elección de temas
+title: Temas de Informática (254)
+description: Temas de la oposición de Informática
 theme: jekyll-theme-cayman
 lang: es
+exclude:
+  - scripts

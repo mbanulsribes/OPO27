@@ -1,20 +1,34 @@
-# Oposiciones Secundaria GVA 2027 – Informática (254)
+# Temas de Informática (254)
 
-Material de preparación del temario para el procedimiento selectivo de la Orden 30/2026 (DOGV n.º 10513, 14/12/2026).
-
-| Documento | Para qué sirve |
-| --- | --- |
-| [Plan del temario](plan.md) | Qué temas preparar, en qué orden, formato y calendario de enero a septiembre de 2027 |
-| [Hilo común de los temas](hilo-comun.md) | El viaje de la nota de Lucía, la entrada IES, la conclusión FIN y los trucos de memoria |
-| [Los 30 temas](temas/index.md) | Los temas redactados con el molde común, por paradas del viaje |
-| [Elección de temas](eleccion-temas.md) | Los 74 temas por bloques, con los 30 elegidos, los hechos y los de reserva |
-| [Temario oficial](temario-oficial.md) | Los 74 enunciados literales |
-
-## Fechas clave
-
-- Méritos y autobaremo: 12–18/01/2027.
-- Inicio del estudio: 7/01/2027.
-- Programación didáctica: entrega del 15 al 30/06/2027.
-- Pruebas: previstas en septiembre de 2027; la fecha oficial se publicará con al menos un mes de antelación.
-
-La convocatoria oficial está en el [DOGV](https://dogv.gva.es/datos/2026/12/14/pdf/2026_38801_es.pdf).
+| Nº | Tema | PDF |
+| --- | --- | --- |
+| 1 | Representación y comunicación de la información. | Próximamente |
+| 11 | Organización lógica de los datos. Estructuras estáticas. | Próximamente |
+| 12 | Organización lógica de los datos. Estructuras dinámicas. | Próximamente |
+| 15 | Sistemas operativos. Componentes. Estructura. Funciones. Tipos. | Próximamente |
+| 16 | Sistemas operativos: Gestión de procesos. | Próximamente |
+| 17 | Sistemas operativos: Gestión de memoria. | Próximamente |
+| 20 | Explotación y administración de sistemas operativos monousuario y multiusuario. | Próximamente |
+| 23 | [Diseño de algoritmos. Técnicas descriptivas.](temas/tema-23.md) | [Descargar](temas/pdf/tema-23.pdf) |
+| 24 | [Lenguajes de programación. Tipos. Características.](temas/tema-24.md) | [Descargar](temas/pdf/tema-24.pdf) |
+| 25 | [Programación estructurada. Estructuras básicas. Funciones y procedimientos.](temas/tema-25.md) | [Descargar](temas/pdf/tema-25.pdf) |
+| 26 | Programación modular. Diseño de funciones. Recursividad. Librerías. | Próximamente |
+| 27 | Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes. | Próximamente |
+| 29 | Utilidades para el desarrollo y prueba de programas. Compiladores. Intérpretes. Depuradores. | Próximamente |
+| 30 | Prueba y documentación de programas. Técnicas. | Próximamente |
+| 48 | Ingeniería del software. Ciclo de desarrollo del software. Tipos de ciclos de desarrollo. Metodologías de desarrollo. Características distintivas de las principales metodologías de desarrollo utilizadas en la Unión Europea. | Próximamente |
+| 50 | Análisis de sistemas: Modelización conceptual de datos. Técnicas descriptivas. Documentación. | Próximamente |
+| 52 | Diseño lógico de funciones. Definición de funciones. Descomposición modular. Técnicas descriptivas. Documentación. | Próximamente |
+| 56 | Análisis y diseño orientado a objetos. | Próximamente |
+| 57 | Calidad del software. Factores y métricas. Estrategias de prueba. | Próximamente |
+| 59 | Gestión y control de proyectos informáticos. Estimación de recursos. Planificación temporal y organizativa. Seguimiento. | Próximamente |
+| 61 | Redes y servicios de comunicaciones. | Próximamente |
+| 62 | Arquitecturas de sistemas de comunicaciones. Arquitecturas basadas en niveles. Estándares. | Próximamente |
+| 63 | Funciones y servicios del nivel físico. Tipos y medios de transmisión. Adaptación al medio de transmisión. Limitaciones a la transmisión. Estándares. | Próximamente |
+| 64 | Funciones y servicios del nivel de enlace. Técnicas. Protocolos. | Próximamente |
+| 65 | Funciones y servicios del nivel de red y del nivel de transporte. Técnicas. Protocolos. | Próximamente |
+| 66 | Funciones y servicios en niveles sesión, presentación y aplicación. Protocolos. Estándares. | Próximamente |
+| 67 | Redes de área local. Componentes. Topologías. Estándares. Protocolos. | Próximamente |
+| 68 | Software de sistemas en red. Componentes. Funciones. Estructura. | Próximamente |
+| 69 | Integración de sistemas. Medios de interconexión. Estándares. Protocolos de acceso a redes de área extensa. | Próximamente |
+| 72 | La seguridad en sistemas en red. Servicios de seguridad. Técnicas y sistemas de protección. Estándares. | Próximamente |

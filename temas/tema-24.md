@@ -2,7 +2,7 @@
 
 **Parada 3 · Aula de programación** · Sigla del índice: **E-C-T-T** («En Clase Todo Tranquilo»): Evolución, Características, Tipos, Traducción.
 
-[← Los 30 temas](index.md) · [Descargar en PDF](pdf/tema-24.pdf)
+[← Todos los temas](../) · [Descargar en PDF](pdf/tema-24.pdf)
 
 ## Índice
 

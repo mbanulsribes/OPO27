@@ -2,7 +2,7 @@
 
 **Parada 3 · Aula de programación** · Sigla del índice: **C-D-T-E** («Cada Día Te Espero»): Concepto, Diseño, Técnicas descriptivas, Eficiencia.
 
-[← Los 30 temas](index.md) · [Descargar en PDF](pdf/tema-23.pdf)
+[← Todos los temas](../) · [Descargar en PDF](pdf/tema-23.pdf)
 
 ## Índice
 
