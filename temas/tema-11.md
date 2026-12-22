@@ -180,6 +180,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 - **Reto**: guardar las notas de un grupo en una matriz y los datos de cada alumno en un `record`, y obtener un listado ordenado con la media de cada alumno y de cada módulo.
 - **Desarrollo**: primero un vector con las notas de una alumna; después la matriz del grupo; luego el array de registros; por último, búsqueda por NIA y ordenación por media comparando burbuja y `Arrays.sort`.
 - **Producto final**: el programa y una tabla con los tiempos de ordenación para 30, 1.000 y 100.000 registros ficticios.
+
 ### 7.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre elección de la estructura, recorridos correctos, búsqueda y ordenación; autoevaluación con lista de cotejo.

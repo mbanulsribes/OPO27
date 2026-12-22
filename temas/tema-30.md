@@ -192,6 +192,7 @@ Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DA
 - **Reto**: el equipo de pruebas recibe la aplicación de otro equipo y tiene que encontrar todos los errores posibles antes de entregarla al «instituto».
 - **Desarrollo**: tabla de particiones y valores límite para la nota; grafo de flujo y complejidad ciclomática de la función de calificar; pruebas JUnit con cobertura JaCoCo; informe de defectos; y documentación Javadoc y manual de usuario.
 - **Producto final**: el plan y el informe de pruebas, el informe de cobertura, la documentación generada y un manual de usuario de una página.
+
 ### 7.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre calidad de los casos, cobertura alcanzada, claridad del informe y de la documentación; coevaluación entre equipos.

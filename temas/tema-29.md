@@ -137,6 +137,7 @@ Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DA
 - **Reto**: el equipo recibe una versión de la aplicación con tres errores escondidos y tiene que encontrarlos y corregirlos usando solo las herramientas del entorno.
 - **Desarrollo**: compilar a mano con `javac` y `java` para ver el bytecode; comparar con un lenguaje interpretado; configurar el proyecto en un IDE con Maven; usar el depurador (puntos de ruptura condicionales, paso a paso, inspección) para localizar los errores; escribir una prueba JUnit para cada error corregido.
 - **Producto final**: un informe con capturas de la sesión de depuración, las pruebas que demuestran cada corrección y una comparativa de dos IDE.
+
 ### 4.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre el uso del depurador, la corrección de los errores, las pruebas añadidas y la comparativa; autoevaluación.
@@ -161,10 +162,7 @@ Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtual
 ## Esquema para memorizar
 
 1. **IES** · I: datos = activo; herramientas que convierten y corrigen · E: javac traduce el 8, la JVM lo ejecuta, el depurador para en la suma · S: T-E-H-P.
-2. **Traductores**: fuente → objeto · compilador, intérprete, máquina virtual (JIT), preprocesador, intérprete de comandos, ensamblador, transpilador, enlazador (+ cargador).
-3. **Etapas**: análisis léxico (tokens), sintáctico (árbol, BNF), semántico (tipos) · síntesis: intermedio, optimización, código final · tabla de símbolos y gestor de errores.
-4. **Herramientas**: Lex/Yacc/ANTLR · Make, Maven, Gradle · IDE · Git · IA.
-5. **Pruebas**: blanca/negra, niveles, objetivos, estáticas/dinámicas · JUnit, Mockito, JaCoCo, Selenium, JMeter, SonarQube, CI.
-6. **Depuradores**: breakpoints (condicionales), step into/over/out, watches, pila, remota · gdb, jdb, navegador · logs y perfiladores · la media que sale 7.
-7. **Aula**: 0487 (+0485) · tres errores escondidos + depurador + JUnit + comparativa de IDE.
-8. **FIN** · F: traducir, probar, depurar · I: 24 → 11/12, 25–27 → 33 → 30 → 66 · N: el IDE y el depurador hacen productivo al programador.
+2. **Traductores**: fuente → objeto · tipos: compilador, intérprete, máquina virtual (JIT), preprocesador, intérprete de comandos, ensamblador, transpilador, enlazador (+ cargador) · etapas: análisis léxico (tokens), sintáctico (árbol, BNF), semántico (tipos); síntesis: intermedio, optimización, código final; tabla de símbolos y gestor de errores · herramientas: Lex/Yacc/ANTLR, Make/Maven/Gradle, IDE, Git, IA.
+3. **Prueba de programas**: tipos: blanca/negra, niveles, objetivos, estáticas/dinámicas · herramientas: JUnit, pytest, Mockito, JaCoCo, Selenium, JMeter, SonarQube, CI · depuradores: breakpoints (condicionales), step into/over/out, watches, pila, remota; gdb, jdb, pdb, navegador; logs y perfiladores; la media que sale 7.
+4. **Aplicación en el aula**: 0487 (+0485) · tres errores escondidos + depurador + JUnit + comparativa de IDE.
+5. **Conclusión (FIN)** · F: traducir, probar, depurar · I: 24 → 11/12, 25–27 → 33 → 30 → 66 · N: el IDE y el depurador hacen productivo a cualquier perfil profesional + reflexión: depurar es afrontar errores con método.

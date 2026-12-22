@@ -170,6 +170,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 - **Reto**: sustituir la matriz fija del tema 11 por colecciones que crezcan: una lista del alumnado, un mapa NIA → expediente, una cola de avisos a las familias y un árbol con la organización del centro.
 - **Desarrollo**: primero se programa a mano una lista enlazada y una cola para entender los enlaces; después se pasa al Collections Framework; por último se recorre el árbol del centro con recursividad para calcular medias por nivel.
 - **Producto final**: la aplicación con altas y bajas de matrícula en tiempo de ejecución y una tabla que justifique la colección elegida para cada caso.
+
 ### 6.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre corrección de las operaciones, elección razonada de la estructura y eficiencia; coevaluación de la tabla de justificación.

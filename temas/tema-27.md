@@ -199,6 +199,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 - **Reto**: diseñar y programar el modelo de clases de la aplicación: `Persona`, `Alumno`, `Profesor`, `Grupo`, `Modulo`, `Nota` y una interfaz `Notificador` con dos implementaciones (correo y móvil).
 - **Desarrollo**: diagrama de clases UML en equipo; implementación con encapsulamiento y validación; herencia desde `Persona`; agregación grupo-estudiantes y composición boletín-líneas; polimorfismo para los avisos; ordenación con lambdas.
 - **Producto final**: el diagrama UML, el código en un repositorio Git y una demostración del envío de avisos por los dos canales.
+
 ### 5.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre el diseño de clases, el uso correcto de visibilidad, herencia y polimorfismo, y la calidad del código; coevaluación de los diagramas.
@@ -225,10 +226,8 @@ Como hemos visto, la programación orientada a objetos organiza el software en c
 ## Esquema para memorizar
 
 1. **IES** · I: datos = activo; POO paradigma dominante · E: Lucía = objeto `Alumno`; avisos por correo o móvil = polimorfismo · S: C-R-L.
-2. **Clases y objetos**: Simula 67, Smalltalk · clase = molde, objeto = instancia (estado, comportamiento, identidad) · atributos de instancia y `static`, métodos, constructores, destructores, mensajes · visibilidad + # ~ − · encapsulamiento y ocultación → nadie pone un 11.
-3. **Pilares**: A-E-H-P (Abstracción, Encapsulamiento, Herencia, Polimorfismo).
-4. **Relaciones**: asociación y multiplicidad · agregación (rombo blanco, grupo-estudiantes) · composición (rombo negro, boletín-líneas) · herencia simple y múltiple, override, super · abstractas · interfaces · anónimas · delegados y lambdas.
-5. **Polimorfismo**: inclusión con ligadura dinámica · sobrecarga · genericidad · SOLID y patrones.
-6. **Lenguajes**: C++ 85 (múltiple, memoria manual) · Java 95 (JVM, interfaces, lambdas) · PHP 5 (web, traits) · C# 2000 (.NET, delegados, LINQ).
-7. **Aula**: 0485, 0487 · modelo de clases UML de la aplicación + interfaz Notificador.
-8. **FIN** · F: clases, relaciones, polimorfismo, lenguajes · I: 25/26 → 11/12 → 50/52 → 29 → 30 → 66 · N: el paradigma de casi cualquier empresa.
+2. **Características de clases y objetos**: Simula 67, Smalltalk · clase = molde, objeto = instancia (estado, comportamiento, identidad) · atributos de instancia y `static`, métodos, constructores, destructores, mensajes · visibilidad + # ~ − · encapsulamiento y ocultación → nadie pone un 11 · pilares A-E-H-P (Abstracción, Encapsulamiento, Herencia, Polimorfismo).
+3. **Relaciones entre clases**: asociación y multiplicidad · agregación (rombo blanco, grupo-estudiantes) y composición (rombo negro, boletín-líneas) · herencia simple y múltiple, override, super · abstractas · interfaces · anónimas · delegados y lambdas · polimorfismo: inclusión con ligadura dinámica, sobrecarga, genericidad, duck typing en Python · SOLID y patrones.
+4. **Lenguajes orientados a objetos**: C++ 85 (múltiple, memoria manual) · Java 95 (JVM, interfaces, lambdas) · PHP 5 (web, traits) · C# 2000 (.NET, delegados, LINQ) · otros: Python, Kotlin, Swift.
+5. **Aplicación en el aula**: 0485, 0487 · modelo de clases UML de la aplicación + interfaz Notificador.
+6. **Conclusión (FIN)** · F: clases, relaciones, polimorfismo, lenguajes · I: 25/26 → 11/12 → 50/52 → 29 → 30 → 66 · N: el paradigma de casi cualquier empresa + reflexión: modelar el propio instituto.

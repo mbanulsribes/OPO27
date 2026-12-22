@@ -189,6 +189,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 - **Reto**: programar en Java un menú que permita introducir las notas de un grupo, validarlas, calcular media, máxima y mínima y mostrar el número de aprobados.
 - **Desarrollo**: primero, diseño descendente en papel; después, cada opción del menú como un subprograma; por último, pruebas con notas límite (0, 5, 10, −1, 11).
 - **Producto final**: el programa funcionando y su diagrama de estructura.
+
 ### 6.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre uso correcto de las estructuras, división en funciones, nombres significativos y pruebas; autoevaluación con lista de cotejo.

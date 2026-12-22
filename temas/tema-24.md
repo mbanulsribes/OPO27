@@ -156,6 +156,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 - **Reto**: cada equipo programa el mismo algoritmo de validación de notas en tres lenguajes (Java, Python y JavaScript) y presenta una recomendación razonada de qué lenguaje usar en cada parte de la aplicación.
 - **Desarrollo**: comparan sintaxis, tipado, forma de ejecución y rendimiento, y provocan errores de tipos a propósito (`"8" + 1`).
 - **Producto final**: una tabla comparativa y una breve presentación ante el «cliente» (el resto de la clase).
+
 ### 6.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre corrección del código, rigor de la comparación y defensa oral; coevaluación.

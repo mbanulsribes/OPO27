@@ -179,6 +179,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 - **Reto**: el programa de consola del tema 25 se reorganiza en paquetes (`notas`, `informes`, `util`) y se le añade la generación del boletín en PDF con una librería externa.
 - **Desarrollo**: cada pareja se encarga de un módulo con una interfaz acordada en clase; se programa una función recursiva para la media por niveles; se integran los módulos y se gestiona la dependencia con Maven.
 - **Producto final**: el proyecto en un repositorio Git con su documentación Javadoc y un boletín en PDF generado.
+
 ### 6.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre cohesión y acoplamiento, calidad de las funciones, recursividad correcta e integración; coevaluación entre parejas.

@@ -203,6 +203,7 @@ Estos contenidos se trabajan en el módulo profesional **0485 Programación**, d
 - **Reto**: antes de programar, cada equipo diseña los algoritmos de la aplicación: validar una nota, calcular la media, buscar a un alumno y ordenar la lista de clase.
 - **Desarrollo**: cada equipo describe el mismo algoritmo con tres técnicas (pseudocódigo, diagrama de flujo y N-S) y compara sus ventajas. Después prueba los algoritmos en PSeInt y mide cuántas comparaciones hace la búsqueda secuencial frente a la binaria.
 - **Producto final**: un dosier de diseño que servirá para programar la aplicación en las siguientes unidades.
+
 ### 6.3. Evaluación e inclusión
 
 - **Evaluación**: rúbrica sobre corrección, claridad y eficiencia del diseño; coevaluación cruzando dosieres entre equipos.
