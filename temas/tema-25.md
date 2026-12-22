@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Origen y principios de la programación estructurada
     - 2.1. Origen: la crisis del software
     - 2.2. Principios
@@ -38,15 +35,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. El software que maneja esos datos tiene que ser fiable y fácil de mantener, y eso empieza por cómo se organiza el código. La programación estructurada fue la primera gran respuesta a ese problema y sigue siendo la base de todo lo que se programa hoy.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. Seguimos en el aula de programación: el algoritmo que valida el 8 (tema 23) ya tiene lenguaje (tema 24) y ahora hay que escribirlo con orden. Comprobar que la nota está entre 0 y 10 es una selección; recorrer todas las notas de la clase es una iteración; calcular la media es una función.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: el origen y los principios de la programación estructurada; las estructuras básicas de control; las funciones y procedimientos; sus ventajas y su situación actual; y, por último, su aplicación en el aula.
 

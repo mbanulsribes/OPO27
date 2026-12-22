@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Traductores
     - 2.1. Concepto de traductor
     - 2.2. Tipos de traductores
@@ -36,15 +33,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Detrás de cada aplicación que los maneja hay un conjunto de herramientas que convierten el código en programas ejecutables y ayudan a encontrar sus errores. Sin ellas, programar a la escala actual sería imposible.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, el código que valida y guarda el 8 está escrito en Java, un lenguaje que el procesador no entiende. El compilador lo traduce, la máquina virtual lo ejecuta y, cuando la media sale mal, el depurador permite detener el programa justo en la línea donde se suma el 8 y ver qué está pasando.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: los traductores, sus tipos, etapas y herramientas; la prueba de programas y los depuradores; y, por último, su aplicación en el aula.
 

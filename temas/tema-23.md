@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Concepto de algoritmo y características
     - 2.1. Concepto de algoritmo
     - 2.2. Características
@@ -41,15 +38,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Detrás de cada aplicación que usamos a diario hay algoritmos que deciden qué hacer con esos datos: desde el buscador que ordena resultados hasta la aplicación que calcula una nota media.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En este tema nos detenemos en el aula de programación, justo antes de escribir una sola línea de código: el momento en que alguien piensa los pasos para comprobar que el 8 es una nota válida, guardarla y recalcular la media de la alumna. Ese conjunto de pasos es un algoritmo.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: el concepto de algoritmo y sus características; las fases y estrategias de diseño; las técnicas para describir algoritmos; la eficiencia y corrección; y, por último, su aplicación en el aula.
 

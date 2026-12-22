@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Datos, tipos y estructuras de datos
     - 2.1. Dato y tipo de dato
     - 2.2. Clasificación de las estructuras de datos
@@ -41,15 +38,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Pero un dato suelto sirve de poco: hay que organizarlo para poder guardarlo, recorrerlo y encontrarlo rápido. Wirth lo resumió en el título de su libro: *algoritmos + estructuras de datos = programas*.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, ese 8 no viaja solo: se guarda junto a las otras notas de la alumna en un vector, junto a su nombre y su NIA en un registro, y las notas de toda la clase forman una matriz estudiantes × módulos.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: los conceptos de dato, tipo y estructura de datos; los arrays; los registros; las cadenas y los conjuntos; las operaciones básicas sobre estas estructuras; y, por último, su aplicación en el aula.
 

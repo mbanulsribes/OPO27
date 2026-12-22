@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. La prueba del software: conceptos y principios
     - 2.1. Concepto de prueba
     - 2.2. Conceptos básicos
@@ -41,15 +38,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Un error en el software que los maneja puede costar dinero, prestigio o, en un instituto, la nota de un alumno. Por eso probar y documentar no es un trámite final, sino una parte del desarrollo tan importante como programar.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. Antes de salir del aula de programación hay que asegurarse de que el código que valida y guarda el 8 funciona: ¿qué pasa si se teclea un 11, un −1 o «ocho»? ¿Y si la media sale 4,999? Y otra persona tiene que poder entender ese código el año que viene.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: los conceptos y principios de la prueba; las técnicas de diseño de casos; los niveles y tipos de prueba; las herramientas; la documentación; y, por último, su aplicación en el aula.
 

@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Concepto y evolución de los lenguajes de programación
     - 2.1. Concepto: léxico, sintaxis y semántica
     - 2.2. Generaciones de lenguajes
@@ -40,15 +37,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Para que un ordenador haga algo con esos datos hay que decírselo en un idioma que entienda: un lenguaje de programación. Hoy conviven cientos de ellos, y elegir el adecuado es una de las primeras decisiones de cualquier proyecto.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En este tema seguimos en el aula de programación: el algoritmo que valida el 8 (tema 23) tiene que escribirse en un lenguaje. La aplicación de notas usa Java en el servidor, JavaScript en el navegador y SQL para hablar con la base de datos. ¿Por qué tantos lenguajes y en qué se diferencian?
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: el concepto y la evolución de los lenguajes; sus características; su clasificación; los procesos de traducción y ejecución; y, por último, su aplicación en el aula.
 

@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Características de clases y objetos
     - 2.1. Clases y objetos
     - 2.2. Elementos de clases y objetos
@@ -41,15 +38,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Las aplicaciones que los gestionan son cada vez más grandes y cambian constantemente, y la programación orientada a objetos (POO) es hoy el paradigma dominante para construirlas, porque modela el software como el mundo real: con objetos que tienen datos y comportamiento.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, la alumna deja de ser una fila de una matriz (tema 11) y pasa a ser un objeto de la clase `Alumno`, con sus atributos (NIA, nombre, notas) y sus métodos (`calcularMedia()`, `ponerNota()`). La profesora es otro objeto, y el aviso a la familia puede ser un correo o una notificación al móvil gracias al polimorfismo.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: las características de clases y objetos; las relaciones entre clases, incluidas la herencia y el polimorfismo; los principales lenguajes orientados a objetos; y, por último, su aplicación en el aula.
 

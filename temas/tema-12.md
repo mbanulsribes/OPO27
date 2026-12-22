@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Estructuras dinámicas, memoria y punteros
     - 2.1. Concepto y comparación con las estáticas
     - 2.2. Nodos, punteros y referencias
@@ -38,15 +35,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Esos datos cambian sin parar: llegan nuevas matrículas, otras se dan de baja y las notas se añaden durante todo el curso. Una estructura de tamaño fijo no basta; hacen falta estructuras que crezcan y se reorganicen mientras el programa se ejecuta.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. En el aula de programación, el 8 se añade a la lista de notas de la alumna, que no tiene tamaño fijo; el aviso a la familia espera su turno en una cola de notificaciones; el instituto se organiza como un árbol (centro, ciclos, cursos, grupos) y la red por la que viajará el aviso es un grafo.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: el concepto de estructura dinámica y la gestión de memoria; las estructuras lineales; las no lineales; las tablas hash y las colecciones actuales; y, por último, su aplicación en el aula.
 

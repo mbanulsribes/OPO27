@@ -9,9 +9,6 @@
 ## Índice
 
 - 1\. Introducción
-    - 1.1. Importancia del tema
-    - 1.2. El viaje del dato
-    - 1.3. Secciones del tema
 - 2\. Programación modular: concepto y criterios
     - 2.1. Concepto de módulo
     - 2.2. Criterios de calidad: cohesión y acoplamiento
@@ -41,15 +38,9 @@
 
 ## 1. Introducción
 
-### 1.1. Importancia del tema
-
 Vivimos en una sociedad digital en la que los datos son el activo más valioso de cualquier organización, también de un centro educativo. Las aplicaciones que gestionan esos datos tienen miles de líneas y las desarrollan equipos enteros. Nadie puede tener todo el programa en la cabeza, así que hay que dividirlo en piezas independientes: módulos.
 
-### 1.2. El viaje del dato
-
 Pensemos en algo tan cotidiano como una nota: cuando una profesora pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el sistema informático del instituto hasta llegar al móvil de su familia. Seguimos en el aula de programación. Con la programación estructurada (tema 25) ya sabemos validar el 8 y calcular la media; ahora la aplicación crece y se reparte en módulos: uno para las notas, otro para los informes y otro para las notificaciones, que además usan librerías ya hechas para generar el PDF del boletín o enviar el aviso al móvil.
-
-### 1.3. Secciones del tema
 
 Para ello, el tema se estructura en los siguientes apartados: el concepto y los criterios de la programación modular; el diseño de funciones; la recursividad; las librerías; y, por último, su aplicación en el aula.
 
