@@ -12,7 +12,7 @@
 | 23 | [Diseño de algoritmos. Técnicas descriptivas.](temas/tema-23.md) | [Descargar](temas/pdf/tema-23.pdf) |
 | 24 | [Lenguajes de programación. Tipos. Características.](temas/tema-24.md) | [Descargar](temas/pdf/tema-24.pdf) |
 | 25 | [Programación estructurada. Estructuras básicas. Funciones y procedimientos.](temas/tema-25.md) | [Descargar](temas/pdf/tema-25.pdf) |
-| 26 | Programación modular. Diseño de funciones. Recursividad. Librerías. | Próximamente |
+| 26 | [Programación modular. Diseño de funciones. Recursividad. Librerías.](temas/tema-26.md) | [Descargar](temas/pdf/tema-26.pdf) |
 | 27 | Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes. | Próximamente |
 | 29 | Utilidades para el desarrollo y prueba de programas. Compiladores. Intérpretes. Depuradores. | Próximamente |
 | 30 | Prueba y documentación de programas. Técnicas. | Próximamente |
