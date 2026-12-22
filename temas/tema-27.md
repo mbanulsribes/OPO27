@@ -27,9 +27,6 @@
     - 4.1. Comparativa: C++, Java, PHP y C#
     - 4.2. Otros lenguajes orientados a objetos
 - 5\. Aplicación en el aula
-    - 5.1. Marco normativo y módulos
-    - 5.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 5.3. Evaluación e inclusión
 - 6\. Conclusión
 - 7\. Bibliografía, webgrafía y normativa
 
@@ -188,22 +185,7 @@ Otros: Smalltalk (POO pura), Python, Ruby, Kotlin, Swift y JavaScript (orientado
 
 ## 5. Aplicación en el aula
 
-### 5.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (clases, objetos, herencia, polimorfismo, interfaces y colecciones), en **0487 Entornos de Desarrollo** (diagramas de clases UML) y se aplican en **0486 Acceso a Datos** y **0613 Desarrollo Web en Entorno Servidor**.
-
-### 5.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Versión orientada a objetos.*
-
-- **Reto**: diseñar y programar el modelo de clases de la aplicación: `Persona`, `Alumno`, `Profesor`, `Grupo`, `Modulo`, `Nota` y una interfaz `Notificador` con dos implementaciones (correo y móvil).
-- **Desarrollo**: diagrama de clases UML en equipo; implementación con encapsulamiento y validación; herencia desde `Persona`; agregación grupo-estudiantes y composición boletín-líneas; polimorfismo para los avisos; ordenación con lambdas.
-- **Producto final**: el diagrama UML, el código en un repositorio Git y una demostración del envío de avisos por los dos canales.
-
-### 5.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre el diseño de clases, el uso correcto de visibilidad, herencia y polimorfismo, y la calidad del código; coevaluación de los diagramas.
-- **Inclusión educativa**: diagrama de partida con algunas clases ya hechas; ampliación con un tercer canal de aviso o con el patrón Observador. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en los módulos 0485 Programación y 0487 Entornos de Desarrollo de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado diseña en UML y programa el modelo de clases de la aplicación, con herencia desde Persona y una interfaz Notificador con envío por correo y al móvil. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: un diagrama de partida y ampliación con el patrón Observador.
 
 ## 6. Conclusión
 
@@ -229,5 +211,5 @@ Como hemos visto, la programación orientada a objetos organiza el software en c
 2. **Características de clases y objetos**: Simula 67, Smalltalk · clase = molde, objeto = instancia (estado, comportamiento, identidad) · atributos de instancia y `static`, métodos, constructores, destructores, mensajes · visibilidad + # ~ − · encapsulamiento y ocultación → nadie pone un 11 · pilares A-E-H-P (Abstracción, Encapsulamiento, Herencia, Polimorfismo).
 3. **Relaciones entre clases**: asociación y multiplicidad · agregación (rombo blanco, grupo-estudiantes) y composición (rombo negro, boletín-líneas) · herencia simple y múltiple, override, super · abstractas · interfaces · anónimas · delegados y lambdas · polimorfismo: inclusión con ligadura dinámica, sobrecarga, genericidad, duck typing en Python · SOLID y patrones.
 4. **Lenguajes orientados a objetos**: C++ 85 (múltiple, memoria manual) · Java 95 (JVM, interfaces, lambdas) · PHP 5 (web, traits) · C# 2000 (.NET, delegados, LINQ) · otros: Python, Kotlin, Swift.
-5. **Aplicación en el aula**: 0485, 0487 · modelo de clases UML de la aplicación + interfaz Notificador.
+5. **Aplicación en el aula**: 0485, 0487 · modelo de clases UML de la aplicación + interfaz Notificador · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 6. **Conclusión (FIN)** · F: clases, relaciones, polimorfismo, lenguajes · I: 25/26 → 11/12 → 50/52 → 29 → 30 → 66 · N: el paradigma de casi cualquier empresa + reflexión: modelar el propio instituto.

@@ -27,9 +27,6 @@
     - 5.1. Compilación, interpretación y máquina virtual
     - 5.2. Fases de la traducción
 - 6\. Aplicación en el aula
-    - 6.1. Marco normativo y módulos
-    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 6.3. Evaluación e inclusión
 - 7\. Conclusión
 - 8\. Bibliografía, webgrafía y normativa
 
@@ -145,22 +142,7 @@ En la aplicación de notas: el código Java del servidor se compila a bytecode y
 
 ## 6. Aplicación en el aula
 
-### 6.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, al reconocer la estructura de un programa y los entornos de desarrollo, y en **0487 Entornos de Desarrollo**, que trata la compilación y ejecución.
-
-### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Elección de lenguajes.*
-
-- **Reto**: cada equipo programa el mismo algoritmo de validación de notas en tres lenguajes (Java, Python y JavaScript) y presenta una recomendación razonada de qué lenguaje usar en cada parte de la aplicación.
-- **Desarrollo**: comparan sintaxis, tipado, forma de ejecución y rendimiento, y provocan errores de tipos a propósito (`"8" + 1`).
-- **Producto final**: una tabla comparativa y una breve presentación ante el «cliente» (el resto de la clase).
-
-### 6.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre corrección del código, rigor de la comparación y defensa oral; coevaluación.
-- **Inclusión educativa**: plantillas de código de partida; ampliación con un cuarto lenguaje (Kotlin o Go). Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en los módulos 0485 Programación y 0487 Entornos de Desarrollo de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado programa el mismo algoritmo de validación en Java, Python y JavaScript y recomienda qué lenguaje usar en cada parte. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: código de partida y ampliación con Kotlin o Rust.
 
 ## 7. Conclusión
 
@@ -184,5 +166,5 @@ Como hemos visto, los lenguajes de programación son el puente entre el algoritm
 3. **Características**: legibilidad, fiabilidad, portabilidad, eficiencia · tipos estático/dinámico, fuerte/débil (`"8"+1`) · memoria manual/recolector.
 4. **Tipos**: nivel (bajo, alto, medio) · paradigma (imperativo, OO, funcional, lógico, declarativo, eventos; multiparadigma) · propósito (general, específico, scripting).
 5. **Traducción**: compilado (C) · interpretado (Python) · híbrido bytecode + VM + JIT (Java) · fases del compilador.
-6. **Aula**: 0485 Programación y 0487 Entornos · mismo algoritmo en tres lenguajes · recomendación al cliente.
+6. **Aula**: 0485 Programación y 0487 Entornos · mismo algoritmo en tres lenguajes · recomendación al cliente · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: puente algoritmo-máquina · I: 23 → 25/27 → 29 → 66 · N: saber elegir el lenguaje.

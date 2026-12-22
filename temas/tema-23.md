@@ -27,9 +27,6 @@
     - 5.1. Corrección
     - 5.2. Eficiencia y complejidad
 - 6\. Aplicación en el aula
-    - 6.1. Marco normativo y módulos
-    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 6.3. Evaluación e inclusión
 - 7\. Conclusión
 - 8\. Bibliografía, webgrafía y normativa
 
@@ -192,22 +189,7 @@ Con 1.000 estudiantes, una búsqueda secuencial necesita hasta 1.000 comparacion
 
 ## 6. Aplicación en el aula
 
-### 6.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo profesional **0485 Programación**, de primer curso de los ciclos de Desarrollo de Aplicaciones Multiplataforma (DAM) y Desarrollo de Aplicaciones Web (DAW), en relación con el resultado de aprendizaje de reconocer la estructura de un programa y utilizar estructuras de control. También son la base del módulo de Programación de los ciclos de grado medio y básico de la familia de Informática y Comunicaciones.
-
-### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Fase de diseño.*
-
-- **Reto**: antes de programar, cada equipo diseña los algoritmos de la aplicación: validar una nota, calcular la media, buscar a un alumno y ordenar la lista de clase.
-- **Desarrollo**: cada equipo describe el mismo algoritmo con tres técnicas (pseudocódigo, diagrama de flujo y N-S) y compara sus ventajas. Después prueba los algoritmos en PSeInt y mide cuántas comparaciones hace la búsqueda secuencial frente a la binaria.
-- **Producto final**: un dosier de diseño que servirá para programar la aplicación en las siguientes unidades.
-
-### 6.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre corrección, claridad y eficiencia del diseño; coevaluación cruzando dosieres entre equipos.
-- **Inclusión educativa**: algoritmos graduados en tres niveles y plantillas de símbolos; ampliación con algoritmos recursivos y voraces. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en el módulo 0485 Programación de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado diseña en pseudocódigo y diagrama de flujo el algoritmo que valida una nota y recalcula la media, y lo prueba en PSeInt. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: plantillas de pseudocódigo y ampliación con el cálculo de la complejidad.
 
 ## 7. Conclusión
 
@@ -233,5 +215,5 @@ Como hemos visto, el algoritmo es el núcleo de cualquier solución informática
 3. **Diseño**: fases (análisis, diseño, codificación, prueba, documentación) · estrategias: descendente, ascendente, divide y vencerás, voraces, dinámica, backtracking.
 4. **Técnicas**: lenguaje natural · pseudocódigo · ordinograma ISO 5807 · N-S 1973 (obliga a estructurar) · tablas de decisión · Jackson, Warnier, UML actividad.
 5. **Eficiencia**: correcto + eficiente · O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ) · 1.000 estudiantes: 1.000 vs 10 comparaciones.
-6. **Aula**: 0485 Programación DAM/DAW · reto «aplicación de notas», fase de diseño · tres técnicas + PSeInt · dosier · rúbrica y coevaluación.
+6. **Aula**: 0485 Programación DAM/DAW · reto «aplicación de notas», fase de diseño · tres técnicas + PSeInt · dosier · rúbrica y coevaluación · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: núcleo de la solución · I: temas 1 y 15 → 24 → 25 → 65 · N: pensar antes de programar.

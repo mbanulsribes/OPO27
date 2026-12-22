@@ -24,9 +24,6 @@
     - 5.1. Tablas hash
     - 5.2. El Java Collections Framework
 - 6\. Aplicación en el aula
-    - 6.1. Marco normativo y módulos
-    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 6.3. Evaluación e inclusión
 - 7\. Conclusión
 - 8\. Bibliografía, webgrafía y normativa
 
@@ -159,22 +156,7 @@ Saber cómo funcionan por dentro permite elegir la adecuada: `HashMap` para busc
 
 ## 6. Aplicación en el aula
 
-### 6.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, en el resultado de aprendizaje sobre el uso de colecciones y estructuras dinámicas, y en DAM se amplían en **0486 Acceso a Datos** y **0490 Programación de Servicios y Procesos** (colas y concurrencia).
-
-### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Estructuras dinámicas.*
-
-- **Reto**: sustituir la matriz fija del tema 11 por colecciones que crezcan: una lista del alumnado, un mapa NIA → expediente, una cola de avisos a las familias y un árbol con la organización del centro.
-- **Desarrollo**: primero se programa a mano una lista enlazada y una cola para entender los enlaces; después se pasa al Collections Framework; por último se recorre el árbol del centro con recursividad para calcular medias por nivel.
-- **Producto final**: la aplicación con altas y bajas de matrícula en tiempo de ejecución y una tabla que justifique la colección elegida para cada caso.
-
-### 6.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre corrección de las operaciones, elección razonada de la estructura y eficiencia; coevaluación de la tabla de justificación.
-- **Inclusión educativa**: diagramas de nodos y enlaces en papel antes de programar; ampliación con un grafo de las aulas y el camino mínimo de Dijkstra. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en el módulo 0485 Programación de DAM y DAW, y se amplían en 0486 Acceso a Datos y 0490 Programación de Servicios y Procesos. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado sustituye la matriz fija por una lista, un mapa por NIA, una cola de avisos y un árbol con la organización del centro. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: diagramas de nodos en papel y ampliación con un grafo de aulas y el algoritmo de Dijkstra.
 
 ## 7. Conclusión
 
@@ -200,5 +182,5 @@ Como hemos visto, las estructuras dinámicas reservan memoria al ejecutar y enla
 3. **Lineales**: lista simple, doble, circular · pila LIFO (push, pop; pila de llamadas, deshacer) · cola FIFO (circular, bicola, prioridad; impresión, procesos).
 4. **No lineales**: árbol (raíz, hojas, altura) · binario, recorridos pre/in/post y anchura · ABB O(log n) · AVL, rojinegro, B/B+, montículo · grafo dirigido y ponderado, matriz o listas, DFS y BFS, Dijkstra, Prim, Kruskal.
 5. **Hash y colecciones**: clave → posición, O(1), colisiones · List, Deque, Set, Map; HashMap para el NIA.
-6. **Aula**: 0485 (+0486, 0490) · de matriz fija a lista, mapa, cola y árbol + tabla de justificación.
+6. **Aula**: 0485 (+0486, 0490) · de matriz fija a lista, mapa, cola y árbol + tabla de justificación · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: memoria al ejecutar y nodos enlazados · I: 11 → 23/26 → 27 → 16/17 → 66 · N: elegir la colección adecuada.

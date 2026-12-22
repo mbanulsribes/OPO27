@@ -24,9 +24,6 @@
     - 5.2. Limitaciones
     - 5.3. Situación actual
 - 6\. Aplicación en el aula
-    - 6.1. Marco normativo y módulos
-    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 6.3. Evaluación e inclusión
 - 7\. Conclusión
 - 8\. Bibliografía, webgrafía y normativa
 
@@ -178,22 +175,7 @@ Elementos clave:
 
 ## 6. Aplicación en el aula
 
-### 6.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, en los resultados de aprendizaje relativos a la estructura de un programa, el uso de estructuras de control y la programación con subprogramas.
-
-### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Versión de consola.*
-
-- **Reto**: programar en Java un menú que permita introducir las notas de un grupo, validarlas, calcular media, máxima y mínima y mostrar el número de aprobados.
-- **Desarrollo**: primero, diseño descendente en papel; después, cada opción del menú como un subprograma; por último, pruebas con notas límite (0, 5, 10, −1, 11).
-- **Producto final**: el programa funcionando y su diagrama de estructura.
-
-### 6.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre uso correcto de las estructuras, división en funciones, nombres significativos y pruebas; autoevaluación con lista de cotejo.
-- **Inclusión educativa**: esqueleto del programa con huecos; ampliación con estadísticas por evaluación. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en el módulo 0485 Programación de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado programa un menú de consola que valida las notas de un grupo y calcula media, máxima, mínima y aprobados con subprogramas. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: un esqueleto del programa con huecos y ampliación con estadísticas por evaluación.
 
 ## 7. Conclusión
 
@@ -219,5 +201,5 @@ Como hemos visto, la programación estructurada demuestra que cualquier programa
 3. **Estructuras**: secuencia · selección simple, doble, múltiple · iteración while (0+), do-while (1+), for · contador, acumulador, centinela, bandera.
 4. **Subprogramas**: función devuelve valor / procedimiento no · parámetros formales y reales · valor y referencia (Java: copia de la referencia) · ámbito local y global · pila de llamadas.
 5. **Balance**: legible, probable, mantenible · límite en programas grandes → modular y POO · hoy, estructurada por dentro.
-6. **Aula**: 0485 Programación · menú de notas por consola con subprogramas y pruebas límite.
+6. **Aula**: 0485 Programación · menú de notas por consola con subprogramas y pruebas límite · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: tres estructuras + subprogramas · I: 23 → 24 → 26 → 27 → 11/12 → 30 · N: pensar como programadores.

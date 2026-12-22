@@ -27,9 +27,6 @@
     - 6.1. Tipos de documentación
     - 6.2. Buenas prácticas y normas
 - 7\. Aplicación en el aula
-    - 7.1. Marco normativo y módulos
-    - 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 7.3. Evaluación e inclusión
 - 8\. Conclusión
 - 9\. Bibliografía, webgrafía y normativa
 
@@ -181,22 +178,7 @@ Buenas prácticas:
 
 ## 7. Aplicación en el aula
 
-### 7.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DAM y DAW, en los resultados de aprendizaje sobre diseño y realización de pruebas, optimización y documentación del código, y en **0485 Programación**, que aplica pruebas y documentación a los programas del alumnado.
-
-### 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Calidad.*
-
-- **Reto**: el equipo de pruebas recibe la aplicación de otro equipo y tiene que encontrar todos los errores posibles antes de entregarla al «instituto».
-- **Desarrollo**: tabla de particiones y valores límite para la nota; grafo de flujo y complejidad ciclomática de la función de calificar; pruebas JUnit con cobertura JaCoCo; informe de defectos; y documentación Javadoc y manual de usuario.
-- **Producto final**: el plan y el informe de pruebas, el informe de cobertura, la documentación generada y un manual de usuario de una página.
-
-### 7.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre calidad de los casos, cobertura alcanzada, claridad del informe y de la documentación; coevaluación entre equipos.
-- **Inclusión educativa**: plantilla de tabla de casos y pruebas ya iniciadas; ampliación con TDD o integración continua en GitHub Actions. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en los módulos 0487 Entornos de Desarrollo y 0485 Programación de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado diseña casos de prueba con particiones y valores límite, los automatiza con JUnit y documenta la aplicación de otro equipo con Javadoc y un manual de usuario. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: una plantilla de casos y ampliación con TDD.
 
 ## 8. Conclusión
 
@@ -223,5 +205,5 @@ Como hemos visto, probar es buscar errores con técnicas de caja blanca y caja n
 4. **Niveles**: modelo en V: unitarias, integración, sistema, aceptación (alfa, beta) · stubs y mocks · funcionales, no funcionales, regresión, estáticas.
 5. **Herramientas**: JUnit, Mockito, JaCoCo, Selenium, JMeter, SonarQube, integración continua · TDD rojo-verde-refactorizar.
 6. **Documentación**: interna, técnica, de usuario · por qué y no qué · Javadoc, Markdown en Git · al día · ISO 29119 y 26514.
-7. **Aula**: 0487 Entornos (+0485) · el equipo de pruebas caza errores de otro equipo + Javadoc + manual.
+7. **Aula**: 0487 Entornos (+0485) · el equipo de pruebas caza errores de otro equipo + Javadoc + manual · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 8. **FIN** · F: buscar errores y hacer el programa mantenible · I: 23–26, 11/12 → 29 → 48/57 → 66 · N: sin pruebas ni documentación no se entrega.

@@ -27,9 +27,6 @@
     - 5.2. Librerías, frameworks y API
     - 5.3. Buenas prácticas
 - 6\. Aplicación en el aula
-    - 6.1. Marco normativo y módulos
-    - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 6.3. Evaluación e inclusión
 - 7\. Conclusión
 - 8\. Bibliografía, webgrafía y normativa
 
@@ -168,22 +165,7 @@ En la aplicación de notas: Apache PDFBox o iText para generar el boletín en PD
 
 ## 6. Aplicación en el aula
 
-### 6.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (programación modular, subprogramas, recursividad y uso de librerías) y en **0487 Entornos de Desarrollo** (gestión de dependencias con Maven o Gradle).
-
-### 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Versión modular.*
-
-- **Reto**: el programa de consola del tema 25 se reorganiza en paquetes (`notas`, `informes`, `util`) y se le añade la generación del boletín en PDF con una librería externa.
-- **Desarrollo**: cada pareja se encarga de un módulo con una interfaz acordada en clase; se programa una función recursiva para la media por niveles; se integran los módulos y se gestiona la dependencia con Maven.
-- **Producto final**: el proyecto en un repositorio Git con su documentación Javadoc y un boletín en PDF generado.
-
-### 6.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre cohesión y acoplamiento, calidad de las funciones, recursividad correcta e integración; coevaluación entre parejas.
-- **Inclusión educativa**: interfaces ya escritas para quien lo necesite; ampliación con memoización o con una segunda librería. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en los módulos 0485 Programación y 0487 Entornos de Desarrollo de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado reorganiza la aplicación en paquetes por parejas, calcula la media por niveles con una función recursiva y genera el boletín en PDF con una librería gestionada con Maven. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: interfaces ya escritas y ampliación con memoización.
 
 ## 7. Conclusión
 
@@ -209,5 +191,5 @@ Como hemos visto, la programación modular divide el programa en piezas con alta
 3. **Funciones**: una sola cosa, pocos parámetros, sin efectos laterales, pequeñas, contrato, errores, Javadoc, puras · sobrecarga.
 4. **Recursividad**: caso base + caso recursivo · pila y StackOverflow · directa/indirecta, lineal/múltiple, de cola · frente a iterativa · árboles, divide y vencerás, memoización.
 5. **Librerías**: estáticas y dinámicas · estándar y de terceros · Maven, Gradle, pip, npm · librería frente a framework · versiones, licencias, vulnerabilidades.
-6. **Aula**: 0485 y 0487 · reorganizar en paquetes + PDF con librería + media recursiva.
+6. **Aula**: 0485 y 0487 · reorganizar en paquetes + PDF con librería + media recursiva · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 7. **FIN** · F: piezas + funciones + recursividad + librerías · I: 25 → 27 → 12 → 29 → 30 · N: trabajarán en módulos de un proyecto común.

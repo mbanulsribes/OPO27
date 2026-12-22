@@ -27,9 +27,6 @@
     - 6.1. Operaciones y coste
     - 6.2. Limitaciones de las estructuras estáticas
 - 7\. Aplicación en el aula
-    - 7.1. Marco normativo y módulos
-    - 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 7.3. Evaluación e inclusión
 - 8\. Conclusión
 - 9\. Bibliografía, webgrafía y normativa
 
@@ -169,22 +166,7 @@ En la aplicación de notas: ordenar al alumnado por nota media y buscar a la alu
 
 ## 7. Aplicación en el aula
 
-### 7.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, en los resultados de aprendizaje sobre el uso de estructuras de datos (arrays, matrices, cadenas) y la aplicación de algoritmos de búsqueda y ordenación.
-
-### 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Estructuras estáticas.*
-
-- **Reto**: guardar las notas de un grupo en una matriz y los datos de cada alumno en un `record`, y obtener un listado ordenado con la media de cada alumno y de cada módulo.
-- **Desarrollo**: primero un vector con las notas de una alumna; después la matriz del grupo; luego el array de registros; por último, búsqueda por NIA y ordenación por media comparando burbuja y `Arrays.sort`.
-- **Producto final**: el programa y una tabla con los tiempos de ordenación para 30, 1.000 y 100.000 registros ficticios.
-
-### 7.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre elección de la estructura, recorridos correctos, búsqueda y ordenación; autoevaluación con lista de cotejo.
-- **Inclusión educativa**: plantillas con la declaración de las estructuras; ampliación con arrays irregulares o con un enumerado de evaluaciones. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en el módulo 0485 Programación de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado guarda las notas de un grupo en una matriz y en registros, y obtiene un listado ordenado por media con búsqueda por NIA. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: plantillas con las estructuras ya declaradas y ampliación con arrays irregulares.
 
 ## 8. Conclusión
 
@@ -210,5 +192,5 @@ Como hemos visto, las estructuras estáticas (arrays, registros y cadenas) organ
 4. **Registros**: distinto tipo, campos · struct, record (Java 16) · array de registros = tabla.
 5. **Cadenas**: terminador `\0` o String inmutable · operaciones · codificación · enumerados y conjuntos.
 6. **Operaciones**: recorrido O(n), secuencial O(n), binaria O(log n), burbuja O(n²), quicksort O(n log n) · insertar y borrar = desplazar → tema 12.
-7. **Aula**: 0485 · matriz de notas + record + ordenar y buscar + tabla de tiempos.
+7. **Aula**: 0485 · matriz de notas + record + ordenar y buscar + tabla de tiempos · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 8. **FIN** · F: fijo, contiguo, rápido, no crece · I: 1 → 23/25 → 12 → 27 · N: elegir bien la estructura.

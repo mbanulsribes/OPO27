@@ -22,9 +22,6 @@
     - 3.2. Herramientas para pruebas
     - 3.3. Depuradores
 - 4\. Aplicación en el aula
-    - 4.1. Marco normativo y módulos
-    - 4.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-    - 4.3. Evaluación e inclusión
 - 5\. Conclusión
 - 6\. Bibliografía, webgrafía y normativa
 
@@ -126,22 +123,7 @@ En la aplicación de notas: un punto de ruptura en `calcularMedia()` muestra que
 
 ## 4. Aplicación en el aula
 
-### 4.1. Marco normativo y módulos
-
-Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DAM y DAW, en los resultados de aprendizaje sobre el reconocimiento de los elementos y herramientas que intervienen en el desarrollo de un programa, la evaluación de entornos integrados y la verificación del funcionamiento mediante pruebas y depuración, y en **0485 Programación**, que los aplica a diario.
-
-### 4.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
-
-*Herramientas.*
-
-- **Reto**: el equipo recibe una versión de la aplicación con tres errores escondidos y tiene que encontrarlos y corregirlos usando solo las herramientas del entorno.
-- **Desarrollo**: compilar a mano con `javac` y `java` para ver el bytecode; comparar con un lenguaje interpretado; configurar el proyecto en un IDE con Maven; usar el depurador (puntos de ruptura condicionales, paso a paso, inspección) para localizar los errores; escribir una prueba JUnit para cada error corregido.
-- **Producto final**: un informe con capturas de la sesión de depuración, las pruebas que demuestran cada corrección y una comparativa de dos IDE.
-
-### 4.3. Evaluación e inclusión
-
-- **Evaluación**: rúbrica sobre el uso del depurador, la corrección de los errores, las pruebas añadidas y la comparativa; autoevaluación.
-- **Inclusión educativa**: guía paso a paso del depurador para quien lo necesite; ampliación con un analizador léxico sencillo con ANTLR o con integración continua en GitHub Actions. Se aplican los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden 20/2019.
+Estos contenidos se trabajan en los módulos 0487 Entornos de Desarrollo y 0485 Programación de DAM y DAW. Los llevo al aula con la situación de aprendizaje que recorre todo el temario, «El instituto necesita una aplicación de notas», en la que el alumnado localiza con el depurador tres errores escondidos en la aplicación y escribe una prueba JUnit para cada corrección. La evaluación es continua y formativa, con rúbrica, autoevaluación y coevaluación a partir de los resultados de aprendizaje y criterios de evaluación del módulo, y la inclusión se atiende con los principios del Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: una guía paso a paso del depurador y ampliación con integración continua.
 
 ## 5. Conclusión
 
@@ -164,5 +146,5 @@ Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtual
 1. **IES** · I: datos = activo; herramientas que convierten y corrigen · E: javac traduce el 8, la JVM lo ejecuta, el depurador para en la suma · S: T-E-H-P.
 2. **Traductores**: fuente → objeto · tipos: compilador, intérprete, máquina virtual (JIT), preprocesador, intérprete de comandos, ensamblador, transpilador, enlazador (+ cargador) · etapas: análisis léxico (tokens), sintáctico (árbol, BNF), semántico (tipos); síntesis: intermedio, optimización, código final; tabla de símbolos y gestor de errores · herramientas: Lex/Yacc/ANTLR, Make/Maven/Gradle, IDE, Git, IA.
 3. **Prueba de programas**: tipos: blanca/negra, niveles, objetivos, estáticas/dinámicas · herramientas: JUnit, pytest, Mockito, JaCoCo, Selenium, JMeter, SonarQube, CI · depuradores: breakpoints (condicionales), step into/over/out, watches, pila, remota; gdb, jdb, pdb, navegador; logs y perfiladores; la media que sale 7.
-4. **Aplicación en el aula**: 0487 (+0485) · tres errores escondidos + depurador + JUnit + comparativa de IDE.
+4. **Aplicación en el aula**: 0487 (+0485) · tres errores escondidos + depurador + JUnit + comparativa de IDE · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
 5. **Conclusión (FIN)** · F: traducir, probar, depurar · I: 24 → 11/12, 25–27 → 33 → 30 → 66 · N: el IDE y el depurador hacen productivo a cualquier perfil profesional + reflexión: depurar es afrontar errores con método.
