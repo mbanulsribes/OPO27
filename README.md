@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 1 | Representación y comunicación de la información. | Próximamente |
 | 11 | [Organización lógica de los datos. Estructuras estáticas.](temas/tema-11.md) | [Descargar](temas/pdf/tema-11.pdf) |
-| 12 | Organización lógica de los datos. Estructuras dinámicas. | Próximamente |
+| 12 | [Organización lógica de los datos. Estructuras dinámicas.](temas/tema-12.md) | [Descargar](temas/pdf/tema-12.pdf) |
 | 15 | Sistemas operativos. Componentes. Estructura. Funciones. Tipos. | Próximamente |
 | 16 | Sistemas operativos: Gestión de procesos. | Próximamente |
 | 17 | Sistemas operativos: Gestión de memoria. | Próximamente |
