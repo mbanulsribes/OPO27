@@ -26,7 +26,7 @@ def pagina_tema(md, n, t):
     nav = (f'<nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a>'
            f'<a class="btn btn-main" href="pdf/tema-{n}.pdf">Descargar PDF</a></nav>')
     doc = (f'<!doctype html>\n<html lang="es"><head><meta charset="utf-8">'
-           f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+           f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719">'
            f'<title>Tema {n} · {html.escape(t)}</title><link rel="stylesheet" href="../assets/tema.css"></head>'
            f'<body>{nav}{out}</body></html>\n')
     (TEMAS / f"tema-{n}.html").write_text(doc, encoding="utf-8")
@@ -52,7 +52,7 @@ def main():
         if cards:
             secciones.append(f'<section aria-label="{nombre}"><h2>{nombre}</h2><div class="grid">{"".join(cards)}</div></section>')
     index = ('<!doctype html>\n<html lang="es"><head><meta charset="utf-8">'
-             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+             '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719">'
              '<title>Temas · Informática (254)</title><link rel="stylesheet" href="assets/site.css"></head>'
              '<body><header><div class="brand">Oposiciones 2027<span>Informática (254)</span></div></header>'
              '<main><div class="intro"><p class="eyebrow">Temario</p><h1>Temas para estudiar</h1></div>'

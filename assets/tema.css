@@ -1,12 +1,13 @@
-*{box-sizing:border-box}html{background:#f4f6f7;color:#182a32;font-family:Arial,sans-serif;scroll-behavior:smooth}
-body{max-width:900px;margin:auto;padding:28px 40px;line-height:1.6;background:#fff;min-height:100vh;overflow-wrap:break-word}
-.site-nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid #d4dfe2;padding-bottom:18px;margin-bottom:24px}
+*{box-sizing:border-box}html{background:#0b1214;color:#dfe7e9;font-family:Arial,sans-serif;scroll-behavior:smooth;color-scheme:dark}
+body{max-width:900px;margin:auto;padding:28px 40px;line-height:1.65;background:#121c1f;min-height:100vh;overflow-wrap:break-word}
+.site-nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid #2a3a3f;padding-bottom:18px;margin-bottom:24px}
 .site-nav .btn{display:inline-block;padding:8px 14px;border-radius:7px;font-weight:700;text-decoration:none;font-size:.9rem}
-.btn-main{background:#126278;color:#fff}.btn-sec{border:1px solid #126278;color:#126278}
-h1{font-size:1.9rem;line-height:1.2;color:#0f3d4a}h2{font-size:1.45rem;color:#126278;margin-top:38px;border-bottom:1px solid #e1e8ea;padding-bottom:4px}h3{font-size:1.18rem}h4{font-size:1.05rem}
+.btn-main{background:#2b9ab3;color:#06181d}.btn-sec{border:1px solid #4fb4cb;color:#7fd0e2}
+h1{font-size:1.9rem;line-height:1.2;color:#f2f6f7}h2{font-size:1.45rem;color:#6fc3d6;margin-top:38px;border-bottom:1px solid #2a3a3f;padding-bottom:4px}h3{font-size:1.18rem;color:#cfe3e8}h4{font-size:1.05rem;color:#cfe3e8}
+strong{color:#f2f6f7}em{color:#c3d0d4}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem;line-height:1.4;display:block;overflow-x:auto}
-th,td{border:1px solid #cfd9dc;padding:6px 9px;vertical-align:top}th{background:#eaf3f5;text-align:left}
-pre{background:#f4f6f7;padding:12px;overflow:auto;font-size:.88rem;border-radius:6px}code{font-family:Consolas,monospace}
-a{color:#126278}
+th,td{border:1px solid #2f4247;padding:6px 9px;vertical-align:top}th{background:#1b2c31;text-align:left;color:#eef3f4}
+pre{background:#0b1214;border:1px solid #2a3a3f;padding:12px;overflow:auto;font-size:.88rem;border-radius:6px}code{font-family:Consolas,monospace;color:#f3c98b}pre code{color:#d7e3e6}
+a{color:#7fd0e2}
 @media(max-width:700px){body{padding:18px 16px}h1{font-size:1.5rem}}
-@media print{.site-nav{display:none}}
+@media print{.site-nav{display:none}html,body{background:#fff;color:#000}}
