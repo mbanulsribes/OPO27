@@ -6,6 +6,7 @@ Material de preparación del temario para el procedimiento selectivo de la Orden
 | --- | --- |
 | [Plan del temario](plan.md) | Qué temas preparar, en qué orden, formato y calendario de enero a septiembre de 2027 |
 | [Hilo común de los temas](hilo-comun.md) | El viaje de la nota de Lucía, la entrada IES, la conclusión FIN y los trucos de memoria |
+| [Los 30 temas](temas/index.md) | Los temas redactados con el molde común, por paradas del viaje |
 | [Elección de temas](eleccion-temas.md) | Los 74 temas por bloques, con los 30 elegidos, los hechos y los de reserva |
 | [Temario oficial](temario-oficial.md) | Los 74 enunciados literales |
 
