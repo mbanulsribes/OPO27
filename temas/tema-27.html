@@ -46,12 +46,7 @@ escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 de notas»</li>
 <li>5.3. Evaluación e inclusión</li>
 </ul></li>
-<li>6. Conclusión
-<ul>
-<li>6.1. Fundamental: síntesis</li>
-<li>6.2. Interrelación con otros temas</li>
-<li>6.3. Nuestro alumnado</li>
-</ul></li>
+<li>6. Conclusión</li>
 <li>7. Bibliografía, webgrafía y normativa</li>
 </ul>
 <h2 id="1-introducción">1. Introducción</h2>
@@ -246,6 +241,17 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Notificador n <span class="op">:</span> canales<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    n<span class="op">.</span><span class="fu">enviar</span><span class="op">(</span><span class="st">&quot;familia&quot;</span><span class="op">,</span> <span class="st">&quot;Nueva nota: 8 en Programación&quot;</span><span class="op">);</span>   <span class="co">// cada uno a su manera</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>En Python, el polimorfismo se apoya en el <em>duck typing</em>: basta
+con que el objeto tenga el método.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NotificadorCorreo:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> enviar(<span class="va">self</span>, destino, mensaje): <span class="bu">print</span>(<span class="ss">f&quot;Correo a </span><span class="sc">{</span>destino<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>mensaje<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NotificadorMovil:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> enviar(<span class="va">self</span>, destino, mensaje): <span class="bu">print</span>(<span class="ss">f&quot;Móvil de </span><span class="sc">{</span>destino<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>mensaje<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> canal <span class="kw">in</span> (NotificadorCorreo(), NotificadorMovil()):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    canal.enviar(<span class="st">&quot;familia&quot;</span>, <span class="st">&quot;Nueva nota: 8 en Programación&quot;</span>)</span></code></pre></div>
 <p>Los principios <strong>SOLID</strong> (Martin) y los <strong>patrones
 de diseño</strong> (Gamma y otros, 1994) recogen las buenas prácticas
 para usar estas relaciones.</p>
@@ -340,30 +346,24 @@ para el Aprendizaje (DUA) y las medidas de respuesta educativa para la
 inclusión del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="6-conclusión">6. Conclusión</h2>
-<h3 id="61-fundamental-síntesis">6.1. Fundamental: síntesis</h3>
 <p>Como hemos visto, la programación orientada a objetos organiza el
 software en clases y objetos que encapsulan datos y comportamiento, se
 relacionan por asociación, agregación, composición y herencia, y ganan
 flexibilidad con el polimorfismo; C++, Java, PHP y C# son sus lenguajes
-de referencia.</p>
-<h3 id="62-interrelación-con-otros-temas">6.2. Interrelación con otros
-temas</h3>
-<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
-llega aquí desde la programación estructurada y modular (temas 25 y 26)
-y las estructuras de datos (temas 11 y 12); el modelo de clases se
-diseña con UML en la ingeniería del software (temas 50 y 52), se compila
-y depura con las herramientas del tema 29, se prueba (tema 30) y la
-clase <code>Notificador</code> la hace salir por la red hasta el móvil
-de su familia (tema 66).</p>
-<h3 id="63-nuestro-alumnado">6.3. Nuestro alumnado</h3>
-<p>Para nuestro alumnado de Formación Profesional, dominar estos
-contenidos es una competencia clave para su empleabilidad en un sector
-en constante evolución, como se trabaja en los módulos de Programación y
-Entornos de Desarrollo de DAM y DAW, porque la POO es el paradigma que
-se encontrarán en casi cualquier empresa de desarrollo. Como reflexión
-personal, modelar con objetos el propio instituto acerca la abstracción
-al alumnado, porque parte de una realidad que conoce y vive cada
-día.</p>
+de referencia. Este tema no puede entenderse de forma aislada: la nota
+de la alumna llega aquí desde la programación estructurada y modular
+(temas 25 y 26) y las estructuras de datos (temas 11 y 12); el modelo de
+clases se diseña con UML en la ingeniería del software (temas 50 y 52),
+se compila y depura con las herramientas del tema 29, se prueba (tema
+30) y la clase <code>Notificador</code> la hace salir por la red hasta
+el móvil de su familia (tema 66). Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en
+los módulos de Programación y Entornos de Desarrollo de DAM y DAW,
+porque la POO es el paradigma que se encontrarán en casi cualquier
+empresa de desarrollo. Como reflexión personal, modelar con objetos el
+propio instituto acerca la abstracción al alumnado, porque parte de una
+realidad que conoce y vive cada día.</p>
 <h2 id="7-bibliografía-webgrafía-y-normativa">7. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -376,6 +376,7 @@ diseño</em>. Addison-Wesley.</li>
 <li>Martin, R. C. <em>Código limpio</em>. Anaya Multimedia.</li>
 <li>Stroustrup, B. <em>The C++ Programming Language</em>.
 Addison-Wesley.</li>
+<li>Documentación oficial de Python (docs.python.org).</li>
 <li>Documentación oficial de Java (Oracle), C# (Microsoft Learn) y PHP
 (php.net).</li>
 <li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica

@@ -28,9 +28,6 @@
     - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 6.3. Evaluación e inclusión
 - 7\. Conclusión
-    - 7.1. Fundamental: síntesis
-    - 7.2. Interrelación con otros temas
-    - 7.3. Nuestro alumnado
 - 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -148,6 +145,16 @@ Hoy rara vez se programan estas estructuras desde cero: los lenguajes las ofrece
 | `Set` | `HashSet`, `TreeSet` | Tabla hash, árbol rojinegro |
 | `Map` | `HashMap`, `TreeMap` | Tabla hash, árbol rojinegro |
 
+En Python, las equivalentes son `list` (array dinámico), `dict` y `set` (tablas hash), `collections.deque` (pila y cola) y `heapq` (montículo):
+
+```python
+from collections import deque
+avisos = deque()
+avisos.append("Nueva nota: 8")   # encolar
+siguiente = avisos.popleft()     # desencolar (FIFO)
+alumnado = {1234: "Alumna 1"}   # búsqueda por NIA en O(1)
+```
+
 Saber cómo funcionan por dentro permite elegir la adecuada: `HashMap` para buscar a la alumna por su NIA en O(1), `TreeMap` si se quiere el listado ordenado o `ArrayDeque` para la cola de avisos.
 
 ## 6. Aplicación en el aula
@@ -170,17 +177,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 
 ## 7. Conclusión
 
-### 7.1. Fundamental: síntesis
-
-Como hemos visto, las estructuras dinámicas reservan memoria al ejecutar y enlazan nodos para crecer sin límite fijo: listas, pilas y colas en lo lineal; árboles y grafos en lo jerárquico y en red; y tablas hash para el acceso inmediato.
-
-### 7.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna pasa de las estructuras estáticas (tema 11) a las dinámicas; se recorren con algoritmos y recursividad (temas 23 y 26), se encapsulan en clases (tema 27), se apoyan en la gestión de memoria y de procesos del sistema operativo (temas 16 y 17) y el grafo de la red la lleva hasta el móvil de su familia (tema 66).
-
-### 7.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque en cada aplicación real tendrán que elegir la colección adecuada, y en las entrevistas técnicas se lo preguntarán. Como reflexión personal, aunque las colecciones ya vienen hechas, programar una lista enlazada al menos una vez sigue siendo la mejor forma de entender qué ocurre por debajo y elegir con criterio.
+Como hemos visto, las estructuras dinámicas reservan memoria al ejecutar y enlazan nodos para crecer sin límite fijo: listas, pilas y colas en lo lineal; árboles y grafos en lo jerárquico y en red; y tablas hash para el acceso inmediato. Este tema no puede entenderse de forma aislada: la nota de la alumna pasa de las estructuras estáticas (tema 11) a las dinámicas; se recorren con algoritmos y recursividad (temas 23 y 26), se encapsulan en clases (tema 27), se apoyan en la gestión de memoria y de procesos del sistema operativo (temas 16 y 17) y el grafo de la red la lleva hasta el móvil de su familia (tema 66). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque en cada aplicación real tendrán que elegir la colección adecuada, y en las entrevistas técnicas se lo preguntarán. Como reflexión personal, aunque las colecciones ya vienen hechas, programar una lista enlazada al menos una vez sigue siendo la mejor forma de entender qué ocurre por debajo y elegir con criterio.
 
 ## 8. Bibliografía, webgrafía y normativa
 
@@ -188,6 +185,7 @@ Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una
 - Joyanes Aguilar, L.; Zahonero, I. *Estructuras de datos en Java*. McGraw-Hill.
 - Cormen, T. H. y otros. *Introduction to Algorithms*. MIT Press.
 - Knuth, D. E. *The Art of Computer Programming*, vol. 1. Addison-Wesley.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle): *Collections Framework*.
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

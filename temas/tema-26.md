@@ -31,9 +31,6 @@
     - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 6.3. Evaluación e inclusión
 - 7\. Conclusión
-    - 7.1. Fundamental: síntesis
-    - 7.2. Interrelación con otros temas
-    - 7.3. Nuestro alumnado
 - 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -121,6 +118,11 @@ static long factorial(int n) {
 }
 ```
 
+```python
+def factorial(n: int) -> int:
+    return 1 if n <= 1 else n * factorial(n - 1)
+```
+
 ### 4.2. Recursividad y pila de llamadas
 
 Cada llamada ocupa un marco en la **pila de llamadas**; si no se alcanza el caso base, se produce un desbordamiento de pila (`StackOverflowError`).
@@ -184,17 +186,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 
 ## 7. Conclusión
 
-### 7.1. Fundamental: síntesis
-
-Como hemos visto, la programación modular divide el programa en piezas con alta cohesión y bajo acoplamiento, se apoya en funciones bien diseñadas, en la recursividad para los problemas que se definen a sí mismos y en librerías para no reinventar lo que ya existe.
-
-### 7.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí desde la programación estructurada (tema 25); los módulos dan paso a las clases y objetos (tema 27), la recursividad recorre las estructuras dinámicas (tema 12), las librerías las gestionan las herramientas de desarrollo (tema 29) y cada módulo se prueba por separado (tema 30) antes de que el boletín viaje por la red.
-
-### 7.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque en la empresa nunca programarán solos: trabajarán en módulos de un proyecto común. Como reflexión personal, trabajar por módulos en el aula reproduce la forma real de trabajar de los equipos de desarrollo y fomenta la cooperación y la responsabilidad compartida.
+Como hemos visto, la programación modular divide el programa en piezas con alta cohesión y bajo acoplamiento, se apoya en funciones bien diseñadas, en la recursividad para los problemas que se definen a sí mismos y en librerías para no reinventar lo que ya existe. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí desde la programación estructurada (tema 25); los módulos dan paso a las clases y objetos (tema 27), la recursividad recorre las estructuras dinámicas (tema 12), las librerías las gestionan las herramientas de desarrollo (tema 29) y cada módulo se prueba por separado (tema 30) antes de que el boletín viaje por la red. Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque en la empresa nunca programarán solos: trabajarán en módulos de un proyecto común. Como reflexión personal, trabajar por módulos en el aula reproduce la forma real de trabajar de los equipos de desarrollo y fomenta la cooperación y la responsabilidad compartida.
 
 ## 8. Bibliografía, webgrafía y normativa
 
@@ -202,6 +194,7 @@ Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una
 - Joyanes Aguilar, L. *Fundamentos de programación*. McGraw-Hill.
 - Martin, R. C. *Código limpio*. Anaya Multimedia.
 - Cormen, T. H. y otros. *Introduction to Algorithms*. MIT Press.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle) y de Apache Maven.
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

@@ -44,12 +44,7 @@ escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 de notas»</li>
 <li>7.3. Evaluación e inclusión</li>
 </ul></li>
-<li>8. Conclusión
-<ul>
-<li>8.1. Fundamental: síntesis</li>
-<li>8.2. Interrelación con otros temas</li>
-<li>8.3. Nuestro alumnado</li>
-</ul></li>
+<li>8. Conclusión</li>
 <li>9. Bibliografía, webgrafía y normativa</li>
 </ul>
 <h2 id="1-introducción">1. Introducción</h2>
@@ -136,6 +131,10 @@ y accesibles mediante un <strong>índice</strong>.</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span><span class="op">[]</span> notasLucia <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span><span class="dv">6</span><span class="op">];</span>   <span class="co">// 6 módulos de 1.º DAM</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>notasLucia<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">8</span><span class="op">;</span>                     <span class="co">// primer módulo</span></span></code></pre></div>
+<p>En Python, el equivalente habitual es la lista
+(<code>notas = [8, 7, 9, 6, 8, 7]</code>), que en realidad es dinámica;
+para cálculo numérico se usan los arrays de NumPy, de tamaño fijo y tipo
+único.</p>
 <ul>
 <li>En Java y C los índices empiezan en 0.</li>
 <li>El acceso a cualquier posición es directo, de coste O(1): dirección
@@ -174,6 +173,15 @@ se usan clases y, desde Java 16, los <code>record</code>:</li>
 </ul>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Alumno</span><span class="op">(</span><span class="dt">int</span> nia<span class="op">,</span> <span class="bu">String</span> nombre<span class="op">,</span> <span class="dt">double</span><span class="op">[]</span> notas<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>En Python se usan las <em>dataclasses</em>:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Alumno:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    nia: <span class="bu">int</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    nombre: <span class="bu">str</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    notas: <span class="bu">list</span>[<span class="bu">float</span>]</span></code></pre></div>
 <h3 id="43-arrays-de-registros">4.3. Arrays de registros</h3>
 <ul>
 <li>Un <strong>array de registros</strong> representa una tabla: una
@@ -292,25 +300,21 @@ Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión
 del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="8-conclusión">8. Conclusión</h2>
-<h3 id="81-fundamental-síntesis">8.1. Fundamental: síntesis</h3>
 <p>Como hemos visto, las estructuras estáticas (arrays, registros y
 cadenas) organizan los datos en un espacio fijo y contiguo, con acceso
-directo y rápido, a costa de no poder crecer.</p>
-<h3 id="82-interrelación-con-otros-temas">8.2. Interrelación con otros
-temas</h3>
-<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
-se representa en binario (tema 1), se guarda en vectores y registros que
-recorren los algoritmos (tema 23) y las estructuras de control (tema
-25), y cuando la clase crece y cambia, pasa a las estructuras dinámicas
-(tema 12) y a los objetos (tema 27).</p>
-<h3 id="83-nuestro-alumnado">8.3. Nuestro alumnado</h3>
-<p>Para nuestro alumnado de Formación Profesional, dominar estos
-contenidos es una competencia clave para su empleabilidad en un sector
-en constante evolución, como se trabaja en el módulo de Programación de
-DAM y DAW, porque elegir bien la estructura de datos es la mitad de un
-buen programa. Como reflexión personal, entender cómo se guarda un dato
-en memoria ayuda al alumnado a usar después con criterio las colecciones
-y las herramientas de inteligencia artificial que generan código.</p>
+directo y rápido, a costa de no poder crecer. Este tema no puede
+entenderse de forma aislada: la nota de la alumna se representa en
+binario (tema 1), se guarda en vectores y registros que recorren los
+algoritmos (tema 23) y las estructuras de control (tema 25), y cuando la
+clase crece y cambia, pasa a las estructuras dinámicas (tema 12) y a los
+objetos (tema 27). Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en el módulo de
+Programación de DAM y DAW, porque elegir bien la estructura de datos es
+la mitad de un buen programa. Como reflexión personal, entender cómo se
+guarda un dato en memoria ayuda al alumnado a usar después con criterio
+las colecciones y las herramientas de inteligencia artificial que
+generan código.</p>
 <h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -320,6 +324,7 @@ Ediciones del Castillo.</li>
 Java</em>. McGraw-Hill.</li>
 <li>Cormen, T. H. y otros. <em>Introduction to Algorithms</em>. MIT
 Press.</li>
+<li>Documentación oficial de Python (docs.python.org).</li>
 <li>Documentación oficial de Java (Oracle): arrays, <code>String</code>,
 <code>record</code> y <code>enum</code>.</li>
 <li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica

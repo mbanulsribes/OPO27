@@ -28,9 +28,6 @@
     - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 6.3. Evaluación e inclusión
 - 7\. Conclusión
-    - 7.1. Fundamental: síntesis
-    - 7.2. Interrelación con otros temas
-    - 7.3. Nuestro alumnado
 - 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -92,6 +89,17 @@ if (nota < 0 || nota > 10) {
 }
 ```
 
+En Python, los bloques se marcan con la sangría:
+
+```python
+if nota < 0 or nota > 10:
+    print("Nota no válida")
+elif nota >= 5:
+    print("Aprobado")
+else:
+    print("Suspenso")
+```
+
 ### 3.3. Iteración (repetitiva)
 
 Un bloque se repite mientras se cumpla una condición.
@@ -108,6 +116,10 @@ for (double n : notas) {
     suma += n;
 }
 double media = suma / notas.length;
+```
+
+```python
+media = sum(notas) / len(notas)   # o con un bucle: for n in notas: suma += n
 ```
 
 Conceptos asociados: **contador**, **acumulador**, **centinela** (valor que marca el final, por ejemplo −1), e **interruptor** o bandera. Deben evitarse los bucles infinitos y, en la medida de lo posible, las salidas forzadas (`break`) que rompen la regla de una única salida.
@@ -134,6 +146,11 @@ static double media(double[] notas) {      // función
 static void mostrarBoletin(String alumna, double nota) {   // procedimiento
     System.out.println(alumna + ": " + nota);
 }
+```
+
+```python
+def media(notas: list[float]) -> float:   # función
+    return sum(notas) / len(notas)
 ```
 
 ### 4.2. Parámetros, paso de argumentos y ámbito
@@ -179,17 +196,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 
 ## 7. Conclusión
 
-### 7.1. Fundamental: síntesis
-
-Como hemos visto, la programación estructurada demuestra que cualquier programa puede construirse con secuencia, selección e iteración, organizado en funciones y procedimientos mediante diseño descendente.
-
-### 7.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24); se organiza en módulos y librerías (tema 26), se encapsula en objetos (tema 27), se apoya en estructuras de datos (temas 11 y 12) y se prueba antes de viajar por la red (tema 30).
-
-### 7.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque es la primera forma de pensar como profesionales del desarrollo. Como reflexión personal, las tres estructuras básicas son el mejor punto de partida para cualquier persona que empieza a programar, porque le dan seguridad antes de abordar paradigmas más complejos.
+Como hemos visto, la programación estructurada demuestra que cualquier programa puede construirse con secuencia, selección e iteración, organizado en funciones y procedimientos mediante diseño descendente. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24); se organiza en módulos y librerías (tema 26), se encapsula en objetos (tema 27), se apoya en estructuras de datos (temas 11 y 12) y se prueba antes de viajar por la red (tema 30). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque es la primera forma de pensar como profesionales del desarrollo. Como reflexión personal, las tres estructuras básicas son el mejor punto de partida para cualquier persona que empieza a programar, porque le dan seguridad antes de abordar paradigmas más complejos.
 
 ## 8. Bibliografía, webgrafía y normativa
 
@@ -197,6 +204,7 @@ Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una
 - Dijkstra, E. W. (1968). «Go To Statement Considered Harmful». *Communications of the ACM*.
 - Wirth, N. *Algoritmos + estructuras de datos = programas*. Ediciones del Castillo.
 - Joyanes Aguilar, L. *Fundamentos de programación*. McGraw-Hill.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle): *The Java Tutorials*, sección de control de flujo.
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

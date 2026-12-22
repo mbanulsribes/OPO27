@@ -43,12 +43,7 @@ escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 de notas»</li>
 <li>6.3. Evaluación e inclusión</li>
 </ul></li>
-<li>7. Conclusión
-<ul>
-<li>7.1. Fundamental: síntesis</li>
-<li>7.2. Interrelación con otros temas</li>
-<li>7.3. Nuestro alumnado</li>
-</ul></li>
+<li>7. Conclusión</li>
 <li>8. Bibliografía, webgrafía y normativa</li>
 </ul>
 <h2 id="1-introducción">1. Introducción</h2>
@@ -185,6 +180,9 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>n <span class="op">&lt;=</span> <span class="dv">1</span><span class="op">)</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span>          <span class="co">// caso base</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> <span class="fu">factorial</span><span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">);</span>   <span class="co">// caso recursivo</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> factorial(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span> <span class="cf">else</span> n <span class="op">*</span> factorial(n <span class="op">-</span> <span class="dv">1</span>)</span></code></pre></div>
 <h3 id="42-recursividad-y-pila-de-llamadas">4.2. Recursividad y pila de
 llamadas</h3>
 <p>Cada llamada ocupa un marco en la <strong>pila de llamadas</strong>;
@@ -302,28 +300,23 @@ Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión
 del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="7-conclusión">7. Conclusión</h2>
-<h3 id="71-fundamental-síntesis">7.1. Fundamental: síntesis</h3>
 <p>Como hemos visto, la programación modular divide el programa en
 piezas con alta cohesión y bajo acoplamiento, se apoya en funciones bien
 diseñadas, en la recursividad para los problemas que se definen a sí
-mismos y en librerías para no reinventar lo que ya existe.</p>
-<h3 id="72-interrelación-con-otros-temas">7.2. Interrelación con otros
-temas</h3>
-<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
-llega aquí desde la programación estructurada (tema 25); los módulos dan
-paso a las clases y objetos (tema 27), la recursividad recorre las
-estructuras dinámicas (tema 12), las librerías las gestionan las
-herramientas de desarrollo (tema 29) y cada módulo se prueba por
-separado (tema 30) antes de que el boletín viaje por la red.</p>
-<h3 id="73-nuestro-alumnado">7.3. Nuestro alumnado</h3>
-<p>Para nuestro alumnado de Formación Profesional, dominar estos
-contenidos es una competencia clave para su empleabilidad en un sector
-en constante evolución, como se trabaja en los módulos de Programación y
-Entornos de Desarrollo de DAM y DAW, porque en la empresa nunca
-programarán solos: trabajarán en módulos de un proyecto común. Como
-reflexión personal, trabajar por módulos en el aula reproduce la forma
-real de trabajar de los equipos de desarrollo y fomenta la cooperación y
-la responsabilidad compartida.</p>
+mismos y en librerías para no reinventar lo que ya existe. Este tema no
+puede entenderse de forma aislada: la nota de la alumna llega aquí desde
+la programación estructurada (tema 25); los módulos dan paso a las
+clases y objetos (tema 27), la recursividad recorre las estructuras
+dinámicas (tema 12), las librerías las gestionan las herramientas de
+desarrollo (tema 29) y cada módulo se prueba por separado (tema 30)
+antes de que el boletín viaje por la red. Para nuestro alumnado de
+Formación Profesional, dominar estos contenidos es una competencia clave
+para su empleabilidad en un sector en constante evolución, como se
+trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y
+DAW, porque en la empresa nunca programarán solos: trabajarán en módulos
+de un proyecto común. Como reflexión personal, trabajar por módulos en
+el aula reproduce la forma real de trabajar de los equipos de desarrollo
+y fomenta la cooperación y la responsabilidad compartida.</p>
 <h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -334,6 +327,7 @@ McGraw-Hill.</li>
 <li>Martin, R. C. <em>Código limpio</em>. Anaya Multimedia.</li>
 <li>Cormen, T. H. y otros. <em>Introduction to Algorithms</em>. MIT
 Press.</li>
+<li>Documentación oficial de Python (docs.python.org).</li>
 <li>Documentación oficial de Java (Oracle) y de Apache Maven.</li>
 <li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
 3/2020 (LOMLOE).</li>

@@ -22,6 +22,7 @@
     - 4.2. Según su paradigma
     - 4.3. Según su propósito
     - 4.4. Según su forma de ejecución
+    - 4.5. Lenguajes modernos
 - 5\. Traducción y ejecución
     - 5.1. Compilación, interpretación y máquina virtual
     - 5.2. Fases de la traducción
@@ -30,9 +31,6 @@
     - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 6.3. Evaluación e inclusión
 - 7\. Conclusión
-    - 7.1. Fundamental: síntesis
-    - 7.2. Interrelación con otros temas
-    - 7.3. Nuestro alumnado
 - 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -122,6 +120,13 @@ Los lenguajes modernos son **multiparadigma**: Python, JavaScript o Kotlin combi
 
 Compilados, interpretados o híbridos (siguiente apartado).
 
+### 4.5. Lenguajes modernos
+
+- **Python**: interpretado, multiparadigma y de sintaxis muy legible; domina la ciencia de datos y la inteligencia artificial y es hoy uno de los más usados (índice TIOBE).
+- **Kotlin**: moderno y conciso, compatible con Java en la JVM; lenguaje recomendado por Google para Android desde 2019.
+- **Rust**: compilado y tan eficiente como C, pero con seguridad de memoria garantizada por el compilador (sistema de propiedad), sin recolector de basura.
+- **Go** (concurrencia en servidores y la nube) y **TypeScript** (JavaScript con tipos estáticos).
+
 ## 5. Traducción y ejecución
 
 El ordenador solo entiende lenguaje máquina, así que el código fuente debe traducirse:
@@ -158,17 +163,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 
 ## 7. Conclusión
 
-### 7.1. Fundamental: síntesis
-
-Como hemos visto, los lenguajes de programación son el puente entre el algoritmo y la máquina; han evolucionado del binario a lenguajes multiparadigma de alto nivel, y se eligen según sus características, su paradigma y su forma de ejecución.
-
-### 7.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí con un algoritmo ya diseñado (tema 23), que se escribe siguiendo la programación estructurada o la orientada a objetos (temas 25 y 27), se traduce con compiladores e intérpretes (tema 29) y continúa su viaje por la red gracias a protocolos que también se programan (tema 66).
-
-### 7.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque un buen profesional no conoce un lenguaje: sabe elegir el adecuado. Como reflexión personal, más que enseñar un lenguaje concreto, que puede quedar obsoleto, conviene enseñar a aprender lenguajes nuevos con rapidez y autonomía.
+Como hemos visto, los lenguajes de programación son el puente entre el algoritmo y la máquina; han evolucionado del binario a lenguajes multiparadigma de alto nivel, y se eligen según sus características, su paradigma y su forma de ejecución. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí con un algoritmo ya diseñado (tema 23), que se escribe siguiendo la programación estructurada o la orientada a objetos (temas 25 y 27), se traduce con compiladores e intérpretes (tema 29) y continúa su viaje por la red gracias a protocolos que también se programan (tema 66). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque un buen profesional no conoce un lenguaje: sabe elegir el adecuado. Como reflexión personal, más que enseñar un lenguaje concreto, que puede quedar obsoleto, conviene enseñar a aprender lenguajes nuevos con rapidez y autonomía.
 
 ## 8. Bibliografía, webgrafía y normativa
 

@@ -31,9 +31,6 @@
     - 5.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 5.3. Evaluación e inclusión
 - 6\. Conclusión
-    - 6.1. Fundamental: síntesis
-    - 6.2. Interrelación con otros temas
-    - 6.3. Nuestro alumnado
 - 7\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -159,6 +156,19 @@ for (Notificador n : canales) {
 }
 ```
 
+En Python, el polimorfismo se apoya en el *duck typing*: basta con que el objeto tenga el método.
+
+```python
+class NotificadorCorreo:
+    def enviar(self, destino, mensaje): print(f"Correo a {destino}: {mensaje}")
+
+class NotificadorMovil:
+    def enviar(self, destino, mensaje): print(f"Móvil de {destino}: {mensaje}")
+
+for canal in (NotificadorCorreo(), NotificadorMovil()):
+    canal.enviar("familia", "Nueva nota: 8 en Programación")
+```
+
 Los principios **SOLID** (Martin) y los **patrones de diseño** (Gamma y otros, 1994) recogen las buenas prácticas para usar estas relaciones.
 
 ## 4. Lenguajes orientados a objetos
@@ -196,17 +206,7 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW (
 
 ## 6. Conclusión
 
-### 6.1. Fundamental: síntesis
-
-Como hemos visto, la programación orientada a objetos organiza el software en clases y objetos que encapsulan datos y comportamiento, se relacionan por asociación, agregación, composición y herencia, y ganan flexibilidad con el polimorfismo; C++, Java, PHP y C# son sus lenguajes de referencia.
-
-### 6.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí desde la programación estructurada y modular (temas 25 y 26) y las estructuras de datos (temas 11 y 12); el modelo de clases se diseña con UML en la ingeniería del software (temas 50 y 52), se compila y depura con las herramientas del tema 29, se prueba (tema 30) y la clase `Notificador` la hace salir por la red hasta el móvil de su familia (tema 66).
-
-### 6.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque la POO es el paradigma que se encontrarán en casi cualquier empresa de desarrollo. Como reflexión personal, modelar con objetos el propio instituto acerca la abstracción al alumnado, porque parte de una realidad que conoce y vive cada día.
+Como hemos visto, la programación orientada a objetos organiza el software en clases y objetos que encapsulan datos y comportamiento, se relacionan por asociación, agregación, composición y herencia, y ganan flexibilidad con el polimorfismo; C++, Java, PHP y C# son sus lenguajes de referencia. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí desde la programación estructurada y modular (temas 25 y 26) y las estructuras de datos (temas 11 y 12); el modelo de clases se diseña con UML en la ingeniería del software (temas 50 y 52), se compila y depura con las herramientas del tema 29, se prueba (tema 30) y la clase `Notificador` la hace salir por la red hasta el móvil de su familia (tema 66). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Programación y Entornos de Desarrollo de DAM y DAW, porque la POO es el paradigma que se encontrarán en casi cualquier empresa de desarrollo. Como reflexión personal, modelar con objetos el propio instituto acerca la abstracción al alumnado, porque parte de una realidad que conoce y vive cada día.
 
 ## 7. Bibliografía, webgrafía y normativa
 
@@ -215,6 +215,7 @@ Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una
 - Gamma, E.; Helm, R.; Johnson, R.; Vlissides, J. *Patrones de diseño*. Addison-Wesley.
 - Martin, R. C. *Código limpio*. Anaya Multimedia.
 - Stroustrup, B. *The C++ Programming Language*. Addison-Wesley.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle), C# (Microsoft Learn) y PHP (php.net).
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

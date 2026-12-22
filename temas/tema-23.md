@@ -31,9 +31,6 @@
     - 6.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 6.3. Evaluación e inclusión
 - 7\. Conclusión
-    - 7.1. Fundamental: síntesis
-    - 7.2. Interrelación con otros temas
-    - 7.3. Nuestro alumnado
 - 8\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -113,6 +110,16 @@ INICIO
         ESCRIBIR "Error: la nota debe estar entre 0 y 10"
     FIN SI
 FIN
+```
+
+El mismo algoritmo en Python, cuya sintaxis se parece mucho al pseudocódigo:
+
+```python
+def registrar_nota(notas, nota):
+    if 0 <= nota <= 10:
+        notas.append(nota)
+        return sum(notas) / len(notas)   # nueva media
+    raise ValueError("Nota no válida")
 ```
 
 ### 4.3. Diagramas de flujo (ordinogramas)
@@ -203,17 +210,7 @@ Estos contenidos se trabajan en el módulo profesional **0485 Programación**, d
 
 ## 7. Conclusión
 
-### 7.1. Fundamental: síntesis
-
-Como hemos visto, el algoritmo es el núcleo de cualquier solución informática: una secuencia finita y precisa de pasos que se diseña antes de programar, se describe con técnicas como el pseudocódigo o los diagramas N-S y se evalúa por su corrección y su eficiencia.
-
-### 7.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega al aula de programación desde el ordenador y el sistema operativo (temas 1 y 15), y el algoritmo que la valida se convierte en programa con un lenguaje (tema 24) siguiendo la programación estructurada (tema 25), antes de continuar su viaje por la red hasta la familia (tema 65).
-
-### 7.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, donde aprender a pensar el algoritmo antes de escribir el código marca la diferencia. Como reflexión personal, en una época en la que la inteligencia artificial genera código, saber diseñar y evaluar un algoritmo es lo que permite comprobar si ese código es correcto y eficiente.
+Como hemos visto, el algoritmo es el núcleo de cualquier solución informática: una secuencia finita y precisa de pasos que se diseña antes de programar, se describe con técnicas como el pseudocódigo o los diagramas N-S y se evalúa por su corrección y su eficiencia. Este tema no puede entenderse de forma aislada: la nota de la alumna llega al aula de programación desde el ordenador y el sistema operativo (temas 1 y 15), y el algoritmo que la valida se convierte en programa con un lenguaje (tema 24) siguiendo la programación estructurada (tema 25), antes de continuar su viaje por la red hasta la familia (tema 65). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, donde aprender a pensar el algoritmo antes de escribir el código marca la diferencia. Como reflexión personal, en una época en la que la inteligencia artificial genera código, saber diseñar y evaluar un algoritmo es lo que permite comprobar si ese código es correcto y eficiente.
 
 ## 8. Bibliografía, webgrafía y normativa
 

@@ -26,9 +26,6 @@
     - 4.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 4.3. Evaluación e inclusión
 - 5\. Conclusión
-    - 5.1. Fundamental: síntesis
-    - 5.2. Interrelación con otros temas
-    - 5.3. Nuestro alumnado
 - 6\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -123,7 +120,7 @@ Un **depurador** (*debugger*) permite ejecutar un programa de forma controlada p
 - **Pila de llamadas**: ver qué métodos se han llamado hasta llegar al punto actual.
 - **Depuración remota**: conectarse a un programa que se ejecuta en otro equipo o servidor.
 
-Ejemplos: el depurador integrado en IntelliJ, Eclipse o VS Code; `gdb` para C y C++; `jdb` para Java; las herramientas de desarrollo del navegador para JavaScript. Se complementa con los **registros** (*logs*, por ejemplo con Log4j) y los **perfiladores**, que miden tiempo y memoria.
+Ejemplos: el depurador integrado en IntelliJ, Eclipse o VS Code; `gdb` para C y C++; `jdb` para Java; `pdb` para Python; las herramientas de desarrollo del navegador para JavaScript. Se complementa con los **registros** (*logs*, por ejemplo con Log4j) y los **perfiladores**, que miden tiempo y memoria.
 
 En la aplicación de notas: un punto de ruptura en `calcularMedia()` muestra que la suma usa una variable `int` y pierde los decimales, y por eso la media de la alumna sale 7 en lugar de 7,5.
 
@@ -147,23 +144,14 @@ Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DA
 
 ## 5. Conclusión
 
-### 5.1. Fundamental: síntesis
-
-Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtuales y el resto) convierten el código en programas ejecutables siguiendo unas fases de análisis y síntesis, y las herramientas de prueba y los depuradores permiten encontrar y corregir sus errores.
-
-### 5.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí escrita en un lenguaje (tema 24), organizada en estructuras, módulos y clases (temas 11, 12, 25 a 27); se traduce al lenguaje máquina del procesador (tema 33), se prueba con las técnicas del tema 30 y, una vez libre de errores, viaja por la red hasta el móvil de su familia (tema 66).
-
-### 5.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque saber usar bien el IDE y el depurador es lo que distingue a un perfil profesional productivo. Como reflexión personal, enseñar a depurar es enseñar a afrontar un error con método, una competencia útil mucho más allá de la programación.
+Como hemos visto, los traductores (compiladores, intérpretes, máquinas virtuales y el resto) convierten el código en programas ejecutables siguiendo unas fases de análisis y síntesis, y las herramientas de prueba y los depuradores permiten encontrar y corregir sus errores. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí escrita en un lenguaje (tema 24), organizada en estructuras, módulos y clases (temas 11, 12, 25 a 27); se traduce al lenguaje máquina del procesador (tema 33), se prueba con las técnicas del tema 30 y, una vez libre de errores, viaja por la red hasta el móvil de su familia (tema 66). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque saber usar bien el IDE y el depurador es lo que distingue a un perfil profesional productivo. Como reflexión personal, enseñar a depurar es enseñar a afrontar un error con método, una competencia útil mucho más allá de la programación.
 
 ## 6. Bibliografía, webgrafía y normativa
 
 - Aho, A. V.; Lam, M. S.; Sethi, R.; Ullman, J. D. *Compiladores: principios, técnicas y herramientas*. Pearson.
 - Louden, K. C. *Construcción de compiladores: principios y práctica*. Thomson.
 - Myers, G. J. *The Art of Software Testing*. Wiley.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle), JUnit 5, Maven e IntelliJ IDEA.
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

@@ -31,9 +31,6 @@
     - 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 7.3. Evaluación e inclusión
 - 8\. Conclusión
-    - 8.1. Fundamental: síntesis
-    - 8.2. Interrelación con otros temas
-    - 8.3. Nuestro alumnado
 - 9\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -150,6 +147,16 @@ void cincoEsAprobado() {
 }
 ```
 
+El equivalente en Python con pytest:
+
+```python
+import pytest
+
+def test_nota_fuera_de_rango():
+    with pytest.raises(ValueError):
+        validar(11)
+```
+
 ## 6. Documentación de programas
 
 ### 6.1. Tipos de documentación
@@ -192,17 +199,7 @@ Estos contenidos se trabajan en el módulo **0487 Entornos de Desarrollo** de DA
 
 ## 8. Conclusión
 
-### 8.1. Fundamental: síntesis
-
-Como hemos visto, probar es buscar errores con técnicas de caja blanca y caja negra, en todos los niveles del desarrollo y apoyados en herramientas automáticas, y documentar es hacer que el programa se pueda usar y mantener.
-
-### 8.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí tras el algoritmo, el lenguaje, la programación estructurada y modular y las estructuras de datos (temas 23 a 26, 11 y 12); se apoya en las herramientas de desarrollo y depuración (tema 29), en la ingeniería del software y su calidad (temas 48 y 57), y solo cuando supera las pruebas sale del aula hacia la red (tema 66).
-
-### 8.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque en la empresa el código que no está probado ni documentado no se entrega. Como reflexión personal, introducir las pruebas automáticas desde el primer curso crea el hábito de la calidad que hoy exige cualquier empresa del sector.
+Como hemos visto, probar es buscar errores con técnicas de caja blanca y caja negra, en todos los niveles del desarrollo y apoyados en herramientas automáticas, y documentar es hacer que el programa se pueda usar y mantener. Este tema no puede entenderse de forma aislada: la nota de la alumna llega aquí tras el algoritmo, el lenguaje, la programación estructurada y modular y las estructuras de datos (temas 23 a 26, 11 y 12); se apoya en las herramientas de desarrollo y depuración (tema 29), en la ingeniería del software y su calidad (temas 48 y 57), y solo cuando supera las pruebas sale del aula hacia la red (tema 66). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en los módulos de Entornos de Desarrollo y Programación de DAM y DAW, porque en la empresa el código que no está probado ni documentado no se entrega. Como reflexión personal, introducir las pruebas automáticas desde el primer curso crea el hábito de la calidad que hoy exige cualquier empresa del sector.
 
 ## 9. Bibliografía, webgrafía y normativa
 

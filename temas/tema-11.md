@@ -31,9 +31,6 @@
     - 7.2. Situación de aprendizaje: «El instituto necesita una aplicación de notas»
     - 7.3. Evaluación e inclusión
 - 8\. Conclusión
-    - 8.1. Fundamental: síntesis
-    - 8.2. Interrelación con otros temas
-    - 8.3. Nuestro alumnado
 - 9\. Bibliografía, webgrafía y normativa
 
 ## 1. Introducción
@@ -80,6 +77,8 @@ double[] notasLucia = new double[6];   // 6 módulos de 1.º DAM
 notasLucia[0] = 8;                     // primer módulo
 ```
 
+En Python, el equivalente habitual es la lista (`notas = [8, 7, 9, 6, 8, 7]`), que en realidad es dinámica; para cálculo numérico se usan los arrays de NumPy, de tamaño fijo y tipo único.
+
 - En Java y C los índices empiezan en 0.
 - El acceso a cualquier posición es directo, de coste O(1): dirección = dirección base + índice × tamaño del elemento.
 - Acceder fuera de los límites provoca un error (`ArrayIndexOutOfBoundsException`).
@@ -115,6 +114,18 @@ fin registro
 
 ```java
 record Alumno(int nia, String nombre, double[] notas) { }
+```
+
+En Python se usan las *dataclasses*:
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Alumno:
+    nia: int
+    nombre: str
+    notas: list[float]
 ```
 
 ### 4.3. Arrays de registros
@@ -176,23 +187,14 @@ Estos contenidos se trabajan en el módulo **0485 Programación** de DAM y DAW, 
 
 ## 8. Conclusión
 
-### 8.1. Fundamental: síntesis
-
-Como hemos visto, las estructuras estáticas (arrays, registros y cadenas) organizan los datos en un espacio fijo y contiguo, con acceso directo y rápido, a costa de no poder crecer.
-
-### 8.2. Interrelación con otros temas
-
-Este tema no puede entenderse de forma aislada: la nota de la alumna se representa en binario (tema 1), se guarda en vectores y registros que recorren los algoritmos (tema 23) y las estructuras de control (tema 25), y cuando la clase crece y cambia, pasa a las estructuras dinámicas (tema 12) y a los objetos (tema 27).
-
-### 8.3. Nuestro alumnado
-
-Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque elegir bien la estructura de datos es la mitad de un buen programa. Como reflexión personal, entender cómo se guarda un dato en memoria ayuda al alumnado a usar después con criterio las colecciones y las herramientas de inteligencia artificial que generan código.
+Como hemos visto, las estructuras estáticas (arrays, registros y cadenas) organizan los datos en un espacio fijo y contiguo, con acceso directo y rápido, a costa de no poder crecer. Este tema no puede entenderse de forma aislada: la nota de la alumna se representa en binario (tema 1), se guarda en vectores y registros que recorren los algoritmos (tema 23) y las estructuras de control (tema 25), y cuando la clase crece y cambia, pasa a las estructuras dinámicas (tema 12) y a los objetos (tema 27). Para nuestro alumnado de Formación Profesional, dominar estos contenidos es una competencia clave para su empleabilidad en un sector en constante evolución, como se trabaja en el módulo de Programación de DAM y DAW, porque elegir bien la estructura de datos es la mitad de un buen programa. Como reflexión personal, entender cómo se guarda un dato en memoria ayuda al alumnado a usar después con criterio las colecciones y las herramientas de inteligencia artificial que generan código.
 
 ## 9. Bibliografía, webgrafía y normativa
 
 - Wirth, N. *Algoritmos + estructuras de datos = programas*. Ediciones del Castillo.
 - Joyanes Aguilar, L.; Zahonero, I. *Estructuras de datos en Java*. McGraw-Hill.
 - Cormen, T. H. y otros. *Introduction to Algorithms*. MIT Press.
+- Documentación oficial de Python (docs.python.org).
 - Documentación oficial de Java (Oracle): arrays, `String`, `record` y `enum`.
 - Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica 3/2020 (LOMLOE).
 - Ley Orgánica 3/2022, de ordenación e integración de la Formación Profesional; RD 659/2023.

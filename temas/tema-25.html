@@ -40,12 +40,7 @@ escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 de notas»</li>
 <li>6.3. Evaluación e inclusión</li>
 </ul></li>
-<li>7. Conclusión
-<ul>
-<li>7.1. Fundamental: síntesis</li>
-<li>7.2. Interrelación con otros temas</li>
-<li>7.3. Nuestro alumnado</li>
-</ul></li>
+<li>7. Conclusión</li>
 <li>8. Bibliografía, webgrafía y normativa</li>
 </ul>
 <h2 id="1-introducción">1. Introducción</h2>
@@ -142,6 +137,14 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Suspenso&quot;</span><span class="op">);</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>En Python, los bloques se marcan con la sangría:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> nota <span class="op">&lt;</span> <span class="dv">0</span> <span class="kw">or</span> nota <span class="op">&gt;</span> <span class="dv">10</span>:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Nota no válida&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> nota <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Aprobado&quot;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Suspenso&quot;</span>)</span></code></pre></div>
 <h3 id="33-iteración-repetitiva">3.3. Iteración (repetitiva)</h3>
 <p>Un bloque se repite mientras se cumpla una condición.</p>
 <table>
@@ -174,12 +177,14 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    suma <span class="op">+=</span> n<span class="op">;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> media <span class="op">=</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    suma <span class="op">+=</span> n<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> media <span class="op">=</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>media <span class="op">=</span> <span class="bu">sum</span>(notas) <span class="op">/</span> <span class="bu">len</span>(notas)   <span class="co"># o con un bucle: for n in notas: suma += n</span></span></code></pre></div>
 <p>Conceptos asociados: <strong>contador</strong>,
 <strong>acumulador</strong>, <strong>centinela</strong> (valor que marca
 el final, por ejemplo −1), e <strong>interruptor</strong> o bandera.
@@ -218,16 +223,19 @@ programa. Es la herramienta del diseño descendente.</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">double</span> <span class="fu">media</span><span class="op">(</span><span class="dt">double</span><span class="op">[]</span> notas<span class="op">)</span> <span class="op">{</span>      <span class="co">// función</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> suma <span class="op">+=</span> n<span class="op">;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> <span class="fu">mostrarBoletin</span><span class="op">(</span><span class="bu">String</span> alumna<span class="op">,</span> <span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span>   <span class="co">// procedimiento</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>alumna <span class="op">+</span> <span class="st">&quot;: &quot;</span> <span class="op">+</span> nota<span class="op">);</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">double</span> <span class="fu">media</span><span class="op">(</span><span class="dt">double</span><span class="op">[]</span> notas<span class="op">)</span> <span class="op">{</span>      <span class="co">// función</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> suma <span class="op">+=</span> n<span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> <span class="fu">mostrarBoletin</span><span class="op">(</span><span class="bu">String</span> alumna<span class="op">,</span> <span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span>   <span class="co">// procedimiento</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>alumna <span class="op">+</span> <span class="st">&quot;: &quot;</span> <span class="op">+</span> nota<span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> media(notas: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">float</span>:   <span class="co"># función</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(notas) <span class="op">/</span> <span class="bu">len</span>(notas)</span></code></pre></div>
 <h3 id="42-parámetros-paso-de-argumentos-y-ámbito">4.2. Parámetros, paso
 de argumentos y ámbito</h3>
 <p>Elementos clave:</p>
@@ -296,26 +304,21 @@ de respuesta educativa para la inclusión del Decreto 104/2018 y la Orden
 20/2019.</li>
 </ul>
 <h2 id="7-conclusión">7. Conclusión</h2>
-<h3 id="71-fundamental-síntesis">7.1. Fundamental: síntesis</h3>
 <p>Como hemos visto, la programación estructurada demuestra que
 cualquier programa puede construirse con secuencia, selección e
 iteración, organizado en funciones y procedimientos mediante diseño
-descendente.</p>
-<h3 id="72-interrelación-con-otros-temas">7.2. Interrelación con otros
-temas</h3>
-<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
-llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24); se
-organiza en módulos y librerías (tema 26), se encapsula en objetos (tema
-27), se apoya en estructuras de datos (temas 11 y 12) y se prueba antes
-de viajar por la red (tema 30).</p>
-<h3 id="73-nuestro-alumnado">7.3. Nuestro alumnado</h3>
-<p>Para nuestro alumnado de Formación Profesional, dominar estos
-contenidos es una competencia clave para su empleabilidad en un sector
-en constante evolución, como se trabaja en el módulo de Programación de
-DAM y DAW, porque es la primera forma de pensar como profesionales del
-desarrollo. Como reflexión personal, las tres estructuras básicas son el
-mejor punto de partida para cualquier persona que empieza a programar,
-porque le dan seguridad antes de abordar paradigmas más complejos.</p>
+descendente. Este tema no puede entenderse de forma aislada: la nota de
+la alumna llega aquí con un algoritmo (tema 23) y un lenguaje (tema 24);
+se organiza en módulos y librerías (tema 26), se encapsula en objetos
+(tema 27), se apoya en estructuras de datos (temas 11 y 12) y se prueba
+antes de viajar por la red (tema 30). Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en el
+módulo de Programación de DAM y DAW, porque es la primera forma de
+pensar como profesionales del desarrollo. Como reflexión personal, las
+tres estructuras básicas son el mejor punto de partida para cualquier
+persona que empieza a programar, porque le dan seguridad antes de
+abordar paradigmas más complejos.</p>
 <h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
@@ -328,6 +331,7 @@ ACM</em>.</li>
 Ediciones del Castillo.</li>
 <li>Joyanes Aguilar, L. <em>Fundamentos de programación</em>.
 McGraw-Hill.</li>
+<li>Documentación oficial de Python (docs.python.org).</li>
 <li>Documentación oficial de Java (Oracle): <em>The Java Tutorials</em>,
 sección de control de flujo.</li>
 <li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica

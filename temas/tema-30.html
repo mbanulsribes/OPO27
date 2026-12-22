@@ -43,12 +43,7 @@ escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
 de notas»</li>
 <li>7.3. Evaluación e inclusión</li>
 </ul></li>
-<li>8. Conclusión
-<ul>
-<li>8.1. Fundamental: síntesis</li>
-<li>8.2. Interrelación con otros temas</li>
-<li>8.3. Nuestro alumnado</li>
-</ul></li>
+<li>8. Conclusión</li>
 <li>9. Bibliografía, webgrafía y normativa</li>
 </ul>
 <h2 id="1-introducción">1. Introducción</h2>
@@ -259,6 +254,13 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">cincoEsAprobado</span><span class="op">()</span> <span class="op">{</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">assertEquals</span><span class="op">(</span><span class="st">&quot;Aprobado&quot;</span><span class="op">,</span> Nota<span class="op">.</span><span class="fu">calificar</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>El equivalente en Python con pytest:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pytest</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_nota_fuera_de_rango():</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> pytest.raises(<span class="pp">ValueError</span>):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        validar(<span class="dv">11</span>)</span></code></pre></div>
 <h2 id="6-documentación-de-programas">6. Documentación de programas</h2>
 <h3 id="61-tipos-de-documentación">6.1. Tipos de documentación</h3>
 <p>Documentar es explicar el programa para quien lo va a usar, mantener
@@ -347,27 +349,22 @@ Aprendizaje (DUA) y las medidas de respuesta educativa para la inclusión
 del Decreto 104/2018 y la Orden 20/2019.</li>
 </ul>
 <h2 id="8-conclusión">8. Conclusión</h2>
-<h3 id="81-fundamental-síntesis">8.1. Fundamental: síntesis</h3>
 <p>Como hemos visto, probar es buscar errores con técnicas de caja
 blanca y caja negra, en todos los niveles del desarrollo y apoyados en
 herramientas automáticas, y documentar es hacer que el programa se pueda
-usar y mantener.</p>
-<h3 id="82-interrelación-con-otros-temas">8.2. Interrelación con otros
-temas</h3>
-<p>Este tema no puede entenderse de forma aislada: la nota de la alumna
-llega aquí tras el algoritmo, el lenguaje, la programación estructurada
-y modular y las estructuras de datos (temas 23 a 26, 11 y 12); se apoya
-en las herramientas de desarrollo y depuración (tema 29), en la
-ingeniería del software y su calidad (temas 48 y 57), y solo cuando
-supera las pruebas sale del aula hacia la red (tema 66).</p>
-<h3 id="83-nuestro-alumnado">8.3. Nuestro alumnado</h3>
-<p>Para nuestro alumnado de Formación Profesional, dominar estos
-contenidos es una competencia clave para su empleabilidad en un sector
-en constante evolución, como se trabaja en los módulos de Entornos de
-Desarrollo y Programación de DAM y DAW, porque en la empresa el código
-que no está probado ni documentado no se entrega. Como reflexión
-personal, introducir las pruebas automáticas desde el primer curso crea
-el hábito de la calidad que hoy exige cualquier empresa del sector.</p>
+usar y mantener. Este tema no puede entenderse de forma aislada: la nota
+de la alumna llega aquí tras el algoritmo, el lenguaje, la programación
+estructurada y modular y las estructuras de datos (temas 23 a 26, 11 y
+12); se apoya en las herramientas de desarrollo y depuración (tema 29),
+en la ingeniería del software y su calidad (temas 48 y 57), y solo
+cuando supera las pruebas sale del aula hacia la red (tema 66). Para
+nuestro alumnado de Formación Profesional, dominar estos contenidos es
+una competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en los módulos de Entornos de Desarrollo y
+Programación de DAM y DAW, porque en la empresa el código que no está
+probado ni documentado no se entrega. Como reflexión personal,
+introducir las pruebas automáticas desde el primer curso crea el hábito
+de la calidad que hoy exige cualquier empresa del sector.</p>
 <h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
 y normativa</h2>
 <ul>
