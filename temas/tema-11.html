@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 11 · Organización lógica de los datos. Estructuras estáticas</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-11.pdf">Descargar PDF</a></nav><h1
+id="tema-11-organización-lógica-de-los-datos-estructuras-estáticas">Tema
+11. Organización lógica de los datos. Estructuras estáticas</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>T-A-R-C</strong> («Tu Agenda Recoge Calificaciones»): Tipos de
+datos, Arrays, Registros, Cadenas.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>Datos, tipos y estructuras de datos</li>
+<li>Arrays: vectores y matrices</li>
+<li>Registros</li>
+<li>Cadenas de caracteres y conjuntos</li>
+<li>Operaciones básicas: recorrido, búsqueda y ordenación</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. Pero un dato suelto sirve de poco: hay que organizarlo
+para poder guardarlo, recorrerlo y encontrarlo rápido. Wirth lo resumió
+en el título de su libro: <em>algoritmos + estructuras de datos =
+programas</em>.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. En el aula de programación, ese 8 no viaja solo: se
+guarda junto a las otras notas de Lucía en un vector, junto a su nombre
+y su NIA en un registro, y las notas de toda la clase forman una matriz
+alumnos × módulos.</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: los conceptos de dato, tipo y estructura de datos;
+los arrays; los registros; las cadenas y los conjuntos; las operaciones
+básicas sobre estas estructuras; y, por último, su aplicación en el
+aula.</p>
+<h2 id="2-datos-tipos-y-estructuras-de-datos">2. Datos, tipos y
+estructuras de datos</h2>
+<p>Un <strong>dato</strong> es la representación de un hecho, y su
+<strong>tipo</strong> determina qué valores puede tomar, cuánta memoria
+ocupa y qué operaciones admite.</p>
+<ul>
+<li><strong>Tipos simples o primitivos</strong>: entero
+(<code>int</code>, <code>long</code>), real (<code>float</code>,
+<code>double</code>), carácter (<code>char</code>), lógico
+(<code>boolean</code>). Su representación interna (complemento a dos,
+IEEE 754, Unicode) se estudia en el tema 1.</li>
+<li><strong>Tipos estructurados</strong>: agrupan varios datos bajo un
+mismo nombre. Son las <strong>estructuras de datos</strong>.</li>
+<li><strong>Tipo abstracto de datos (TAD)</strong>: un conjunto de
+valores y de operaciones definido por lo que hace, no por cómo se
+implementa.</li>
+</ul>
+<p>Clasificación de las estructuras de datos:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Criterio</th>
+<th>Tipos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tamaño en memoria</td>
+<td><strong>Estáticas</strong> (tamaño fijo, decidido al compilar o al
+crearlas) y <strong>dinámicas</strong> (crecen y decrecen al ejecutar,
+tema 12)</td>
+</tr>
+<tr class="even">
+<td>Organización</td>
+<td><strong>Lineales</strong> (array, lista, pila, cola) y <strong>no
+lineales</strong> (árbol, grafo)</td>
+</tr>
+<tr class="odd">
+<td>Tipo de elementos</td>
+<td><strong>Homogéneas</strong> (array) y <strong>heterogéneas</strong>
+(registro)</td>
+</tr>
+<tr class="even">
+<td>Ubicación</td>
+<td><strong>Internas</strong> (memoria principal) y
+<strong>externas</strong> (ficheros, bases de datos)</td>
+</tr>
+</tbody>
+</table>
+<p>Las <strong>estructuras estáticas</strong> reservan un espacio fijo,
+normalmente <strong>contiguo</strong> en memoria. Su ventaja es el
+acceso directo y rápido; su inconveniente, que no pueden crecer y pueden
+desperdiciar espacio.</p>
+<h2 id="3-arrays-vectores-y-matrices">3. Arrays: vectores y
+matrices</h2>
+<p>Un <strong>array</strong> es una colección de un número fijo de
+elementos <strong>del mismo tipo</strong>, almacenados de forma contigua
+y accesibles mediante un <strong>índice</strong>.</p>
+<h3 id="31-vectores-una-dimensión">3.1. Vectores (una dimensión)</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span><span class="op">[]</span> notasLucia <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span><span class="dv">6</span><span class="op">];</span>   <span class="co">// 6 módulos de 1.º DAM</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>notasLucia<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">8</span><span class="op">;</span>                     <span class="co">// primer módulo</span></span></code></pre></div>
+<ul>
+<li>En Java y C los índices empiezan en 0.</li>
+<li>El acceso a cualquier posición es directo, de coste O(1): dirección
+= dirección base + índice × tamaño del elemento.</li>
+<li>Acceder fuera de los límites provoca un error
+(<code>ArrayIndexOutOfBoundsException</code>).</li>
+</ul>
+<h3 id="32-matrices-dos-o-más-dimensiones">3.2. Matrices (dos o más
+dimensiones)</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span><span class="op">[][]</span> notasGrupo <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span><span class="dv">30</span><span class="op">][</span><span class="dv">6</span><span class="op">];</span>   <span class="co">// 30 alumnos × 6 módulos</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>notasGrupo<span class="op">[</span><span class="dv">12</span><span class="op">][</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">8</span><span class="op">;</span>                       <span class="co">// Lucía, Programación</span></span></code></pre></div>
+<ul>
+<li>En memoria se guardan <strong>por filas</strong> (C, Java) o
+<strong>por columnas</strong> (Fortran).</li>
+<li>En Java una matriz es un array de arrays, y las filas pueden tener
+longitudes distintas (<em>arrays irregulares</em>).</li>
+<li>Usos: tablas, tableros, imágenes (píxeles), matrices
+matemáticas.</li>
+</ul>
+<h2 id="4-registros">4. Registros</h2>
+<p>Un <strong>registro</strong> agrupa datos <strong>de distinto
+tipo</strong> relacionados con una misma entidad. Cada componente se
+llama <strong>campo</strong>.</p>
+<pre><code>registro Alumno
+    nia: entero
+    nombre: cadena
+    notas: vector[6] de real
+fin registro</code></pre>
+<ul>
+<li>En C es <code>struct</code>; en Pascal, <code>record</code>; en Java
+se usan clases y, desde Java 16, los <code>record</code>:</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Alumno</span><span class="op">(</span><span class="dt">int</span> nia<span class="op">,</span> <span class="bu">String</span> nombre<span class="op">,</span> <span class="dt">double</span><span class="op">[]</span> notas<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<ul>
+<li>Un <strong>array de registros</strong> representa una tabla: una
+fila por alumno y una columna por campo. Es la idea que, guardada en
+disco, da lugar a los ficheros de registros y a las tablas de una base
+de datos.</li>
+</ul>
+<h2 id="5-cadenas-de-caracteres-y-conjuntos">5. Cadenas de caracteres y
+conjuntos</h2>
+<h3 id="51-cadenas">5.1. Cadenas</h3>
+<p>Una <strong>cadena</strong> es una secuencia de caracteres. Puede
+implementarse:</p>
+<ul>
+<li>Como <strong>array de caracteres con terminador</strong>
+<code>'\0'</code> (C).</li>
+<li>Como <strong>objeto inmutable</strong> (<code>String</code> en Java
+y Python). Para modificarlas a menudo se usan <code>StringBuilder</code>
+o similares.</li>
+</ul>
+<p>Operaciones habituales: longitud, concatenación, extracción de
+subcadenas, búsqueda, comparación y conversión a número. La codificación
+(ASCII, UTF-8, UTF-16) determina cuánto ocupa cada carácter.</p>
+<h3 id="52-conjuntos-y-enumerados">5.2. Conjuntos y enumerados</h3>
+<ul>
+<li><strong>Enumerado</strong>: tipo con una lista cerrada de valores
+(<code>enum Evaluacion {PRIMERA, SEGUNDA, FINAL}</code>).</li>
+<li><strong>Conjunto</strong>: colección sin orden ni repetidos, con
+operaciones de unión, intersección y pertenencia. En Pascal es un tipo
+estático (<code>set of</code>); en Java, <code>EnumSet</code> o
+<code>HashSet</code>.</li>
+</ul>
+<h2 id="6-operaciones-básicas-recorrido-búsqueda-y-ordenación">6.
+Operaciones básicas: recorrido, búsqueda y ordenación</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Operación</th>
+<th>Algoritmos</th>
+<th>Coste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recorrido</td>
+<td>Bucle <code>for</code> sobre todos los elementos</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>Búsqueda secuencial</td>
+<td>Comparar uno a uno</td>
+<td>O(n)</td>
+</tr>
+<tr class="odd">
+<td>Búsqueda binaria</td>
+<td>Partir a la mitad un array <strong>ordenado</strong></td>
+<td>O(log n)</td>
+</tr>
+<tr class="even">
+<td>Ordenación simple</td>
+<td>Burbuja, selección, inserción</td>
+<td>O(n²)</td>
+</tr>
+<tr class="odd">
+<td>Ordenación avanzada</td>
+<td><em>Quicksort</em>, <em>mergesort</em></td>
+<td>O(n log n)</td>
+</tr>
+<tr class="even">
+<td>Inserción o borrado</td>
+<td>Desplazar los elementos posteriores</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>La inserción y el borrado son lentos en un array porque hay que
+desplazar elementos, y el tamaño fijo limita el crecimiento. Estas dos
+limitaciones justifican las estructuras dinámicas del tema 12. El diseño
+y la eficiencia de estos algoritmos se estudian en el tema 23.</p>
+<p>En la aplicación de notas: ordenar a los alumnos por nota media y
+buscar a Lucía por su NIA con búsqueda binaria.</p>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo <strong>0485
+Programación</strong> de DAM y DAW, en los resultados de aprendizaje
+sobre el uso de estructuras de datos (arrays, matrices, cadenas) y la
+aplicación de algoritmos de búsqueda y ordenación.</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (estructuras estáticas).</p>
+<ul>
+<li><strong>Reto</strong>: guardar las notas de un grupo en una matriz y
+los datos de cada alumno en un <code>record</code>, y obtener un listado
+ordenado con la media de cada alumno y de cada módulo.</li>
+<li><strong>Desarrollo</strong>: primero un vector con las notas de una
+alumna; después la matriz del grupo; luego el array de registros; por
+último, búsqueda por NIA y ordenación por media comparando burbuja y
+<code>Arrays.sort</code>.</li>
+<li><strong>Producto final</strong>: el programa y una tabla con los
+tiempos de ordenación para 30, 1.000 y 100.000 alumnos ficticios.</li>
+<li><strong>Evaluación</strong>: rúbrica sobre elección de la
+estructura, recorridos correctos, búsqueda y ordenación; autoevaluación
+con lista de cotejo.</li>
+<li><strong>Atención a la diversidad</strong>: plantillas con la
+declaración de las estructuras; ampliación con arrays irregulares o con
+un enumerado de evaluaciones.</li>
+</ul>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, las estructuras estáticas
+(arrays, registros y cadenas) organizan los datos en un espacio fijo y
+contiguo, con acceso directo y rápido, a costa de no poder crecer.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía se representa en binario (tema 1), se guarda en
+vectores y registros que recorren los algoritmos (tema 23) y las
+estructuras de control (tema 25), y cuando la clase crece y cambia, pasa
+a las estructuras dinámicas (tema 12) y a los objetos (tema 27).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en el módulo de
+Programación de DAM y DAW, porque elegir bien la estructura de datos es
+la mitad de un buen programa.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Wirth, N. <em>Algoritmos + estructuras de datos = programas</em>.
+Ediciones del Castillo.</li>
+<li>Joyanes Aguilar, L.; Zahonero, I. <em>Estructuras de datos en
+Java</em>. McGraw-Hill.</li>
+<li>Cormen, T. H. y otros. <em>Introduction to Algorithms</em>. MIT
+Press.</li>
+<li>Documentación oficial de Java (Oracle): arrays, <code>String</code>,
+<code>record</code> y <code>enum</code>.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; algoritmos + estructuras =
+programas · E: el 8 en un vector, en un registro y en la matriz del
+grupo · S: T-A-R-C.</li>
+<li><strong>Tipos</strong>: simples y estructurados · TAD ·
+estáticas/dinámicas, lineales/no lineales, homogéneas/heterogéneas,
+internas/externas · estático = fijo y contiguo.</li>
+<li><strong>Arrays</strong>: mismo tipo, índice desde 0, acceso O(1),
+fuera de límites = error · matrices por filas, arrays de arrays,
+irregulares.</li>
+<li><strong>Registros</strong>: distinto tipo, campos · struct, record
+(Java 16) · array de registros = tabla.</li>
+<li><strong>Cadenas</strong>: terminador <code>\0</code> o String
+inmutable · operaciones · codificación · enumerados y conjuntos.</li>
+<li><strong>Operaciones</strong>: recorrido O(n), secuencial O(n),
+binaria O(log n), burbuja O(n²), quicksort O(n log n) · insertar y
+borrar = desplazar → tema 12.</li>
+<li><strong>Aula</strong>: 0485 · matriz de notas + record + ordenar y
+buscar + tabla de tiempos.</li>
+<li><strong>FIN</strong> · F: fijo, contiguo, rápido, no crece · I: 1 →
+23/25 → 12 → 27 · N: elegir bien la estructura.</li>
+</ol>
+</body></html>

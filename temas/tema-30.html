@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 30 · Prueba y documentación de programas. Técnicas</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-30.pdf">Descargar PDF</a></nav><h1 id="tema-30-prueba-y-documentación-de-programas-técnicas">Tema 30.
+Prueba y documentación de programas. Técnicas</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>P-C-N-D</strong> («Probar Cada Nota Despacio»): Principios, Caja
+blanca y negra, Niveles, Documentación.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>La prueba del software: conceptos y principios</li>
+<li>Técnicas de diseño de casos de prueba</li>
+<li>Niveles y tipos de prueba</li>
+<li>Herramientas y automatización</li>
+<li>Documentación de programas</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. Un error en el software que los maneja puede costar
+dinero, prestigio o, en un instituto, la nota de un alumno. Por eso
+probar y documentar no es un trámite final, sino una parte del
+desarrollo tan importante como programar.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. Antes de salir del aula de programación hay que
+asegurarse de que el código que valida y guarda el 8 funciona: ¿qué pasa
+si se teclea un 11, un −1 o «ocho»? ¿Y si la media sale 4,999? Y otra
+persona tiene que poder entender ese código el año que viene.</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: los conceptos y principios de la prueba; las
+técnicas de diseño de casos; los niveles y tipos de prueba; las
+herramientas; la documentación; y, por último, su aplicación en el
+aula.</p>
+<h2 id="2-la-prueba-del-software-conceptos-y-principios">2. La prueba
+del software: conceptos y principios</h2>
+<p><strong>Probar</strong> es ejecutar un programa con la intención de
+encontrar errores (Myers). No sirve para demostrar que no los hay: «las
+pruebas pueden mostrar la presencia de errores, nunca su ausencia»
+(Dijkstra).</p>
+<p>Conceptos:</p>
+<ul>
+<li><strong>Error</strong> (equivocación humana) →
+<strong>defecto</strong> o fallo en el código (<em>bug</em>) →
+<strong>fallo</strong> observable al ejecutar.</li>
+<li><strong>Caso de prueba</strong>: entradas, condiciones de ejecución
+y <strong>resultado esperado</strong>.</li>
+<li><strong>Verificación</strong> («¿construimos bien el producto?») y
+<strong>validación</strong> («¿construimos el producto correcto?»).</li>
+<li><strong>Depuración</strong>: localizar y corregir el defecto una vez
+detectado (tema 29).</li>
+</ul>
+<p>Principios (ISTQB):</p>
+<ol type="1">
+<li>Las pruebas muestran la presencia de defectos.</li>
+<li>Las pruebas exhaustivas son imposibles: hay que elegir casos.</li>
+<li>Probar pronto: un defecto es más barato cuanto antes se
+encuentra.</li>
+<li>Los defectos se agrupan en pocos módulos.</li>
+<li>Paradoja del pesticida: repetir las mismas pruebas deja de encontrar
+errores nuevos.</li>
+<li>Las pruebas dependen del contexto.</li>
+<li>La ausencia de errores no garantiza que el sistema sea útil.</li>
+</ol>
+<h2 id="3-técnicas-de-diseño-de-casos-de-prueba">3. Técnicas de diseño
+de casos de prueba</h2>
+<h3 id="31-caja-blanca-estructurales">3.1. Caja blanca
+(estructurales)</h3>
+<p>Se diseñan conociendo el código interno.</p>
+<ul>
+<li><strong>Cobertura</strong>: de sentencias (cada instrucción se
+ejecuta al menos una vez), de decisiones o ramas (cada condición toma
+verdadero y falso) y de condiciones.</li>
+<li><strong>Camino básico (McCabe)</strong>: se dibuja el grafo de flujo
+y se calcula la <strong>complejidad ciclomática</strong> V(G) = aristas
+− nodos + 2 = número de condiciones + 1. Indica cuántos caminos
+independientes hay que probar.</li>
+<li><strong>Pruebas de bucles</strong>: cero, una, dos, n y n+1
+iteraciones.</li>
+</ul>
+<p>Ejemplo: la función que dice si la nota es válida, aprobada o
+suspensa tiene dos condiciones, así que V(G) = 3 caminos.</p>
+<h3 id="32-caja-negra-funcionales">3.2. Caja negra (funcionales)</h3>
+<p>Se diseñan a partir de la especificación, sin mirar el código.</p>
+<ul>
+<li><strong>Particiones de equivalencia</strong>: se dividen las
+entradas en clases que el programa debería tratar igual y se prueba un
+valor de cada una.</li>
+<li><strong>Análisis de valores límite</strong>: se prueban los bordes
+de cada clase, donde más errores aparecen.</li>
+<li><strong>Tablas de decisión</strong> y <strong>transición de
+estados</strong>, para combinaciones de condiciones.</li>
+<li><strong>Conjetura de errores</strong>: casos basados en la
+experiencia (vacío, nulo, texto en un campo numérico).</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Válida / no válida</th>
+<th>Valores de prueba (límites)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nota &lt; 0</td>
+<td>No válida</td>
+<td>−0,01</td>
+</tr>
+<tr class="even">
+<td>0 ≤ nota &lt; 5</td>
+<td>Válida: suspenso</td>
+<td>0 · 4,99</td>
+</tr>
+<tr class="odd">
+<td>5 ≤ nota ≤ 10</td>
+<td>Válida: aprobado</td>
+<td>5 · 10</td>
+</tr>
+<tr class="even">
+<td>nota &gt; 10</td>
+<td>No válida</td>
+<td>10,01</td>
+</tr>
+<tr class="odd">
+<td>No numérica</td>
+<td>No válida</td>
+<td>«ocho», vacío</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-caja-gris">3.3. Caja gris</h3>
+<p>Combina ambas: conoce parte de la estructura interna (por ejemplo, la
+base de datos) y prueba desde fuera.</p>
+<h2 id="4-niveles-y-tipos-de-prueba">4. Niveles y tipos de prueba</h2>
+<h3 id="41-niveles-modelo-en-v">4.1. Niveles (modelo en V)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Nivel</th>
+<th>Qué prueba</th>
+<th>Quién</th>
+<th>Se compara con</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Unitarias</strong></td>
+<td>Cada función o clase aislada</td>
+<td>Desarrollador</td>
+<td>Diseño detallado</td>
+</tr>
+<tr class="even">
+<td><strong>Integración</strong></td>
+<td>La comunicación entre módulos (descendente, ascendente,
+<em>sandwich</em>)</td>
+<td>Desarrolladores</td>
+<td>Diseño de la arquitectura</td>
+</tr>
+<tr class="odd">
+<td><strong>Sistema</strong></td>
+<td>El sistema completo, requisitos funcionales y no funcionales</td>
+<td>Equipo de pruebas</td>
+<td>Requisitos</td>
+</tr>
+<tr class="even">
+<td><strong>Aceptación</strong></td>
+<td>Que el cliente da el visto bueno (pruebas alfa y beta)</td>
+<td>Usuario o cliente</td>
+<td>Necesidades del cliente</td>
+</tr>
+</tbody>
+</table>
+<p>Para aislar un módulo se usan <strong>dobles de prueba</strong>:
+<em>stubs</em> (sustituyen a un módulo llamado) y <em>mocks</em>
+(simulan un objeto y comprueban cómo se le llama).</p>
+<h3 id="42-tipos">4.2. Tipos</h3>
+<ul>
+<li><strong>Funcionales</strong>: hace lo que debe.</li>
+<li><strong>No funcionales</strong>: rendimiento y carga (¿aguanta que
+1.000 familias consulten la nota a la vez?), seguridad, usabilidad,
+accesibilidad y compatibilidad.</li>
+<li><strong>De regresión</strong>: tras cada cambio se repiten las
+pruebas para comprobar que no se ha roto nada; son la razón principal
+para automatizar.</li>
+<li><strong>Estáticas</strong>: sin ejecutar el código, como las
+revisiones e inspecciones de código y el análisis estático.</li>
+</ul>
+<h2 id="5-herramientas-y-automatización">5. Herramientas y
+automatización</h2>
+<ul>
+<li><strong>Pruebas unitarias</strong>: JUnit 5 (Java), pytest (Python),
+Jest (JavaScript). Con <strong>Mockito</strong> se crean
+<em>mocks</em>.</li>
+<li><strong>Cobertura</strong>: JaCoCo informa del porcentaje de líneas
+y ramas cubiertas.</li>
+<li><strong>Interfaz y extremo a extremo</strong>: Selenium,
+Playwright.</li>
+<li><strong>Rendimiento</strong>: JMeter.</li>
+<li><strong>Análisis estático</strong>: SonarQube, Checkstyle.</li>
+<li><strong>Integración continua</strong>: GitHub Actions o Jenkins
+ejecutan todas las pruebas en cada cambio.</li>
+<li><strong>Desarrollo guiado por pruebas (TDD)</strong>: primero se
+escribe la prueba que falla, después el código mínimo que la pasa y por
+último se refactoriza («rojo, verde, refactorizar»).</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Test</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">notaFueraDeRangoLanzaExcepcion</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">assertThrows</span><span class="op">(</span><span class="bu">IllegalArgumentException</span><span class="op">.</span><span class="fu">class</span><span class="op">,</span> <span class="op">()</span> <span class="op">-&gt;</span> Nota<span class="op">.</span><span class="fu">validar</span><span class="op">(</span><span class="dv">11</span><span class="op">));</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">@Test</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">cincoEsAprobado</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">assertEquals</span><span class="op">(</span><span class="st">&quot;Aprobado&quot;</span><span class="op">,</span> Nota<span class="op">.</span><span class="fu">calificar</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="6-documentación-de-programas">6. Documentación de programas</h2>
+<p>Documentar es explicar el programa para quien lo va a usar, mantener
+o ampliar.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Para quién</th>
+<th>Contenido</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Interna</strong></td>
+<td>Programadores</td>
+<td>Comentarios, nombres significativos, código limpio</td>
+<td>Comentarios Javadoc</td>
+</tr>
+<tr class="even">
+<td><strong>Técnica</strong></td>
+<td>Equipo de desarrollo y mantenimiento</td>
+<td>Requisitos, diseño, diagramas UML, API, plan de pruebas,
+instalación</td>
+<td>README, Javadoc generado, diagramas</td>
+</tr>
+<tr class="odd">
+<td><strong>De usuario</strong></td>
+<td>Usuarios finales</td>
+<td>Manual de uso, ayuda en línea, tutoriales, preguntas frecuentes</td>
+<td>Manual de la aplicación de notas</td>
+</tr>
+</tbody>
+</table>
+<p>Buenas prácticas:</p>
+<ul>
+<li>Comentar <strong>por qué</strong>, no <strong>qué</strong>: el
+código ya dice qué hace.</li>
+<li>Documentación generada desde el código: <strong>Javadoc</strong>
+(<code>@param</code>, <code>@return</code>, <code>@throws</code>),
+Sphinx o Doxygen.</li>
+<li>Documentación como código: <strong>Markdown</strong> en el
+repositorio (README, CHANGELOG), versionada con Git (tema 29).</li>
+<li>Mantenerla al día: documentación desactualizada es peor que
+ninguna.</li>
+<li>Normas de referencia: ISO/IEC/IEEE 29119 (pruebas del software) e
+ISO/IEC/IEEE 26514 (documentación de usuario).</li>
+</ul>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo <strong>0487 Entornos de
+Desarrollo</strong> de DAM y DAW, en los resultados de aprendizaje sobre
+diseño y realización de pruebas, optimización y documentación del
+código, y en <strong>0485 Programación</strong>, que aplica pruebas y
+documentación a los programas del alumnado.</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (calidad).</p>
+<ul>
+<li><strong>Reto</strong>: el equipo de pruebas recibe la aplicación de
+otro equipo y tiene que encontrar todos los errores posibles antes de
+entregarla al «instituto».</li>
+<li><strong>Desarrollo</strong>: tabla de particiones y valores límite
+para la nota; grafo de flujo y complejidad ciclomática de la función de
+calificar; pruebas JUnit con cobertura JaCoCo; informe de defectos; y
+documentación Javadoc y manual de usuario.</li>
+<li><strong>Producto final</strong>: el plan y el informe de pruebas, el
+informe de cobertura, la documentación generada y un manual de usuario
+de una página.</li>
+<li><strong>Evaluación</strong>: rúbrica sobre calidad de los casos,
+cobertura alcanzada, claridad del informe y de la documentación;
+coevaluación entre equipos.</li>
+<li><strong>Atención a la diversidad</strong>: plantilla de tabla de
+casos y pruebas ya iniciadas; ampliación con TDD o integración continua
+en GitHub Actions.</li>
+</ul>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, probar es buscar errores con
+técnicas de caja blanca y caja negra, en todos los niveles del
+desarrollo y apoyados en herramientas automáticas, y documentar es hacer
+que el programa se pueda usar y mantener.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía llega aquí tras el algoritmo, el lenguaje, la
+programación estructurada y modular y las estructuras de datos (temas 23
+a 26, 11 y 12); se apoya en las herramientas de desarrollo y depuración
+(tema 29), en la ingeniería del software y su calidad (temas 48 y 57), y
+solo cuando supera las pruebas sale del aula hacia la red (tema 66).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en los módulos de
+Entornos de Desarrollo y Programación de DAM y DAW, porque en la empresa
+el código que no está probado ni documentado no se entrega.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Myers, G. J. <em>The Art of Software Testing</em>. Wiley.</li>
+<li>Pressman, R. S. <em>Ingeniería del software: un enfoque
+práctico</em>. McGraw-Hill.</li>
+<li>Sommerville, I. <em>Ingeniería de software</em>. Pearson.</li>
+<li>ISTQB. <em>Certified Tester Foundation Level Syllabus</em>.</li>
+<li>ISO/IEC/IEEE 29119 (pruebas del software) e ISO/IEC/IEEE 26514
+(documentación de usuario).</li>
+<li>Documentación oficial de JUnit 5, JaCoCo y Javadoc.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; un error cuesta la nota de
+un alumno · E: ¿11, −1, «ocho», 4,999? · S: P-C-N-D.</li>
+<li><strong>Principios</strong>: probar = buscar errores (Myers,
+Dijkstra) · error → defecto → fallo · verificación y validación · 7
+principios ISTQB.</li>
+<li><strong>Técnicas</strong>: caja blanca (cobertura, camino básico,
+V(G) = condiciones + 1, bucles) · caja negra (particiones, valores
+límite, tablas de decisión, conjetura) · caja gris.</li>
+<li><strong>Niveles</strong>: modelo en V: unitarias, integración,
+sistema, aceptación (alfa, beta) · stubs y mocks · funcionales, no
+funcionales, regresión, estáticas.</li>
+<li><strong>Herramientas</strong>: JUnit, Mockito, JaCoCo, Selenium,
+JMeter, SonarQube, integración continua · TDD
+rojo-verde-refactorizar.</li>
+<li><strong>Documentación</strong>: interna, técnica, de usuario · por
+qué y no qué · Javadoc, Markdown en Git · al día · ISO 29119 y
+26514.</li>
+<li><strong>Aula</strong>: 0487 Entornos (+0485) · el equipo de pruebas
+caza errores de otro equipo + Javadoc + manual.</li>
+<li><strong>FIN</strong> · F: buscar errores y hacer el programa
+mantenible · I: 23–26, 11/12 → 29 → 48/57 → 66 · N: sin pruebas ni
+documentación no se entrega.</li>
+</ol>
+</body></html>

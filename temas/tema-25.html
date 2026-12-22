@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 25 · Programación estructurada. Estructuras básicas. Funciones y procedimientos</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-25.pdf">Descargar PDF</a></nav><h1
+id="tema-25-programación-estructurada-estructuras-básicas-funciones-y-procedimientos">Tema
+25. Programación estructurada. Estructuras básicas. Funciones y
+procedimientos</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>S-S-I-F</strong> («Sin Saber Inglés Funciona»): Secuencia,
+Selección, Iteración, Funciones.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>Origen y principios de la programación estructurada</li>
+<li>Estructuras básicas de control</li>
+<li>Funciones y procedimientos</li>
+<li>Ventajas, limitaciones y situación actual</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. El software que maneja esos datos tiene que ser fiable
+y fácil de mantener, y eso empieza por cómo se organiza el código. La
+programación estructurada fue la primera gran respuesta a ese problema y
+sigue siendo la base de todo lo que se programa hoy.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. Seguimos en el aula de programación: el algoritmo
+que valida el 8 (tema 23) ya tiene lenguaje (tema 24) y ahora hay que
+escribirlo con orden. Comprobar que la nota está entre 0 y 10 es una
+selección; recorrer todas las notas de la clase es una iteración;
+calcular la media es una función.</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: el origen y los principios de la programación
+estructurada; las estructuras básicas de control; las funciones y
+procedimientos; sus ventajas y su situación actual; y, por último, su
+aplicación en el aula.</p>
+<h2 id="2-origen-y-principios-de-la-programación-estructurada">2. Origen
+y principios de la programación estructurada</h2>
+<p>En los años sesenta los programas se escribían con saltos
+incondicionales (<code>GOTO</code>), lo que producía un código
+enmarañado, difícil de leer y de corregir: el llamado <strong>código
+espagueti</strong>. Es la época de la «crisis del software».</p>
+<ul>
+<li><strong>Teorema de la estructura (Böhm y Jacopini, 1966)</strong>:
+todo programa propio, con una sola entrada y una sola salida, puede
+escribirse usando solo tres estructuras de control: <strong>secuencia,
+selección e iteración</strong>.</li>
+<li><strong>Dijkstra (1968)</strong>, en su carta <em>Go To Statement
+Considered Harmful</em>, defendió eliminar el <code>GOTO</code>.</li>
+<li><strong>Wirth</strong> creó Pascal (1970) como lenguaje para enseñar
+estos principios.</li>
+</ul>
+<p>Principios:</p>
+<ol type="1">
+<li>Uso exclusivo de las tres estructuras básicas, que pueden
+anidarse.</li>
+<li>Cada bloque tiene <strong>una única entrada y una única
+salida</strong>.</li>
+<li><strong>Diseño descendente</strong> (<em>top-down</em>): el problema
+se divide en subproblemas cada vez más sencillos, que se resuelven con
+subprogramas (refinamiento sucesivo).</li>
+<li>Uso de <strong>recursos abstractos</strong>: se razona primero con
+acciones de alto nivel y se concretan después.</li>
+</ol>
+<h2 id="3-estructuras-básicas-de-control">3. Estructuras básicas de
+control</h2>
+<h3 id="31-secuencia">3.1. Secuencia</h3>
+<p>Las instrucciones se ejecutan una detrás de otra, en el orden en que
+están escritas.</p>
+<pre><code>leer nota
+guardar nota
+mostrar &quot;Nota guardada&quot;</code></pre>
+<h3 id="32-selección-alternativa">3.2. Selección (alternativa)</h3>
+<p>Se elige qué instrucciones ejecutar según una condición.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Uso</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simple</td>
+<td>Si se cumple, se hace algo</td>
+<td><code>if (c) {...}</code></td>
+</tr>
+<tr class="even">
+<td>Doble</td>
+<td>Una acción u otra</td>
+<td><code>if (c) {...} else {...}</code></td>
+</tr>
+<tr class="odd">
+<td>Múltiple</td>
+<td>Varias opciones según un valor</td>
+<td><code>switch (x) {...}</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>nota <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> nota <span class="op">&gt;</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Nota no válida&quot;</span><span class="op">);</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>nota <span class="op">&gt;=</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Aprobado&quot;</span><span class="op">);</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Suspenso&quot;</span><span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="33-iteración-repetitiva">3.3. Iteración (repetitiva)</h3>
+<p>Un bloque se repite mientras se cumpla una condición.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Comprobación</th>
+<th>Se ejecuta</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mientras</td>
+<td>Antes</td>
+<td>0 o más veces</td>
+<td><code>while</code></td>
+</tr>
+<tr class="even">
+<td>Hasta / hacer-mientras</td>
+<td>Después</td>
+<td>1 o más veces</td>
+<td><code>do ... while</code></td>
+</tr>
+<tr class="odd">
+<td>Para (contador)</td>
+<td>Número de veces conocido</td>
+<td>n veces</td>
+<td><code>for</code>, y <code>for-each</code> para colecciones</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    suma <span class="op">+=</span> n<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> media <span class="op">=</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span></code></pre></div>
+<p>Conceptos asociados: <strong>contador</strong>,
+<strong>acumulador</strong>, <strong>centinela</strong> (valor que marca
+el final, por ejemplo −1), e <strong>interruptor</strong> o bandera.
+Deben evitarse los bucles infinitos y, en la medida de lo posible, las
+salidas forzadas (<code>break</code>) que rompen la regla de una única
+salida.</p>
+<h2 id="4-funciones-y-procedimientos">4. Funciones y procedimientos</h2>
+<p>Un <strong>subprograma</strong> es un bloque de código con nombre que
+resuelve una parte del problema y puede llamarse desde otros puntos del
+programa. Es la herramienta del diseño descendente.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Función</th>
+<th>Procedimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Devuelve</td>
+<td>Un valor</td>
+<td>Nada (realiza acciones)</td>
+</tr>
+<tr class="even">
+<td>Uso</td>
+<td>Dentro de una expresión</td>
+<td>Como instrucción</td>
+</tr>
+<tr class="odd">
+<td>Java</td>
+<td>Método con tipo de retorno</td>
+<td>Método <code>void</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">double</span> <span class="fu">media</span><span class="op">(</span><span class="dt">double</span><span class="op">[]</span> notas<span class="op">)</span> <span class="op">{</span>      <span class="co">// función</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">double</span> n <span class="op">:</span> notas<span class="op">)</span> suma <span class="op">+=</span> n<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suma <span class="op">/</span> notas<span class="op">.</span><span class="fu">length</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> <span class="fu">mostrarBoletin</span><span class="op">(</span><span class="bu">String</span> alumna<span class="op">,</span> <span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span>   <span class="co">// procedimiento</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>alumna <span class="op">+</span> <span class="st">&quot;: &quot;</span> <span class="op">+</span> nota<span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Elementos clave:</p>
+<ul>
+<li><strong>Parámetros formales</strong> (en la definición) y
+<strong>argumentos</strong> o parámetros reales (en la llamada).</li>
+<li><strong>Paso por valor</strong>: el subprograma recibe una copia y
+no modifica la variable original. <strong>Paso por referencia</strong>:
+recibe la dirección y puede modificarla. En Java todo se pasa por valor,
+pero en los objetos y arrays se copia la referencia, así que su
+contenido sí puede cambiar.</li>
+<li><strong>Ámbito</strong>: variables <strong>locales</strong> (solo
+existen dentro del subprograma) y <strong>globales</strong> (accesibles
+desde todo el programa; conviene evitarlas por sus efectos
+laterales).</li>
+<li><strong>Pila de llamadas</strong>: cada llamada guarda sus variables
+locales y su dirección de retorno en la pila (base de la recursividad,
+tema 26).</li>
+</ul>
+<h2 id="5-ventajas-limitaciones-y-situación-actual">5. Ventajas,
+limitaciones y situación actual</h2>
+<p><strong>Ventajas</strong>: programas más legibles, fáciles de probar
+(tema 30) y de mantener; reparto del trabajo en equipo; reutilización de
+subprogramas.</p>
+<p><strong>Limitaciones</strong>: en programas muy grandes, los datos y
+las funciones quedan separados y cuesta controlar quién modifica cada
+dato. De ahí nacen la programación modular (tema 26) y la orientada a
+objetos (tema 27).</p>
+<p><strong>Hoy</strong>: las estructuras de control siguen dentro de
+cada método de Java, Python o JavaScript. Toda la programación actual es
+estructurada «por dentro».</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo <strong>0485
+Programación</strong> de DAM y DAW, en los resultados de aprendizaje
+relativos a la estructura de un programa, el uso de estructuras de
+control y la programación con subprogramas.</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (versión de consola).</p>
+<ul>
+<li><strong>Reto</strong>: programar en Java un menú que permita
+introducir las notas de un grupo, validarlas, calcular media, máxima y
+mínima y mostrar el número de aprobados.</li>
+<li><strong>Desarrollo</strong>: primero, diseño descendente en papel;
+después, cada opción del menú como un subprograma; por último, pruebas
+con notas límite (0, 5, 10, −1, 11).</li>
+<li><strong>Producto final</strong>: el programa funcionando y su
+diagrama de estructura.</li>
+<li><strong>Evaluación</strong>: rúbrica sobre uso correcto de las
+estructuras, división en funciones, nombres significativos y pruebas;
+autoevaluación con lista de cotejo.</li>
+<li><strong>Atención a la diversidad</strong>: esqueleto del programa
+con huecos; ampliación con estadísticas por evaluación.</li>
+</ul>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, la programación estructurada
+demuestra que cualquier programa puede construirse con secuencia,
+selección e iteración, organizado en funciones y procedimientos mediante
+diseño descendente.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía llega aquí con un algoritmo (tema 23) y un lenguaje
+(tema 24); se organiza en módulos y librerías (tema 26), se encapsula en
+objetos (tema 27), se apoya en estructuras de datos (temas 11 y 12) y se
+prueba antes de viajar por la red (tema 30).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en el módulo de
+Programación de DAM y DAW, porque es la primera forma de pensar como
+programadores.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Böhm, C.; Jacopini, G. (1966). «Flow diagrams, Turing machines and
+languages with only two formation rules». <em>Communications of the
+ACM</em>.</li>
+<li>Dijkstra, E. W. (1968). «Go To Statement Considered Harmful».
+<em>Communications of the ACM</em>.</li>
+<li>Wirth, N. <em>Algoritmos + estructuras de datos = programas</em>.
+Ediciones del Castillo.</li>
+<li>Joyanes Aguilar, L. <em>Fundamentos de programación</em>.
+McGraw-Hill.</li>
+<li>Documentación oficial de Java (Oracle): <em>The Java Tutorials</em>,
+sección de control de flujo.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; código fiable y mantenible
+· E: validar el 8 = selección, recorrer notas = iteración, media =
+función · S: S-S-I-F.</li>
+<li><strong>Origen</strong>: código espagueti y GOTO · Böhm-Jacopini
+1966 (tres estructuras) · Dijkstra 1968 · Wirth y Pascal · principios:
+tres estructuras, una entrada y una salida, top-down, recursos
+abstractos.</li>
+<li><strong>Estructuras</strong>: secuencia · selección simple, doble,
+múltiple · iteración while (0+), do-while (1+), for · contador,
+acumulador, centinela, bandera.</li>
+<li><strong>Subprogramas</strong>: función devuelve valor /
+procedimiento no · parámetros formales y reales · valor y referencia
+(Java: copia de la referencia) · ámbito local y global · pila de
+llamadas.</li>
+<li><strong>Balance</strong>: legible, probable, mantenible · límite en
+programas grandes → modular y POO · hoy, estructurada por dentro.</li>
+<li><strong>Aula</strong>: 0485 Programación · menú de notas por consola
+con subprogramas y pruebas límite.</li>
+<li><strong>FIN</strong> · F: tres estructuras + subprogramas · I: 23 →
+24 → 26 → 27 → 11/12 → 30 · N: pensar como programadores.</li>
+</ol>
+</body></html>

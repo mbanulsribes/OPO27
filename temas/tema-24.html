@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 24 · Lenguajes de programación. Tipos. Características</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-24.pdf">Descargar PDF</a></nav><h1 id="tema-24-lenguajes-de-programación-tipos-características">Tema
+24. Lenguajes de programación. Tipos. Características</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>E-C-T-T</strong> («En Clase Todo Tranquilo»): Evolución,
+Características, Tipos, Traducción.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>Concepto y evolución de los lenguajes de programación</li>
+<li>Características de un lenguaje</li>
+<li>Tipos de lenguajes</li>
+<li>Traducción y ejecución</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. Para que un ordenador haga algo con esos datos hay que
+decírselo en un idioma que entienda: un lenguaje de programación. Hoy
+conviven cientos de ellos, y elegir el adecuado es una de las primeras
+decisiones de cualquier proyecto.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. En este tema seguimos en el aula de programación:
+el algoritmo que valida el 8 (tema 23) tiene que escribirse en un
+lenguaje. La aplicación de notas usa Java en el servidor, JavaScript en
+el navegador y SQL para hablar con la base de datos. ¿Por qué tantos
+lenguajes y en qué se diferencian?</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: el concepto y la evolución de los lenguajes; sus
+características; su clasificación; los procesos de traducción y
+ejecución; y, por último, su aplicación en el aula.</p>
+<h2 id="2-concepto-y-evolución-de-los-lenguajes-de-programación">2.
+Concepto y evolución de los lenguajes de programación</h2>
+<p>Un <strong>lenguaje de programación</strong> es un lenguaje formal,
+con un conjunto de símbolos y reglas, que permite expresar algoritmos de
+forma que una máquina pueda ejecutarlos. Se define por su:</p>
+<ul>
+<li><strong>Léxico</strong>: los símbolos válidos (palabras reservadas,
+identificadores, operadores, literales).</li>
+<li><strong>Sintaxis</strong>: las reglas para combinar esos símbolos,
+normalmente descritas con notación BNF.</li>
+<li><strong>Semántica</strong>: el significado de cada
+construcción.</li>
+</ul>
+<p>La evolución suele contarse por <strong>generaciones</strong>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Generación</th>
+<th>Época</th>
+<th>Ejemplo</th>
+<th>Idea clave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.ª Lenguaje máquina</td>
+<td>1940s</td>
+<td>Binario</td>
+<td>Instrucciones en ceros y unos, dependientes del procesador</td>
+</tr>
+<tr class="even">
+<td>2.ª Ensamblador</td>
+<td>1950s</td>
+<td>ASM</td>
+<td>Nombres simbólicos (MOV, ADD) en lugar de binario</td>
+</tr>
+<tr class="odd">
+<td>3.ª Alto nivel</td>
+<td>1957 en adelante</td>
+<td>Fortran, COBOL, C, Java, Python</td>
+<td>Independientes de la máquina y cercanos al lenguaje humano</td>
+</tr>
+<tr class="even">
+<td>4.ª Muy alto nivel</td>
+<td>1970s–80s</td>
+<td>SQL, generadores de informes</td>
+<td>Se dice qué se quiere, no cómo</td>
+</tr>
+<tr class="odd">
+<td>5.ª Lógicos e IA</td>
+<td>1980s</td>
+<td>Prolog</td>
+<td>Se describen hechos y reglas</td>
+</tr>
+</tbody>
+</table>
+<p>Algunos hitos: Fortran (1957, cálculo científico), COBOL (1959,
+gestión), C (1972, sistemas), C++ (1985), Java (1995, «escribe una vez,
+ejecuta en cualquier lugar»), JavaScript (1995, web), Python (1991, hoy
+dominante en ciencia de datos e IA), y lenguajes recientes como Kotlin,
+Go o Rust, centrados en seguridad y concurrencia.</p>
+<h2 id="3-características-de-un-lenguaje">3. Características de un
+lenguaje</h2>
+<p>Para comparar lenguajes se usan estos criterios:</p>
+<ul>
+<li><strong>Legibilidad y facilidad de escritura</strong>: Python frente
+a C++.</li>
+<li><strong>Fiabilidad</strong>: comprobación de tipos y manejo de
+excepciones.</li>
+<li><strong>Portabilidad</strong>: capacidad de ejecutarse en distintas
+plataformas (la JVM de Java).</li>
+<li><strong>Eficiencia</strong>: velocidad y consumo de memoria del
+programa resultante (C, Rust).</li>
+<li><strong>Sistema de tipos</strong>:
+<ul>
+<li><em>Estático</em> (se comprueba al compilar: Java, C) o
+<em>dinámico</em> (al ejecutar: Python, JavaScript).</li>
+<li><em>Fuerte</em> (no mezcla tipos sin conversión explícita: Python) o
+<em>débil</em> (conversiones implícitas: JavaScript, donde
+<code>"8" + 1</code> da <code>"81"</code>).</li>
+</ul></li>
+<li><strong>Gestión de memoria</strong>: manual (C) o automática con
+recolector de basura (Java, Python).</li>
+<li><strong>Soporte de concurrencia</strong>, bibliotecas disponibles y
+comunidad.</li>
+</ul>
+<p>En el ejemplo de la nota, un tipado débil podría guardar «81» en
+lugar de 9: por eso la validación del tema 23 es tan importante.</p>
+<h2 id="4-tipos-de-lenguajes">4. Tipos de lenguajes</h2>
+<h3 id="41-según-su-nivel-de-abstracción">4.1. Según su nivel de
+abstracción</h3>
+<ul>
+<li><strong>Bajo nivel</strong>: máquina y ensamblador; máximo control y
+eficiencia, dependientes del hardware (tema 33).</li>
+<li><strong>Alto nivel</strong>: independientes de la máquina; la
+mayoría de los actuales.</li>
+<li>Algunos autores hablan de <strong>nivel medio</strong> para C, que
+combina alto nivel con acceso directo a memoria.</li>
+</ul>
+<h3 id="42-según-su-paradigma">4.2. Según su paradigma</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Paradigma</th>
+<th>Idea</th>
+<th>Lenguajes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Imperativo / estructurado</td>
+<td>Secuencia de órdenes que cambian el estado</td>
+<td>C, Pascal (tema 25)</td>
+</tr>
+<tr class="even">
+<td>Orientado a objetos</td>
+<td>Objetos con atributos y métodos; herencia, polimorfismo</td>
+<td>Java, C#, C++ (tema 27)</td>
+</tr>
+<tr class="odd">
+<td>Funcional</td>
+<td>Funciones matemáticas sin efectos secundarios</td>
+<td>Haskell, Lisp; rasgos funcionales en Java 8+, JavaScript</td>
+</tr>
+<tr class="even">
+<td>Lógico</td>
+<td>Hechos y reglas; el motor deduce</td>
+<td>Prolog</td>
+</tr>
+<tr class="odd">
+<td>Declarativo de consulta</td>
+<td>Se dice qué datos se quieren</td>
+<td>SQL</td>
+</tr>
+<tr class="even">
+<td>Orientado a eventos</td>
+<td>El programa reacciona a eventos</td>
+<td>JavaScript en el navegador</td>
+</tr>
+</tbody>
+</table>
+<p>Los lenguajes modernos son <strong>multiparadigma</strong>: Python,
+JavaScript o Kotlin combinan imperativo, orientado a objetos y
+funcional.</p>
+<h3 id="43-según-su-propósito">4.3. Según su propósito</h3>
+<ul>
+<li><strong>De propósito general</strong>: Java, Python, C#.</li>
+<li><strong>De dominio específico</strong>: SQL (datos), HTML y CSS
+(marcado y estilo, que no son lenguajes de programación propiamente), R
+(estadística).</li>
+<li><strong>De guion (<em>scripting</em>)</strong>: Bash, PowerShell,
+para automatizar tareas del sistema (tema 20).</li>
+</ul>
+<h3 id="44-según-su-forma-de-ejecución">4.4. Según su forma de
+ejecución</h3>
+<p>Compilados, interpretados o híbridos (siguiente apartado).</p>
+<h2 id="5-traducción-y-ejecución">5. Traducción y ejecución</h2>
+<p>El ordenador solo entiende lenguaje máquina, así que el código fuente
+debe traducirse:</p>
+<ul>
+<li><strong>Compilación</strong>: un compilador traduce todo el programa
+a código objeto antes de ejecutarlo; el enlazador lo une con las
+bibliotecas y genera un ejecutable. Ejecución rápida; hay que recompilar
+para cada plataforma. Ejemplo: C, Go, Rust.</li>
+<li><strong>Interpretación</strong>: un intérprete traduce y ejecuta
+instrucción a instrucción. Más flexible y portable, pero más lento.
+Ejemplo: Python, Bash.</li>
+<li><strong>Híbrido con máquina virtual</strong>: se compila a un código
+intermedio (<em>bytecode</em>) que ejecuta una máquina virtual, a menudo
+con compilación justo a tiempo (JIT). Ejemplo: Java (JVM), C# (.NET
+CLR).</li>
+</ul>
+<p>Las fases de un compilador son: análisis léxico, sintáctico y
+semántico, generación de código intermedio, optimización y generación de
+código final. Las herramientas que acompañan a la traducción
+(depuradores, IDE) se estudian en el tema 29.</p>
+<p>En la aplicación de notas: el código Java del servidor se compila a
+bytecode y lo ejecuta la JVM; el JavaScript lo interpreta (y compila con
+JIT) el navegador del móvil de la familia.</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo <strong>0485
+Programación</strong> de DAM y DAW, al reconocer la estructura de un
+programa y los entornos de desarrollo, y en <strong>0487 Entornos de
+Desarrollo</strong>, que trata la compilación y ejecución.</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (elección de lenguajes).</p>
+<ul>
+<li><strong>Reto</strong>: cada equipo programa el mismo algoritmo de
+validación de notas en tres lenguajes (Java, Python y JavaScript) y
+presenta una recomendación razonada de qué lenguaje usar en cada parte
+de la aplicación.</li>
+<li><strong>Desarrollo</strong>: comparan sintaxis, tipado, forma de
+ejecución y rendimiento, y provocan errores de tipos a propósito
+(<code>"8" + 1</code>).</li>
+<li><strong>Producto final</strong>: una tabla comparativa y una breve
+presentación ante el «cliente» (el resto de la clase).</li>
+<li><strong>Evaluación</strong>: rúbrica sobre corrección del código,
+rigor de la comparación y defensa oral; coevaluación.</li>
+<li><strong>Atención a la diversidad</strong>: plantillas de código de
+partida; ampliación con un cuarto lenguaje (Kotlin o Go).</li>
+</ul>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, los lenguajes de programación
+son el puente entre el algoritmo y la máquina; han evolucionado del
+binario a lenguajes multiparadigma de alto nivel, y se eligen según sus
+características, su paradigma y su forma de ejecución.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía llega aquí con un algoritmo ya diseñado (tema 23), que
+se escribe siguiendo la programación estructurada o la orientada a
+objetos (temas 25 y 27), se traduce con compiladores e intérpretes (tema
+29) y continúa su viaje por la red gracias a protocolos que también se
+programan (tema 66).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en los módulos de
+Programación y Entornos de Desarrollo de DAM y DAW, porque un buen
+profesional no conoce un lenguaje: sabe elegir el adecuado.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Sebesta, R. W. <em>Concepts of Programming Languages</em>.
+Pearson.</li>
+<li>Joyanes Aguilar, L. <em>Fundamentos de programación</em>.
+McGraw-Hill.</li>
+<li>Aho, A. V.; Lam, M. S.; Sethi, R.; Ullman, J. D. <em>Compiladores:
+principios, técnicas y herramientas</em>. Pearson.</li>
+<li>Índice TIOBE y encuesta anual de Stack Overflow, para la popularidad
+actual de los lenguajes.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023, que la desarrolla.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023, que los
+actualiza; currículos de la Comunitat Valenciana para estos ciclos.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; hablar con el ordenador ·
+E: el algoritmo del 8 se escribe en Java, JavaScript y SQL · S:
+E-C-T-T.</li>
+<li><strong>Evolución</strong>: léxico, sintaxis (BNF), semántica · 5
+generaciones: máquina, ensamblador, alto nivel, 4GL (SQL), lógicos
+(Prolog) · hitos: Fortran 57, COBOL 59, C 72, Java y JS 95, Python
+91.</li>
+<li><strong>Características</strong>: legibilidad, fiabilidad,
+portabilidad, eficiencia · tipos estático/dinámico, fuerte/débil
+(<code>"8"+1</code>) · memoria manual/recolector.</li>
+<li><strong>Tipos</strong>: nivel (bajo, alto, medio) · paradigma
+(imperativo, OO, funcional, lógico, declarativo, eventos;
+multiparadigma) · propósito (general, específico, scripting).</li>
+<li><strong>Traducción</strong>: compilado (C) · interpretado (Python) ·
+híbrido bytecode + VM + JIT (Java) · fases del compilador.</li>
+<li><strong>Aula</strong>: 0485 Programación y 0487 Entornos · mismo
+algoritmo en tres lenguajes · recomendación al cliente.</li>
+<li><strong>FIN</strong> · F: puente algoritmo-máquina · I: 23 → 25/27 →
+29 → 66 · N: saber elegir el lenguaje.</li>
+</ol>
+</body></html>

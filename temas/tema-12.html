@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 12 · Organización lógica de los datos. Estructuras dinámicas</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-12.pdf">Descargar PDF</a></nav><h1
+id="tema-12-organización-lógica-de-los-datos-estructuras-dinámicas">Tema
+12. Organización lógica de los datos. Estructuras dinámicas</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>P-L-P-C-Á-G</strong> («Para Lucía, Paciencia: Con Ánimo Gana»):
+Punteros, Listas, Pilas, Colas, Árboles, Grafos.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>Estructuras dinámicas, memoria y punteros</li>
+<li>Estructuras lineales: listas, pilas y colas</li>
+<li>Estructuras no lineales: árboles y grafos</li>
+<li>Tablas hash y colecciones de los lenguajes actuales</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. Esos datos cambian sin parar: llegan alumnos nuevos,
+otros se dan de baja y las notas se añaden durante todo el curso. Una
+estructura de tamaño fijo no basta; hacen falta estructuras que crezcan
+y se reorganicen mientras el programa se ejecuta.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. En el aula de programación, el 8 se añade a la
+lista de notas de Lucía, que no tiene tamaño fijo; el aviso a la familia
+espera su turno en una cola de notificaciones; el instituto se organiza
+como un árbol (centro, ciclos, cursos, grupos) y la red por la que
+viajará el aviso es un grafo.</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: el concepto de estructura dinámica y la gestión de
+memoria; las estructuras lineales; las no lineales; las tablas hash y
+las colecciones actuales; y, por último, su aplicación en el aula.</p>
+<h2 id="2-estructuras-dinámicas-memoria-y-punteros">2. Estructuras
+dinámicas, memoria y punteros</h2>
+<p>Una <strong>estructura dinámica</strong> reserva y libera memoria
+<strong>durante la ejecución</strong>, de modo que su tamaño se adapta a
+los datos. Frente a las estáticas (tema 11):</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Estáticas</th>
+<th>Dinámicas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tamaño</td>
+<td>Fijo</td>
+<td>Variable</td>
+</tr>
+<tr class="even">
+<td>Memoria</td>
+<td>Contigua</td>
+<td>Dispersa, enlazada</td>
+</tr>
+<tr class="odd">
+<td>Acceso</td>
+<td>Directo por índice, O(1)</td>
+<td>Secuencial, siguiendo enlaces</td>
+</tr>
+<tr class="even">
+<td>Insertar o borrar</td>
+<td>Desplazar elementos, O(n)</td>
+<td>Cambiar enlaces, O(1) si ya se está en la posición</td>
+</tr>
+<tr class="odd">
+<td>Espacio extra</td>
+<td>Ninguno</td>
+<td>Un enlace por elemento</td>
+</tr>
+</tbody>
+</table>
+<p>Se construyen con <strong>nodos</strong>: cada nodo guarda un dato y
+uno o varios <strong>enlaces</strong> a otros nodos.</p>
+<ul>
+<li>Un <strong>puntero</strong> es una variable que contiene una
+dirección de memoria. En C se gestiona de forma explícita
+(<code>malloc</code>, <code>free</code>).</li>
+<li>En Java no hay punteros explícitos, sino
+<strong>referencias</strong> a objetos creados con <code>new</code> en
+el <strong>montón</strong> (<em>heap</em>), y el <strong>recolector de
+basura</strong> libera los que ya nadie referencia.</li>
+<li>Riesgos de la gestión manual: <strong>fugas de memoria</strong> (no
+liberar), <strong>punteros colgantes</strong> (usar memoria ya liberada)
+y desreferenciar un puntero nulo.</li>
+</ul>
+<p>La gestión de la memoria por parte del sistema operativo se estudia
+en el tema 17.</p>
+<h2 id="3-estructuras-lineales-listas-pilas-y-colas">3. Estructuras
+lineales: listas, pilas y colas</h2>
+<h3 id="31-listas-enlazadas">3.1. Listas enlazadas</h3>
+<p>Secuencia de nodos en la que cada uno apunta al siguiente.</p>
+<ul>
+<li><strong>Simple</strong>: cada nodo apunta al siguiente; el último, a
+<code>null</code>.</li>
+<li><strong>Doble</strong>: cada nodo apunta al siguiente y al anterior;
+permite recorrerla en ambos sentidos.</li>
+<li><strong>Circular</strong>: el último nodo apunta al primero.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Nodo <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> nota<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    Nodo siguiente<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Nodo</span><span class="op">(</span><span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span> <span class="kw">this</span><span class="op">.</span><span class="fu">nota</span> <span class="op">=</span> nota<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">// insertar al principio: O(1)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Nodo nuevo <span class="op">=</span> <span class="kw">new</span> <span class="fu">Nodo</span><span class="op">(</span><span class="dv">8</span><span class="op">);</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>nuevo<span class="op">.</span><span class="fu">siguiente</span> <span class="op">=</span> cabeza<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>cabeza <span class="op">=</span> nuevo<span class="op">;</span></span></code></pre></div>
+<p>Operaciones: insertar (al principio, al final, en orden), borrar,
+buscar (O(n)) y recorrer.</p>
+<h3 id="32-pilas-lifo">3.2. Pilas (LIFO)</h3>
+<p>El último en entrar es el primero en salir. Operaciones:
+<code>push</code> (apilar), <code>pop</code> (desapilar),
+<code>peek</code> (consultar la cima) y <code>isEmpty</code>.</p>
+<p>Usos: la <strong>pila de llamadas</strong> de los subprogramas y la
+recursividad (temas 25 y 26), deshacer en un editor, el botón «atrás»
+del navegador, comprobar paréntesis y evaluar expresiones en notación
+postfija.</p>
+<h3 id="33-colas-fifo">3.3. Colas (FIFO)</h3>
+<p>El primero en entrar es el primero en salir. Operaciones:
+<code>enqueue</code> (encolar), <code>dequeue</code> (desencolar) y
+<code>peek</code>.</p>
+<p>Variantes: <strong>cola circular</strong> (sobre un array),
+<strong>bicola</strong> o <em>deque</em> (por ambos extremos) y
+<strong>cola de prioridad</strong> (sale primero el de mayor prioridad;
+se implementa con un montículo).</p>
+<p>Usos: cola de impresión, planificación de procesos del sistema
+operativo (tema 16), <em>buffers</em> de red y colas de mensajes.</p>
+<p>En la aplicación de notas: los avisos a las familias se encolan y se
+envían por orden de llegada.</p>
+<h2 id="4-estructuras-no-lineales-árboles-y-grafos">4. Estructuras no
+lineales: árboles y grafos</h2>
+<h3 id="41-árboles">4.1. Árboles</h3>
+<p>Estructura jerárquica de nodos con un nodo <strong>raíz</strong>, en
+la que cada nodo tiene un único padre (salvo la raíz) y cero o más
+<strong>hijos</strong>. Conceptos: hoja, nivel, altura, grado y
+subárbol.</p>
+<ul>
+<li><strong>Árbol binario</strong>: cada nodo tiene como máximo dos
+hijos.</li>
+<li><strong>Recorridos</strong>: en profundidad
+<strong>preorden</strong> (raíz, izquierda, derecha),
+<strong>inorden</strong> (izquierda, raíz, derecha) y
+<strong>postorden</strong> (izquierda, derecha, raíz); y en
+<strong>anchura</strong> por niveles, usando una cola. Los recorridos en
+profundidad se programan de forma natural con recursividad (tema
+26).</li>
+<li><strong>Árbol binario de búsqueda (ABB)</strong>: los menores a la
+izquierda y los mayores a la derecha; búsqueda en O(log n) si está
+equilibrado; el recorrido inorden da los datos ordenados.</li>
+<li><strong>Árboles equilibrados</strong>: AVL y rojinegros, que se
+reequilibran con rotaciones.</li>
+<li><strong>Árboles B y B+</strong>: muchos hijos por nodo; se usan en
+los índices de bases de datos y sistemas de ficheros.</li>
+<li><strong>Montículo</strong> (<em>heap</em>): árbol binario completo
+en el que el padre es mayor (o menor) que sus hijos; base de las colas
+de prioridad y del <em>heapsort</em>.</li>
+</ul>
+<p>Otros usos: el árbol de directorios del sistema operativo, el DOM de
+una página web y los documentos XML y JSON.</p>
+<h3 id="42-grafos">4.2. Grafos</h3>
+<p>Conjunto de <strong>vértices</strong> unidos por
+<strong>aristas</strong>. Pueden ser <strong>dirigidos</strong> o no, y
+<strong>ponderados</strong> (cada arista con un peso) o no.</p>
+<ul>
+<li><strong>Representación</strong>: <strong>matriz de
+adyacencia</strong> (rápida de consultar, ocupa n²) o <strong>listas de
+adyacencia</strong> (ocupa menos si hay pocas aristas).</li>
+<li><strong>Recorridos</strong>: en <strong>profundidad</strong> (DFS,
+con pila o recursividad) y en <strong>anchura</strong> (BFS, con
+cola).</li>
+<li><strong>Algoritmos clásicos</strong>: camino mínimo de
+<strong>Dijkstra</strong>, árbol de expansión mínima de
+<strong>Prim</strong> y <strong>Kruskal</strong>, y ordenación
+topológica.</li>
+<li><strong>Usos</strong>: redes de ordenadores y encaminamiento (temas
+64 y 66), mapas y GPS, redes sociales y dependencias entre tareas.</li>
+</ul>
+<h2 id="5-tablas-hash-y-colecciones-de-los-lenguajes-actuales">5. Tablas
+hash y colecciones de los lenguajes actuales</h2>
+<p>Una <strong>tabla hash</strong> guarda pares clave-valor y, mediante
+una <strong>función hash</strong>, calcula a partir de la clave la
+posición donde está el valor. El acceso es O(1) de media. Las
+<strong>colisiones</strong> (dos claves en la misma posición) se
+resuelven por <strong>encadenamiento</strong> o por
+<strong>direccionamiento abierto</strong>.</p>
+<p>Hoy rara vez se programan estas estructuras desde cero: los lenguajes
+las ofrecen ya hechas. En Java, el <strong>Java Collections
+Framework</strong>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interfaz</th>
+<th>Implementaciones</th>
+<th>Estructura</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>List</code></td>
+<td><code>ArrayList</code>, <code>LinkedList</code></td>
+<td>Array redimensionable, lista doble</td>
+</tr>
+<tr class="even">
+<td><code>Deque</code> / <code>Queue</code></td>
+<td><code>ArrayDeque</code>, <code>LinkedList</code>,
+<code>PriorityQueue</code></td>
+<td>Pila y cola, cola de prioridad</td>
+</tr>
+<tr class="odd">
+<td><code>Set</code></td>
+<td><code>HashSet</code>, <code>TreeSet</code></td>
+<td>Tabla hash, árbol rojinegro</td>
+</tr>
+<tr class="even">
+<td><code>Map</code></td>
+<td><code>HashMap</code>, <code>TreeMap</code></td>
+<td>Tabla hash, árbol rojinegro</td>
+</tr>
+</tbody>
+</table>
+<p>Saber cómo funcionan por dentro permite elegir la adecuada:
+<code>HashMap</code> para buscar a Lucía por su NIA en O(1),
+<code>TreeMap</code> si se quiere el listado ordenado o
+<code>ArrayDeque</code> para la cola de avisos.</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo <strong>0485
+Programación</strong> de DAM y DAW, en el resultado de aprendizaje sobre
+el uso de colecciones y estructuras dinámicas, y en DAM se amplían en
+<strong>0486 Acceso a Datos</strong> y <strong>0490 Programación de
+Servicios y Procesos</strong> (colas y concurrencia).</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (estructuras dinámicas).</p>
+<ul>
+<li><strong>Reto</strong>: sustituir la matriz fija del tema 11 por
+colecciones que crezcan: una lista de alumnos, un mapa NIA → alumno, una
+cola de avisos a las familias y un árbol con la organización del
+centro.</li>
+<li><strong>Desarrollo</strong>: primero se programa a mano una lista
+enlazada y una cola para entender los enlaces; después se pasa al
+Collections Framework; por último se recorre el árbol del centro con
+recursividad para calcular medias por nivel.</li>
+<li><strong>Producto final</strong>: la aplicación con altas y bajas de
+alumnos en tiempo de ejecución y una tabla que justifique la colección
+elegida para cada caso.</li>
+<li><strong>Evaluación</strong>: rúbrica sobre corrección de las
+operaciones, elección razonada de la estructura y eficiencia;
+coevaluación de la tabla de justificación.</li>
+<li><strong>Atención a la diversidad</strong>: diagramas de nodos y
+enlaces en papel antes de programar; ampliación con un grafo de las
+aulas y el camino mínimo de Dijkstra.</li>
+</ul>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, las estructuras dinámicas
+reservan memoria al ejecutar y enlazan nodos para crecer sin límite
+fijo: listas, pilas y colas en lo lineal; árboles y grafos en lo
+jerárquico y en red; y tablas hash para el acceso inmediato.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía pasa de las estructuras estáticas (tema 11) a las
+dinámicas; se recorren con algoritmos y recursividad (temas 23 y 26), se
+encapsulan en clases (tema 27), se apoyan en la gestión de memoria y de
+procesos del sistema operativo (temas 16 y 17) y el grafo de la red la
+lleva hasta el móvil de su familia (tema 66).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en el módulo de
+Programación de DAM y DAW, porque en cada aplicación real tendrán que
+elegir la colección adecuada, y en las entrevistas técnicas se lo
+preguntarán.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Wirth, N. <em>Algoritmos + estructuras de datos = programas</em>.
+Ediciones del Castillo.</li>
+<li>Joyanes Aguilar, L.; Zahonero, I. <em>Estructuras de datos en
+Java</em>. McGraw-Hill.</li>
+<li>Cormen, T. H. y otros. <em>Introduction to Algorithms</em>. MIT
+Press.</li>
+<li>Knuth, D. E. <em>The Art of Computer Programming</em>, vol. 1.
+Addison-Wesley.</li>
+<li>Documentación oficial de Java (Oracle): <em>Collections
+Framework</em>.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; los datos cambian →
+estructuras que crecen · E: lista de notas, cola de avisos, árbol del
+centro, grafo de la red · S: P-L-P-C-Á-G.</li>
+<li><strong>Memoria</strong>: reservar al ejecutar · nodos y enlaces ·
+tabla estática frente a dinámica · punteros (C), referencias y
+recolector (Java) · fugas, colgantes, nulos.</li>
+<li><strong>Lineales</strong>: lista simple, doble, circular · pila LIFO
+(push, pop; pila de llamadas, deshacer) · cola FIFO (circular, bicola,
+prioridad; impresión, procesos).</li>
+<li><strong>No lineales</strong>: árbol (raíz, hojas, altura) · binario,
+recorridos pre/in/post y anchura · ABB O(log n) · AVL, rojinegro, B/B+,
+montículo · grafo dirigido y ponderado, matriz o listas, DFS y BFS,
+Dijkstra, Prim, Kruskal.</li>
+<li><strong>Hash y colecciones</strong>: clave → posición, O(1),
+colisiones · List, Deque, Set, Map; HashMap para el NIA.</li>
+<li><strong>Aula</strong>: 0485 (+0486, 0490) · de matriz fija a lista,
+mapa, cola y árbol + tabla de justificación.</li>
+<li><strong>FIN</strong> · F: memoria al ejecutar y nodos enlazados · I:
+11 → 23/26 → 27 → 16/17 → 66 · N: elegir la colección adecuada.</li>
+</ol>
+</body></html>

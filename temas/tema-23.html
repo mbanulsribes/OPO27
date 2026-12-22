@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 23 · Diseño de algoritmos. Técnicas descriptivas</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-23.pdf">Descargar PDF</a></nav><h1 id="tema-23-diseño-de-algoritmos-técnicas-descriptivas">Tema 23.
+Diseño de algoritmos. Técnicas descriptivas</h1>
+<p><strong>Parada 3 · Aula de programación</strong> · Sigla del índice:
+<strong>C-D-T-E</strong> («Cada Día Te Espero»): Concepto, Diseño,
+Técnicas descriptivas, Eficiencia.</p>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li>Introducción</li>
+<li>Concepto de algoritmo y características</li>
+<li>Diseño de algoritmos: fases y estrategias</li>
+<li>Técnicas descriptivas</li>
+<li>Eficiencia y corrección de los algoritmos</li>
+<li>Aplicación en el aula</li>
+<li>Conclusión</li>
+<li>Bibliografía, webgrafía y normativa</li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p><strong>[I]</strong> Vivimos en una sociedad digital en la que los
+datos son el activo más valioso de cualquier organización, también de un
+centro educativo. Detrás de cada aplicación que usamos a diario hay
+algoritmos que deciden qué hacer con esos datos: desde el buscador que
+ordena resultados hasta la aplicación que calcula una nota media.</p>
+<p><strong>[E]</strong> Pensemos en algo tan cotidiano como una nota:
+cuando una profesora pone un 8 a Lucía, alumna de 1.º de DAM, ese dato
+inicia un viaje por el sistema informático del instituto hasta llegar al
+móvil de su familia. En este tema nos detenemos en el aula de
+programación, justo antes de escribir una sola línea de código: el
+momento en que alguien piensa los pasos para comprobar que el 8 es una
+nota válida, guardarla y recalcular la media de Lucía. Ese conjunto de
+pasos es un algoritmo.</p>
+<p><strong>[S]</strong> Para ello, el tema se estructura en los
+siguientes apartados: el concepto de algoritmo y sus características;
+las fases y estrategias de diseño; las técnicas para describir
+algoritmos; la eficiencia y corrección; y, por último, su aplicación en
+el aula.</p>
+<h2 id="2-concepto-de-algoritmo-y-características">2. Concepto de
+algoritmo y características</h2>
+<p>Un <strong>algoritmo</strong> es una secuencia finita y ordenada de
+instrucciones no ambiguas que, a partir de unos datos de entrada,
+resuelve un problema y produce unos datos de salida. El término procede
+del matemático persa al-Juarismi (siglo IX), y su formalización moderna
+se debe a Alan Turing (1936), cuya máquina define qué puede calcularse
+mediante un algoritmo.</p>
+<p>Un algoritmo debe cumplir cinco características (Knuth):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Significado</th>
+<th>En el ejemplo de la nota</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Finitud</td>
+<td>Termina tras un número finito de pasos</td>
+<td>La validación acaba siempre con «aceptada» o «rechazada»</td>
+</tr>
+<tr class="even">
+<td>Precisión</td>
+<td>Cada paso está definido sin ambigüedad</td>
+<td>«Nota entre 0 y 10, ambos incluidos» y no «una nota razonable»</td>
+</tr>
+<tr class="odd">
+<td>Entrada</td>
+<td>Recibe cero o más datos</td>
+<td>La nota y el identificador de Lucía</td>
+</tr>
+<tr class="even">
+<td>Salida</td>
+<td>Produce al menos un resultado</td>
+<td>La nota guardada y la nueva media</td>
+</tr>
+<tr class="odd">
+<td>Efectividad</td>
+<td>Cada paso puede realizarse con los medios disponibles</td>
+<td>Comparar y sumar números</td>
+</tr>
+</tbody>
+</table>
+<p>Conviene distinguir <strong>algoritmo</strong> y
+<strong>programa</strong>: el algoritmo es independiente del lenguaje y
+de la máquina; el programa es su traducción a un lenguaje de
+programación concreto (tema 24). Como resumió Niklaus Wirth:
+<em>algoritmos + estructuras de datos = programas</em> (temas 11 y
+12).</p>
+<h2 id="3-diseño-de-algoritmos-fases-y-estrategias">3. Diseño de
+algoritmos: fases y estrategias</h2>
+<h3 id="31-fases-de-resolución-de-un-problema">3.1. Fases de resolución
+de un problema</h3>
+<ol type="1">
+<li><strong>Análisis</strong>: qué hay que resolver. Se identifican
+entradas, salidas, restricciones y casos especiales (¿qué ocurre si la
+nota es 10,5 o está vacía?).</li>
+<li><strong>Diseño</strong>: cómo resolverlo. Se elabora el algoritmo
+con una técnica descriptiva.</li>
+<li><strong>Codificación</strong>: se traduce a un lenguaje de
+programación.</li>
+<li><strong>Prueba y depuración</strong>: se comprueba con casos de
+prueba (tema 30).</li>
+<li><strong>Documentación y mantenimiento</strong>.</li>
+</ol>
+<h3 id="32-estrategias-de-diseño">3.2. Estrategias de diseño</h3>
+<ul>
+<li><strong>Diseño descendente (<em>top-down</em>) o refinamiento
+sucesivo</strong>: el problema se divide en subproblemas cada vez más
+simples. «Poner nota» se descompone en validar, guardar y recalcular la
+media. Es la base de la programación estructurada y modular (temas 25 y
+26).</li>
+<li><strong>Diseño ascendente (<em>bottom-up</em>)</strong>: se parte de
+componentes ya resueltos y se combinan.</li>
+<li><strong>Divide y vencerás</strong>: se divide el problema en
+subproblemas del mismo tipo, se resuelven recursivamente y se combinan.
+Ejemplos: búsqueda binaria, ordenación por mezcla (<em>mergesort</em>) y
+<em>quicksort</em>.</li>
+<li><strong>Algoritmos voraces</strong>: en cada paso se toma la mejor
+decisión local. Ejemplos: Dijkstra (caminos mínimos, que usan los
+routers del tema 65) o el cambio de monedas.</li>
+<li><strong>Programación dinámica</strong>: se guardan los resultados de
+subproblemas para no repetirlos.</li>
+<li><strong>Vuelta atrás (<em>backtracking</em>)</strong>: se exploran
+soluciones parciales y se retrocede cuando no llevan a una solución.
+Ejemplo: generar horarios sin solapamientos.</li>
+</ul>
+<h2 id="4-técnicas-descriptivas">4. Técnicas descriptivas</h2>
+<p>Las técnicas descriptivas permiten expresar un algoritmo de forma
+comprensible antes de codificarlo. Se usará el mismo algoritmo en todas:
+<strong>validar la nota de Lucía y recalcular su media</strong>.</p>
+<h3 id="41-lenguaje-natural">4.1. Lenguaje natural</h3>
+<p>Es la más intuitiva, pero ambigua y extensa: «Si la nota está entre 0
+y 10, guárdala y vuelve a calcular la media; si no, avisa del error».
+Útil en el análisis, no para el diseño detallado.</p>
+<h3 id="42-pseudocódigo">4.2. Pseudocódigo</h3>
+<p>Lenguaje intermedio entre el natural y el de programación, con
+palabras reservadas para las estructuras de control. Es la técnica más
+usada en la enseñanza porque se traduce directamente a cualquier
+lenguaje.</p>
+<pre class="text"><code>ALGORITMO PonerNota
+ENTRADA: nota (real), notasLucia (lista de reales)
+INICIO
+    SI nota &gt;= 0 Y nota &lt;= 10 ENTONCES
+        añadir nota a notasLucia
+        suma &lt;- 0
+        PARA CADA n EN notasLucia HACER
+            suma &lt;- suma + n
+        FIN PARA
+        media &lt;- suma / longitud(notasLucia)
+        ESCRIBIR &quot;Nota guardada. Nueva media: &quot;, media
+    SI NO
+        ESCRIBIR &quot;Error: la nota debe estar entre 0 y 10&quot;
+    FIN SI
+FIN</code></pre>
+<h3 id="43-diagramas-de-flujo-ordinogramas">4.3. Diagramas de flujo
+(ordinogramas)</h3>
+<p>Representación gráfica con símbolos normalizados por la norma
+<strong>ISO 5807</strong>: óvalo (inicio y fin), rectángulo (proceso),
+rombo (decisión), paralelogramo (entrada/salida) y flechas (flujo). Son
+muy visuales, pero se vuelven difíciles de mantener en algoritmos
+grandes y permiten saltos que rompen la programación estructurada.</p>
+<pre class="text"><code>        ( Inicio )
+            |
+      / Leer nota /
+            |
+     &lt; 0 &lt;= nota &lt;= 10 ? &gt;
+       | sí          | no
+ [Añadir nota]   / &quot;Error&quot; /
+ [Calcular media]    |
+ / Mostrar media /   |
+       |_____________|
+            |
+         ( Fin )</code></pre>
+<h3 id="44-diagramas-de-nassi-shneiderman-n-s-o-de-chapin">4.4.
+Diagramas de Nassi-Shneiderman (N-S o de Chapin)</h3>
+<p>Propuestos en 1973, representan el algoritmo como un rectángulo
+dividido en bloques que solo admiten las tres estructuras básicas:
+secuencia, selección e iteración. Al no tener flechas, <strong>obligan a
+programar de forma estructurada</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Leer nota</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>¿0 ≤ nota ≤ 10?</strong> — Sí</td>
+<td><strong>No</strong></td>
+</tr>
+<tr class="even">
+<td>Añadir nota · Para cada n: suma ← suma + n · media ← suma / total ·
+Mostrar media</td>
+<td>Mostrar «Error»</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-tablas-de-decisión">4.5. Tablas de decisión</h3>
+<p>Útiles cuando hay muchas condiciones combinadas. Cada columna es una
+regla: combinación de condiciones y acciones que se ejecutan.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Condición / acción</th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nota entre 0 y 10</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Nota ≥ 5</td>
+<td>Sí</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Guardar nota</td>
+<td>X</td>
+<td>X</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Marcar «aprobado»</td>
+<td>X</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Avisar a tutoría</td>
+<td></td>
+<td>X</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Mostrar error</td>
+<td></td>
+<td></td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-otras-técnicas">4.6. Otras técnicas</h3>
+<ul>
+<li><strong>Diagramas de Jackson y de Warnier-Orr</strong>: orientados a
+la estructura de los datos.</li>
+<li><strong>Diagramas de actividad UML</strong>: la versión actual del
+diagrama de flujo, con calles para separar responsables; se estudian con
+el análisis orientado a objetos (tema 56).</li>
+</ul>
+<h2 id="5-eficiencia-y-corrección-de-los-algoritmos">5. Eficiencia y
+corrección de los algoritmos</h2>
+<p>Un buen algoritmo debe ser <strong>correcto</strong> (resuelve el
+problema para todas las entradas válidas) y <strong>eficiente</strong>
+(usa pocos recursos de tiempo y memoria).</p>
+<ul>
+<li>La <strong>corrección</strong> se comprueba con pruebas (tema 30) o
+se demuestra formalmente con invariantes y precondiciones y
+postcondiciones (lógica de Hoare).</li>
+<li>La <strong>eficiencia</strong> se mide con la
+<strong>complejidad</strong>, que expresa cómo crece el número de
+operaciones según el tamaño de la entrada <em>n</em>, mediante la
+notación <strong>O grande</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Complejidad</th>
+<th>Nombre</th>
+<th>Ejemplo con el alumnado del instituto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O(1)</td>
+<td>Constante</td>
+<td>Consultar la nota de la posición 5 de un array</td>
+</tr>
+<tr class="even">
+<td>O(log n)</td>
+<td>Logarítmica</td>
+<td>Búsqueda binaria de Lucía en la lista ordenada por apellido</td>
+</tr>
+<tr class="odd">
+<td>O(n)</td>
+<td>Lineal</td>
+<td>Búsqueda secuencial en una lista desordenada; calcular la media</td>
+</tr>
+<tr class="even">
+<td>O(n log n)</td>
+<td>Cuasilineal</td>
+<td>Ordenar la lista con <em>mergesort</em></td>
+</tr>
+<tr class="odd">
+<td>O(n²)</td>
+<td>Cuadrática</td>
+<td>Ordenar con el método de la burbuja</td>
+</tr>
+<tr class="even">
+<td>O(2ⁿ)</td>
+<td>Exponencial</td>
+<td>Probar todas las combinaciones de horarios</td>
+</tr>
+</tbody>
+</table>
+<p>Con 1.000 alumnos, una búsqueda secuencial necesita hasta 1.000
+comparaciones; una binaria, unas 10. Elegir bien el algoritmo importa
+más que tener un ordenador más rápido.</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo profesional <strong>0485
+Programación</strong>, de primer curso de los ciclos de Desarrollo de
+Aplicaciones Multiplataforma (DAM) y Desarrollo de Aplicaciones Web
+(DAW), en relación con el resultado de aprendizaje de reconocer la
+estructura de un programa y utilizar estructuras de control. También son
+la base del módulo de Programación de los ciclos de grado medio y básico
+de la familia de Informática y Comunicaciones.</p>
+<p><strong>Situación de aprendizaje: «El instituto necesita una
+aplicación de notas»</strong> (fase de diseño).</p>
+<ul>
+<li><strong>Reto</strong>: antes de programar, cada equipo diseña los
+algoritmos de la aplicación: validar una nota, calcular la media, buscar
+a un alumno y ordenar la lista de clase.</li>
+<li><strong>Desarrollo</strong>: cada equipo describe el mismo algoritmo
+con tres técnicas (pseudocódigo, diagrama de flujo y N-S) y compara sus
+ventajas. Después prueba los algoritmos en PSeInt y mide cuántas
+comparaciones hace la búsqueda secuencial frente a la binaria.</li>
+<li><strong>Producto final</strong>: un dosier de diseño que servirá
+para programar la aplicación en las siguientes unidades.</li>
+<li><strong>Evaluación</strong>: rúbrica sobre corrección, claridad y
+eficiencia del diseño; coevaluación cruzando dosieres entre
+equipos.</li>
+<li><strong>Atención a la diversidad</strong>: algoritmos graduados en
+tres niveles y plantillas de símbolos; ampliación con algoritmos
+recursivos y voraces.</li>
+</ul>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p><strong>[F]</strong> Como hemos visto, el algoritmo es el núcleo de
+cualquier solución informática: una secuencia finita y precisa de pasos
+que se diseña antes de programar, se describe con técnicas como el
+pseudocódigo o los diagramas N-S y se evalúa por su corrección y su
+eficiencia.</p>
+<p><strong>[I]</strong> Este tema no puede entenderse de forma aislada:
+la nota de Lucía llega al aula de programación desde el ordenador y el
+sistema operativo (temas 1 y 15), y el algoritmo que la valida se
+convierte en programa con un lenguaje (tema 24) siguiendo la
+programación estructurada (tema 25), antes de continuar su viaje por la
+red hasta la familia (tema 65).</p>
+<p><strong>[N]</strong> Para nuestro alumnado de Formación Profesional,
+dominar estos contenidos es una competencia clave para su empleabilidad
+en un sector en constante evolución, como se trabaja en el módulo de
+Programación de DAM y DAW, donde aprender a pensar el algoritmo antes de
+escribir el código marca la diferencia.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Joyanes Aguilar, L. <em>Fundamentos de programación. Algoritmos,
+estructuras de datos y objetos</em>. McGraw-Hill.</li>
+<li>Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C.
+<em>Introduction to Algorithms</em>. MIT Press.</li>
+<li>Wirth, N. <em>Algoritmos + Estructuras de datos = Programas</em>.
+Ediciones del Castillo.</li>
+<li>Knuth, D. E. <em>The Art of Computer Programming</em>, vol. 1.
+Addison-Wesley.</li>
+<li>ISO 5807:1985. <em>Information processing — Documentation symbols
+and conventions for data, program and system flowcharts</em>.</li>
+<li>PSeInt, intérprete de pseudocódigo: pseint.sourceforge.net.</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023, que la desarrolla.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023, que los
+actualiza; currículos de la Comunitat Valenciana para estos ciclos.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; algoritmos detrás de cada
+app · E: aula de programación, validar el 8 de Lucía · S: C-D-T-E.</li>
+<li><strong>Concepto</strong>: secuencia finita, ordenada, no ambigua;
+al-Juarismi, Turing 1936; 5 características (finitud, precisión,
+entrada, salida, efectividad); algoritmo ≠ programa; Wirth.</li>
+<li><strong>Diseño</strong>: fases (análisis, diseño, codificación,
+prueba, documentación) · estrategias: descendente, ascendente, divide y
+vencerás, voraces, dinámica, backtracking.</li>
+<li><strong>Técnicas</strong>: lenguaje natural · pseudocódigo ·
+ordinograma ISO 5807 · N-S 1973 (obliga a estructurar) · tablas de
+decisión · Jackson, Warnier, UML actividad.</li>
+<li><strong>Eficiencia</strong>: correcto + eficiente · O(1), O(log n),
+O(n), O(n log n), O(n²), O(2ⁿ) · 1.000 alumnos: 1.000 vs 10
+comparaciones.</li>
+<li><strong>Aula</strong>: 0485 Programación DAM/DAW · reto «aplicación
+de notas», fase de diseño · tres técnicas + PSeInt · dosier · rúbrica y
+coevaluación.</li>
+<li><strong>FIN</strong> · F: núcleo de la solución · I: temas 1 y 15 →
+24 → 25 → 65 · N: pensar antes de programar.</li>
+</ol>
+</body></html>
