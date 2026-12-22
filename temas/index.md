@@ -6,6 +6,8 @@ Estados: **Publicado** (versión con el molde, enlazada), **Por reescribir** (he
 
 ## Parada 1 · Conserjería: el ordenador
 
+Cada tema publicado se puede descargar en PDF.
+
 | Nº | Tema | Tanda | Estado |
 | --- | --- | --- | --- |
 | 1 | Representación y comunicación de la información. | T2 | Pendiente |
@@ -25,8 +27,8 @@ Estados: **Publicado** (versión con el molde, enlazada), **Por reescribir** (he
 | --- | --- | --- | --- |
 | 11 | Organización lógica de los datos. Estructuras estáticas. | T1 | Pendiente |
 | 12 | Organización lógica de los datos. Estructuras dinámicas. | T1 | Pendiente |
-| 23 | [Diseño de algoritmos. Técnicas descriptivas.](tema-23.md) | T1 | **Publicado** |
-| 24 | Lenguajes de programación. Tipos. Características. | T1 | Pendiente |
+| 23 | [Diseño de algoritmos. Técnicas descriptivas.](tema-23.md) | T1 | **Publicado** · [PDF](pdf/tema-23.pdf) |
+| 24 | [Lenguajes de programación. Tipos. Características.](tema-24.md) | T1 | **Publicado** · [PDF](pdf/tema-24.pdf) |
 | 25 | Programación estructurada. Estructuras básicas. Funciones y procedimientos. | T1 | Pendiente |
 | 26 | Programación modular. Diseño de funciones. Recursividad. Librerías. | T1 | Pendiente |
 | 27 | Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes. | T1 | Por reescribir |
