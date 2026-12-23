@@ -202,4 +202,4 @@ Como hemos visto, la programación estructurada demuestra que cualquier programa
 4. **Subprogramas**: función devuelve valor / procedimiento no · parámetros formales y reales · valor y referencia (Java: copia de la referencia) · ámbito local y global · pila de llamadas.
 5. **Balance**: legible, probable, mantenible · límite en programas grandes → modular y POO · hoy, estructurada por dentro.
 6. **Aula**: 0485 Programación · menú de notas por consola con subprogramas y pruebas límite · rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden 20/2019).
-7. **FIN** · F: tres estructuras + subprogramas · I: 23 → 24 → 26 → 27 → 11/12 → 30 · N: pensar como programadores.
+7. **FIN** · F: tres estructuras + subprogramas · I: 23 → 24 → 26 → 27 → 11/12 → 30 · N: pensar como profesionales del desarrollo.

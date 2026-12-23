@@ -2,13 +2,13 @@
 
 | Nº | Tema | PDF |
 | --- | --- | --- |
-| 1 | Representación y comunicación de la información. | Próximamente |
+| 1 | [Representación y comunicación de la información.](temas/tema-1.md) | [Descargar](temas/pdf/tema-1.pdf) |
 | 11 | [Organización lógica de los datos. Estructuras estáticas.](temas/tema-11.md) | [Descargar](temas/pdf/tema-11.pdf) |
 | 12 | [Organización lógica de los datos. Estructuras dinámicas.](temas/tema-12.md) | [Descargar](temas/pdf/tema-12.pdf) |
-| 15 | Sistemas operativos. Componentes. Estructura. Funciones. Tipos. | Próximamente |
-| 16 | Sistemas operativos: Gestión de procesos. | Próximamente |
-| 17 | Sistemas operativos: Gestión de memoria. | Próximamente |
-| 20 | Explotación y administración de sistemas operativos monousuario y multiusuario. | Próximamente |
+| 15 | [Sistemas operativos. Componentes. Estructura. Funciones. Tipos.](temas/tema-15.md) | [Descargar](temas/pdf/tema-15.pdf) |
+| 16 | [Sistemas operativos: Gestión de procesos.](temas/tema-16.md) | [Descargar](temas/pdf/tema-16.pdf) |
+| 17 | [Sistemas operativos: Gestión de memoria.](temas/tema-17.md) | [Descargar](temas/pdf/tema-17.pdf) |
+| 20 | [Explotación y administración de sistemas operativos monousuario y multiusuario.](temas/tema-20.md) | [Descargar](temas/pdf/tema-20.pdf) |
 | 23 | [Diseño de algoritmos. Técnicas descriptivas.](temas/tema-23.md) | [Descargar](temas/pdf/tema-23.pdf) |
 | 24 | [Lenguajes de programación. Tipos. Características.](temas/tema-24.md) | [Descargar](temas/pdf/tema-24.pdf) |
 | 25 | [Programación estructurada. Estructuras básicas. Funciones y procedimientos.](temas/tema-25.md) | [Descargar](temas/pdf/tema-25.pdf) |
