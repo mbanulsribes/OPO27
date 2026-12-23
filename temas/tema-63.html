@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 63 · Funciones y servicios del nivel físico. Tipos y medios de transmisión. Adaptación al medio de transmisión. Limitaciones a la transmisión. Estándares</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-63.pdf">Descargar PDF</a></nav><h1
+id="tema-63-funciones-y-servicios-del-nivel-físico-tipos-y-medios-de-transmisión-adaptación-al-medio-de-transmisión-limitaciones-a-la-transmisión-estándares">Tema
+63. Funciones y servicios del nivel físico. Tipos y medios de
+transmisión. Adaptación al medio de transmisión. Limitaciones a la
+transmisión. Estándares</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>B-F-T-M-A-L-E</strong> («Bits Fluyen Tranquilos Mientras
+Ahorramos Luz y Energía»): Bases, Funciones, Tipos, Medios, Adaptación,
+Limitaciones, Estándares.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Capa física: bases teóricas
+<ul>
+<li>2.1. Señales y su análisis</li>
+<li>2.2. Ancho de banda y capacidad del canal</li>
+</ul></li>
+<li>3. Funciones y servicios del nivel físico</li>
+<li>4. Tipos de transmisión
+<ul>
+<li>4.1. Según su naturaleza</li>
+<li>4.2. Según su sincronización</li>
+<li>4.3. Según su dirección</li>
+<li>4.4. Según el número de señales simultáneas</li>
+</ul></li>
+<li>5. Medios de transmisión
+<ul>
+<li>5.1. Medios guiados
+<ul>
+<li>5.1.1. Cable de par trenzado</li>
+<li>5.1.2. Cable coaxial</li>
+<li>5.1.3. Fibra óptica</li>
+</ul></li>
+<li>5.2. Medios no guiados
+<ul>
+<li>5.2.1. Ondas de radio</li>
+<li>5.2.2. Microondas terrestres y por satélite</li>
+<li>5.2.3. Infrarrojos y luz visible</li>
+</ul></li>
+</ul></li>
+<li>6. Adaptación al medio de transmisión
+<ul>
+<li>6.1. Técnicas de codificación</li>
+<li>6.2. Técnicas de modulación</li>
+<li>6.3. Multiplexación</li>
+</ul></li>
+<li>7. Limitaciones en la transmisión</li>
+<li>8. Estándares</li>
+<li>9. Aplicación en el aula</li>
+<li>10. Conclusión</li>
+<li>11. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Por
+mucho que avancen las aplicaciones, al final todo dato viaja como una
+señal física: impulsos eléctricos en un cable, luz en una fibra o una
+onda de radio. El nivel físico es el cimiento de cualquier red, y de él
+dependen la velocidad, el alcance y la fiabilidad de la
+comunicación.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, los bits del 8 salen del servidor como
+señales eléctricas por un cable de par trenzado de categoría 6, recorren
+la fibra óptica entre edificios y llegan al móvil de la familia como
+ondas de radio moduladas.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: las
+bases teóricas de la capa física; sus funciones y servicios; los tipos
+de transmisión; los medios de transmisión; la adaptación al medio; las
+limitaciones de la transmisión; los estándares; y, por último, su
+aplicación en el aula.</p>
+<h2 id="2-capa-física-bases-teóricas">2. Capa física: bases
+teóricas</h2>
+<h3 id="21-señales-y-su-análisis">2.1. Señales y su análisis</h3>
+<ul>
+<li>Una <strong>señal</strong> es la representación física de los datos
+que varía en el tiempo. Puede ser <strong>analógica</strong> (continua)
+o <strong>digital</strong> (valores discretos).</li>
+<li>Una señal periódica se caracteriza por su <strong>amplitud</strong>
+(voltios), <strong>frecuencia</strong> (hercios; inversa del periodo) y
+<strong>fase</strong>.</li>
+<li>Según el <strong>análisis de Fourier</strong>, toda señal periódica
+se descompone en una suma de senoides de distintas frecuencias
+(armónicos). Su <strong>espectro</strong> es el rango de frecuencias que
+contiene.</li>
+</ul>
+<h3 id="22-ancho-de-banda-y-capacidad-del-canal">2.2. Ancho de banda y
+capacidad del canal</h3>
+<ul>
+<li><strong>Ancho de banda</strong> de un canal: rango de frecuencias
+que deja pasar sin atenuación apreciable (Hz).</li>
+<li><strong>Velocidad de transmisión</strong>: bits por segundo.
+<strong>Velocidad de modulación</strong>: cambios de señal por segundo
+(baudios). Si cada símbolo transporta <em>n</em> bits, Vt = Vm · n.</li>
+<li><strong>Teorema de Nyquist</strong> (canal sin ruido): C = 2B · log₂
+M, con <em>M</em> niveles de señal.</li>
+<li><strong>Teorema de Shannon-Hartley</strong> (canal con ruido): C = B
+· log₂(1 + S/N). Por ejemplo, un canal de 3.000 Hz con una relación
+señal/ruido de 30 dB (S/N = 1.000) tiene una capacidad máxima de unos 30
+kbit/s.</li>
+</ul>
+<h2 id="3-funciones-y-servicios-del-nivel-físico">3. Funciones y
+servicios del nivel físico</h2>
+<p>El nivel físico transmite una secuencia de <strong>bits</strong> por
+un medio, sin interpretarlos. Sus funciones son:</p>
+<ul>
+<li>Definir las <strong>características mecánicas</strong> (conectores,
+como RJ-45 o LC), <strong>eléctricas</strong> u ópticas (niveles de
+tensión, potencia), <strong>funcionales</strong> (función de cada pin) y
+<strong>de procedimiento</strong> (secuencia de acciones).</li>
+<li><strong>Codificar</strong> o <strong>modular</strong> los bits en
+señales adaptadas al medio.</li>
+<li><strong>Sincronizar</strong> emisor y receptor a nivel de bit.</li>
+<li><strong>Activar, mantener y desactivar</strong> la conexión
+física.</li>
+<li>Gestionar el <strong>modo de transmisión</strong> y la
+<strong>multiplexación</strong>.</li>
+</ul>
+<p>Su servicio al nivel de enlace es transmitir y recibir bits, sin
+garantizar que lleguen sin errores (eso corresponde al tema 64). Equipos
+de este nivel: repetidores, concentradores (<em>hubs</em>), módems,
+transceptores y conversores de medio.</p>
+<h2 id="4-tipos-de-transmisión">4. Tipos de transmisión</h2>
+<h3 id="41-según-su-naturaleza">4.1. Según su naturaleza</h3>
+<ul>
+<li><strong>Analógica</strong>: señales continuas; necesita
+amplificadores, que también amplifican el ruido.</li>
+<li><strong>Digital</strong>: señales discretas; usa repetidores que
+regeneran la señal, por lo que es más inmune al ruido.</li>
+</ul>
+<h3 id="42-según-su-sincronización">4.2. Según su sincronización</h3>
+<ul>
+<li><strong>Asíncrona</strong>: cada carácter lleva bits de inicio y de
+parada; sencilla, con poca eficiencia (puerto serie RS-232).</li>
+<li><strong>Síncrona</strong>: emisor y receptor comparten reloj (por
+una línea aparte o incluido en la señal); transmite bloques largos con
+más eficiencia (Ethernet).</li>
+</ul>
+<h3 id="43-según-su-dirección">4.3. Según su dirección</h3>
+<ul>
+<li><strong>Símplex</strong>: en un solo sentido (radio,
+televisión).</li>
+<li><strong>Semidúplex</strong> (<em>half-duplex</em>): en los dos
+sentidos, pero no a la vez (walkie-talkie, Wi-Fi en un canal).</li>
+<li><strong>Dúplex</strong> (<em>full-duplex</em>): en los dos sentidos
+a la vez (Ethernet conmutada, telefonía).</li>
+</ul>
+<h3 id="44-según-el-número-de-señales-simultáneas">4.4. Según el número
+de señales simultáneas</h3>
+<ul>
+<li><strong>Serie</strong>: un bit tras otro por un solo canal; la
+habitual en redes (USB, Ethernet).</li>
+<li><strong>Paralelo</strong>: varios bits a la vez por varias líneas;
+solo en distancias muy cortas por los problemas de desfase.</li>
+<li><strong>Banda base</strong> (la señal ocupa todo el medio) frente a
+<strong>banda ancha</strong> (varias señales en distintas
+frecuencias).</li>
+</ul>
+<h2 id="5-medios-de-transmisión">5. Medios de transmisión</h2>
+<h3 id="51-medios-guiados">5.1. Medios guiados</h3>
+<h4 id="511-cable-de-par-trenzado">5.1.1. Cable de par trenzado</h4>
+<p>Pares de hilos de cobre trenzados para reducir las interferencias
+electromagnéticas y la diafonía. Tipos según el apantallamiento:
+<strong>UTP</strong> (sin apantallar), <strong>FTP</strong> y
+<strong>STP</strong>, con la nomenclatura ISO U/UTP, F/UTP o S/FTP.
+<strong>Categorías</strong> principales:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Frecuencia</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5e</td>
+<td>100 MHz</td>
+<td>1 Gbit/s (1000BASE-T)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>250 MHz</td>
+<td>1 Gbit/s; 10 Gbit/s hasta 55 m</td>
+</tr>
+<tr class="odd">
+<td>6A</td>
+<td>500 MHz</td>
+<td>10 Gbit/s hasta 100 m</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2.000 MHz</td>
+<td>25 o 40 Gbit/s hasta 30 m, en centros de datos</td>
+</tr>
+</tbody>
+</table>
+<p>Conector <strong>RJ-45</strong>, cableado según
+<strong>T568A</strong> o <strong>T568B</strong>, y longitud máxima de
+100 m por enlace. Permite alimentar dispositivos con
+<strong>PoE</strong> (IEEE 802.3af/at/bt).</p>
+<h4 id="512-cable-coaxial">5.1.2. Cable coaxial</h4>
+<p>Conductor central rodeado de un aislante, una malla y una cubierta.
+Buena protección frente a interferencias; hoy se usa sobre todo en
+televisión y en las redes de cable (HFC, DOCSIS).</p>
+<h4 id="513-fibra-óptica">5.1.3. Fibra óptica</h4>
+<p>Transmite <strong>luz</strong> por un núcleo de vidrio o plástico
+rodeado de un revestimiento con menor índice de refracción, de forma que
+la luz avanza por <strong>reflexión total interna</strong>.</p>
+<ul>
+<li><strong>Monomodo</strong> (SMF): núcleo de unos 9 µm, láser, grandes
+distancias (decenas de kilómetros).</li>
+<li><strong>Multimodo</strong> (MMF): núcleo de 50 o 62,5 µm, LED o
+láser VCSEL, distancias cortas (categorías OM3, OM4, OM5).</li>
+<li><strong>Ventajas</strong>: enorme ancho de banda, poca atenuación,
+inmunidad a las interferencias electromagnéticas, seguridad y ligereza.
+<strong>Inconvenientes</strong>: instalación y empalmes más
+delicados.</li>
+<li>Conectores LC, SC y ST. Es la base de las troncales, de los enlaces
+entre edificios y del <strong>FTTH</strong>.</li>
+</ul>
+<h3 id="52-medios-no-guiados">5.2. Medios no guiados</h3>
+<p>La señal viaja por el aire mediante ondas electromagnéticas emitidas
+por <strong>antenas</strong>, que pueden ser
+<strong>omnidireccionales</strong> o <strong>direccionales</strong>. El
+espectro radioeléctrico es un bien público regulado.</p>
+<h4 id="521-ondas-de-radio">5.2.1. Ondas de radio</h4>
+<p>De 3 kHz a 1 GHz aproximadamente; omnidireccionales y capaces de
+atravesar obstáculos. Usos: radio, televisión, redes móviles en bandas
+bajas. <strong>Wi-Fi</strong> usa las bandas sin licencia de 2,4, 5 y 6
+GHz.</p>
+<h4 id="522-microondas-terrestres-y-por-satélite">5.2.2. Microondas
+terrestres y por satélite</h4>
+<ul>
+<li><strong>Terrestres</strong>: de 1 a 40 GHz, haces muy direccionales
+con <strong>visión directa</strong> entre antenas parabólicas;
+radioenlaces entre edificios y de operadores.</li>
+<li><strong>Por satélite</strong>: el satélite actúa como repetidor. Los
+<strong>geoestacionarios</strong> (36.000 km) tienen gran retardo; las
+constelaciones de <strong>órbita baja</strong> (LEO) reducen mucho la
+latencia.</li>
+</ul>
+<h4 id="523-infrarrojos-y-luz-visible">5.2.3. Infrarrojos y luz
+visible</h4>
+<p>Corto alcance y visión directa; no atraviesan paredes. Usos: mandos a
+distancia y comunicaciones ópticas como <strong>Li-Fi</strong>, que
+transmite datos con iluminación LED.</p>
+<h2 id="6-adaptación-al-medio-de-transmisión">6. Adaptación al medio de
+transmisión</h2>
+<h3 id="61-técnicas-de-codificación">6.1. Técnicas de codificación</h3>
+<p>Convierten datos digitales en señales digitales, buscando
+sincronización, ausencia de componente continua y detección de
+errores:</p>
+<ul>
+<li><strong>NRZ</strong> (sin retorno a cero) y <strong>NRZI</strong>:
+sencillas, pero pierden la sincronización con secuencias largas de ceros
+o unos.</li>
+<li><strong>Manchester</strong> (Ethernet de 10 Mbit/s) y
+<strong>Manchester diferencial</strong>: una transición en cada bit, lo
+que facilita la sincronización a costa de doblar la velocidad de
+modulación.</li>
+<li><strong>Codificación de bloques</strong>: 4B/5B, 8B/10B y 64B/66B,
+que añaden bits para asegurar transiciones.</li>
+<li><strong>Multinivel</strong>: PAM-5 (1000BASE-T) y PAM-4, varios bits
+por símbolo.</li>
+</ul>
+<h3 id="62-técnicas-de-modulación">6.2. Técnicas de modulación</h3>
+<p>Convierten datos digitales en señales analógicas modificando una
+portadora:</p>
+<ul>
+<li><strong>ASK</strong>: modulación por desplazamiento de
+amplitud.</li>
+<li><strong>FSK</strong>: de frecuencia.</li>
+<li><strong>PSK</strong>: de fase (BPSK, QPSK).</li>
+<li><strong>QAM</strong>: amplitud y fase combinadas (16-QAM, 256-QAM,
+1024-QAM en Wi-Fi 6 y 4096-QAM en Wi-Fi 7), que transporta muchos bits
+por símbolo.</li>
+<li><strong>OFDM</strong>: reparte los datos entre muchas subportadoras
+ortogonales; la usan Wi-Fi, 4G y 5G.</li>
+</ul>
+<p>Para datos analógicos en señal digital se usa <strong>PCM</strong>
+(muestreo, cuantificación y codificación, tema 1).</p>
+<h3 id="63-multiplexación">6.3. Multiplexación</h3>
+<p>Permite compartir un medio entre varias comunicaciones:</p>
+<ul>
+<li><strong>FDM</strong>: por división de frecuencia (radio, ADSL).</li>
+<li><strong>TDM</strong>: por división de tiempo, síncrona o
+estadística.</li>
+<li><strong>WDM</strong> y <strong>DWDM</strong>: por longitud de onda
+en la fibra óptica.</li>
+<li><strong>CDM</strong> (CDMA): por códigos.</li>
+</ul>
+<h2 id="7-limitaciones-en-la-transmisión">7. Limitaciones en la
+transmisión</h2>
+<ul>
+<li><strong>Atenuación</strong>: pérdida de potencia con la distancia,
+medida en decibelios (dB). Se compensa con repetidores o amplificadores,
+y obliga a limitar la longitud del cable.</li>
+<li><strong>Distorsión de retardo</strong>: las distintas frecuencias
+llegan en momentos distintos y los bits se solapan (interferencia entre
+símbolos).</li>
+<li><strong>Ruido</strong>: térmico (inevitable), de intermodulación,
+<strong>diafonía</strong> (<em>crosstalk</em>, interferencia entre pares
+cercanos, NEXT y FEXT) e impulsivo (picos de motores o tormentas).</li>
+<li><strong>Interferencias</strong> en los medios inalámbricos,
+desvanecimiento y trayectos múltiples.</li>
+<li><strong>Dispersión</strong> en la fibra óptica (modal y
+cromática).</li>
+<li><strong>Latencia</strong>: tiempo que tarda la señal en
+propagarse.</li>
+</ul>
+<p>Todo ello se resume en la <strong>relación señal/ruido</strong> y en
+la <strong>tasa de error de bit</strong> (BER), y limita la capacidad
+máxima según Shannon.</p>
+<h2 id="8-estándares">8. Estándares</h2>
+<ul>
+<li><strong>Cableado estructurado</strong>: ISO/IEC 11801, TIA/EIA-568
+y, en Europa, EN 50173; y la normativa española de
+<strong>infraestructuras comunes de telecomunicaciones</strong> (ICT) en
+edificios.</li>
+<li><strong>Ethernet</strong> (IEEE 802.3): 10BASE-T, 100BASE-TX,
+1000BASE-T, 10GBASE-T, y variantes de fibra como 1000BASE-SX o
+10GBASE-LR (tema 67).</li>
+<li><strong>Wi-Fi</strong> (IEEE 802.11): 802.11n (Wi-Fi 4), 802.11ac
+(Wi-Fi 5), 802.11ax (Wi-Fi 6 y 6E) y 802.11be (Wi-Fi 7).</li>
+<li><strong>Redes personales y de sensores</strong>: Bluetooth (IEEE
+802.15.1), Zigbee (IEEE 802.15.4).</li>
+<li><strong>Fibra</strong>: recomendaciones de la UIT-T, como G.652
+(monomodo) y G.984 (GPON para FTTH).</li>
+<li><strong>Telefonía móvil</strong>: normas 3GPP para 4G LTE y 5G
+NR.</li>
+<li><strong>Interfaces serie</strong>: RS-232 y USB.</li>
+</ul>
+<h2 id="9-aplicación-en-el-aula">9. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales y 0221
+Montaje y Mantenimiento de Equipos de SMR, 0370 Planificación y
+Administración de Redes de ASIR y 0483 Sistemas Informáticos de DAM y
+DAW. Los llevo al aula con la situación de aprendizaje que recorre todo
+el temario, «El instituto necesita una aplicación de notas», en la que
+el alumnado cablea el punto de red del servidor que la aloja: elige el
+medio y la categoría adecuados, crimpa latiguillos según T568B, los
+certifica con un comprobador, compara la velocidad real con cable y por
+Wi-Fi y analiza el espectro Wi-Fi del aula para elegir el canal con
+menos interferencias. La evaluación es continua y formativa, con
+rúbrica, autoevaluación y coevaluación a partir de los resultados de
+aprendizaje y criterios de evaluación del módulo, y la inclusión se
+atiende con los principios del Diseño Universal para el Aprendizaje
+(DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: fichas
+visuales del código de colores, trabajo en parejas y ampliación con la
+fusión de fibra óptica.</p>
+<h2 id="10-conclusión">10. Conclusión</h2>
+<p>Como hemos visto, el nivel físico transmite bits como señales
+adaptadas a medios guiados, como el par trenzado y la fibra, o no
+guiados, como la radio y las microondas, con distintos tipos de
+transmisión, técnicas de codificación, modulación y multiplexación, y
+con unas limitaciones de atenuación, ruido y distorsión que fijan la
+capacidad del canal y que los estándares ayudan a controlar. Este tema
+no puede entenderse de forma aislada: es el primer nivel de la
+arquitectura (tema 62), sobre el que el nivel de enlace forma las tramas
+(tema 64) y se construye la red local (tema 67), y se apoya en la
+representación binaria y los fundamentos de la comunicación (tema 1)
+para que los bits de la nota de la alumna lleguen al móvil de su
+familia. Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de redes de SMR,
+ASIR y DAM y DAW, porque muchas incidencias de red son, en realidad, un
+cable mal crimpado o una interferencia. Como reflexión personal, este
+tema permite trabajar con las manos, crimpando y certificando cables, y
+esa parte práctica motiva especialmente al alumnado que aprende mejor
+haciendo.</p>
+<h2 id="11-bibliografía-webgrafía-y-normativa">11. Bibliografía,
+webgrafía y normativa</h2>
+<ul>
+<li>Stallings, W. <em>Comunicaciones y redes de computadores</em>.
+Pearson.</li>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Forouzan, B. A. <em>Transmisión de datos y redes de
+comunicaciones</em>. McGraw-Hill.</li>
+<li>Shannon, C. E. (1948). «A Mathematical Theory of Communication».
+<em>Bell System Technical Journal</em>.</li>
+<li>ISO/IEC 11801, TIA/EIA-568, EN 50173; IEEE 802.3 y 802.11; UIT-T
+G.652 y G.984.</li>
+<li>Real Decreto 346/2011, Reglamento regulador de las infraestructuras
+comunes de telecomunicaciones; Ley 11/2022, General de
+Telecomunicaciones.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; todo viaja como señal
+física · E: el 8 sale por par trenzado cat 6, cruza la fibra y llega por
+radio · S: B-F-T-M-A-L-E.</li>
+<li><strong>Bases teóricas</strong>: señal analógica/digital, amplitud,
+frecuencia, fase, Fourier, espectro · ancho de banda, bit/s y baudios ·
+Nyquist C = 2B·log₂M · Shannon C = B·log₂(1 + S/N).</li>
+<li><strong>Funciones</strong>: transmitir bits sin interpretarlos ·
+características mecánicas, eléctricas, funcionales, de procedimiento ·
+codificar, sincronizar, activar · repetidores, hubs, módems.</li>
+<li><strong>Tipos</strong>: analógica/digital · asíncrona/síncrona ·
+símplex, semidúplex, dúplex · serie/paralelo · banda base/banda
+ancha.</li>
+<li><strong>Medios</strong>: par trenzado UTP/FTP/STP, cat 5e, 6, 6A, 8,
+RJ-45, T568A/B, 100 m, PoE · coaxial · fibra: reflexión total, monomodo
+(9 µm, láser, km) y multimodo (50/62,5 µm, OM3–OM5), LC/SC, FTTH ·
+radio, Wi-Fi 2,4/5/6 GHz · microondas terrestres y satélite (GEO, LEO) ·
+infrarrojos, Li-Fi.</li>
+<li><strong>Adaptación</strong>: NRZ, Manchester, 4B/5B, 8B/10B, PAM ·
+ASK, FSK, PSK, QAM, OFDM · PCM · FDM, TDM, WDM, CDM.</li>
+<li><strong>Limitaciones</strong>: atenuación (dB), distorsión, ruido
+térmico, diafonía (NEXT, FEXT), impulsivo, interferencias, dispersión,
+latencia · S/N y BER.</li>
+<li><strong>Estándares</strong>: ISO/IEC 11801, TIA-568, EN 50173, ICT ·
+IEEE 802.3 y 802.11 (Wi-Fi 4 a 7) · Bluetooth, Zigbee · UIT-T G.652,
+GPON · 3GPP.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0221, 0370, 0483 ·
+cablear el punto de red del servidor: crimpar, certificar, comparar
+cable y Wi-Fi, espectro · rúbrica, autoevaluación y coevaluación · DUA
+(Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: bits, medios, adaptación, limitaciones,
+estándares · I: 62 → 64 → 67, tema 1 · N: muchas incidencias son un
+cable + reflexión: aprender con las manos.</li>
+</ol>
+</body></html>

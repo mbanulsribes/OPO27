@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 68 · Software de sistemas en red. Componentes. Funciones. Estructura</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-68.pdf">Descargar PDF</a></nav><h1
+id="tema-68-software-de-sistemas-en-red-componentes-funciones-estructura">Tema
+68. Software de sistemas en red. Componentes. Funciones. Estructura</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>S-C-F-E</strong> («Servidores Conectan a Familias Enseguida»):
+Software de red, Componentes, Funciones, Estructura.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Software de sistemas en red
+<ul>
+<li>2.1. Concepto y evolución</li>
+<li>2.2. Sistemas operativos de red y sistemas distribuidos</li>
+</ul></li>
+<li>3. Componentes
+<ul>
+<li>3.1. Componentes en el servidor</li>
+<li>3.2. Componentes en el cliente</li>
+<li>3.3. Componentes de comunicaciones y middleware</li>
+</ul></li>
+<li>4. Funciones
+<ul>
+<li>4.1. Gestión de usuarios y del directorio</li>
+<li>4.2. Compartición de recursos</li>
+<li>4.3. Servicios de infraestructura</li>
+<li>4.4. Seguridad, supervisión y alta disponibilidad</li>
+</ul></li>
+<li>5. Estructura
+<ul>
+<li>5.1. Modelos de arquitectura</li>
+<li>5.2. Arquitecturas en capas y por servicios</li>
+<li>5.3. Virtualización y nube</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Una
+red no es solo cables y conmutadores: lo que la convierte en útil es el
+software que permite que muchos equipos compartan usuarios, ficheros,
+impresoras y aplicaciones como si fueran un único sistema. Ese software
+de sistemas en red es el que instala y mantiene cualquier departamento
+de informática.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, antes incluso de poner el 8, la profesora
+inicia sesión con su cuenta del dominio del instituto; el servicio de
+directorio comprueba quién es y qué puede hacer, el DHCP ya había dado
+una dirección a su portátil, el DNS le indica dónde está el servidor de
+notas y la aplicación web, desplegada en contenedores, guarda el dato en
+el servidor de bases de datos.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto de software de sistemas en red; sus componentes; sus funciones;
+su estructura; y, por último, su aplicación en el aula.</p>
+<h2 id="2-software-de-sistemas-en-red">2. Software de sistemas en
+red</h2>
+<h3 id="21-concepto-y-evolución">2.1. Concepto y evolución</h3>
+<p>El <strong>software de sistemas en red</strong> es el conjunto de
+programas que permite que varios equipos conectados compartan recursos y
+servicios de forma coordinada, segura y transparente para quien los usa.
+Incluye los sistemas operativos de red, los servicios de red, el
+<em>middleware</em> y las herramientas de gestión.</p>
+<p>Evolución:</p>
+<ul>
+<li><strong>Sistemas centralizados</strong>: un gran ordenador con
+terminales.</li>
+<li><strong>Redes de ordenadores personales</strong> con servidores de
+ficheros e impresión (Novell NetWare, años ochenta y noventa).</li>
+<li><strong>Sistemas operativos con red integrada</strong>: UNIX y
+Linux, Windows NT y Windows Server, con dominios y directorios.</li>
+<li><strong>Sistemas distribuidos</strong>,
+<strong>virtualización</strong>, <strong>nube</strong> y
+<strong>contenedores</strong>.</li>
+</ul>
+<h3 id="22-sistemas-operativos-de-red-y-sistemas-distribuidos">2.2.
+Sistemas operativos de red y sistemas distribuidos</h3>
+<ul>
+<li><strong>Sistema operativo de red</strong> (NOS): cada equipo tiene
+su propio sistema operativo, y el usuario sabe que hay varios equipos.
+Añade servicios para compartir recursos y gestionar usuarios de forma
+centralizada. Ejemplos: <strong>Windows Server</strong> con Active
+Directory, distribuciones <strong>Linux</strong> de servidor (Ubuntu
+Server, Red Hat Enterprise Linux, Debian) con Samba, OpenLDAP o
+FreeIPA.</li>
+<li><strong>Sistema operativo distribuido</strong>: el conjunto de
+equipos se presenta como un único sistema; la distribución es
+<strong>transparente</strong> (de acceso, ubicación, replicación,
+concurrencia y fallos). Es más difícil de construir; hoy sus ideas
+aparecen en los clústeres, los sistemas de ficheros distribuidos y las
+plataformas de la nube.</li>
+</ul>
+<h2 id="3-componentes">3. Componentes</h2>
+<h3 id="31-componentes-en-el-servidor">3.1. Componentes en el
+servidor</h3>
+<ul>
+<li><strong>Núcleo del sistema operativo</strong> con la pila de
+protocolos de red (tema 15).</li>
+<li><strong>Servicios</strong> (demonios en Linux, servicios en Windows)
+que atienden peticiones: directorio, ficheros, impresión, web, correo,
+bases de datos.</li>
+<li><strong>Sistema de ficheros</strong> con permisos y cuotas (tema
+20).</li>
+<li><strong>Herramientas de administración</strong> locales y
+remotas.</li>
+</ul>
+<h3 id="32-componentes-en-el-cliente">3.2. Componentes en el
+cliente</h3>
+<ul>
+<li><strong>Redirector</strong> o cliente de red: decide si una petición
+es local o debe enviarse a la red (por ejemplo, una unidad de red
+mapeada).</li>
+<li><strong>Clientes de los servicios</strong>: cliente SMB o NFS,
+cliente DNS (resolutor), navegador, cliente de correo.</li>
+<li><strong>Agentes</strong> de gestión y de seguridad.</li>
+</ul>
+<h3 id="33-componentes-de-comunicaciones-y-middleware">3.3. Componentes
+de comunicaciones y middleware</h3>
+<ul>
+<li><strong>Pila de protocolos</strong> TCP/IP y
+<strong>controladores</strong> de las tarjetas de red.</li>
+<li><strong>Interfaz de <em>sockets</em></strong>: la API con la que los
+programas usan la red.</li>
+<li><em><strong>Middleware</strong></em>: capa de software entre el
+sistema operativo y las aplicaciones distribuidas que oculta la
+heterogeneidad. Tipos:
+<ul>
+<li>Llamadas a procedimientos remotos: <strong>RPC</strong>, Java RMI,
+<strong>gRPC</strong>.</li>
+<li>Objetos distribuidos: CORBA.</li>
+<li><strong>Mensajería</strong> asíncrona y colas: RabbitMQ, Apache
+Kafka, MQTT.</li>
+<li><strong>Servicios web y API</strong>: REST y SOAP sobre HTTP.</li>
+<li>Acceso a datos: ODBC y JDBC.</li>
+</ul></li>
+</ul>
+<h2 id="4-funciones">4. Funciones</h2>
+<h3 id="41-gestión-de-usuarios-y-del-directorio">4.1. Gestión de
+usuarios y del directorio</h3>
+<ul>
+<li><strong>Servicio de directorio</strong>: base de datos jerárquica y
+centralizada de usuarios, grupos, equipos e impresoras. <strong>Active
+Directory</strong> organiza los objetos en dominios, árboles, bosques y
+unidades organizativas; en Linux, <strong>OpenLDAP</strong> o
+FreeIPA.</li>
+<li><strong>Autenticación única</strong> (<em>single sign-on</em>) con
+<strong>Kerberos</strong>, y autorización mediante grupos y
+permisos.</li>
+<li><strong>Directivas de grupo</strong> (GPO) para configurar de forma
+centralizada los equipos y las cuentas.</li>
+<li><strong>Perfiles móviles</strong> y carpetas redirigidas.</li>
+</ul>
+<h3 id="42-compartición-de-recursos">4.2. Compartición de recursos</h3>
+<ul>
+<li><strong>Ficheros</strong>: carpetas compartidas con
+<strong>SMB</strong> (Windows, Samba) o <strong>NFS</strong> (Linux),
+con permisos de recurso compartido y de sistema de ficheros, y espacios
+de nombres distribuidos (DFS).</li>
+<li><strong>Impresión</strong>: servidores de impresión con colas,
+controladores y permisos (IPP, CUPS).</li>
+<li><strong>Aplicaciones</strong>: servidores de aplicaciones y
+escritorios remotos (RDS, VDI).</li>
+</ul>
+<h3 id="43-servicios-de-infraestructura">4.3. Servicios de
+infraestructura</h3>
+<ul>
+<li><strong>DHCP</strong>: direcciones IP automáticas, con ámbitos,
+reservas y concesiones.</li>
+<li><strong>DNS</strong>: resolución de nombres, imprescindible también
+para Active Directory.</li>
+<li><strong>NTP</strong>: hora sincronizada, necesaria para Kerberos y
+los registros.</li>
+<li><strong>Servidores web y de aplicaciones</strong> (Apache, Nginx,
+IIS, Tomcat), <strong>bases de datos</strong> y <strong>correo</strong>
+(tema 66).</li>
+<li><strong>Instalación por red</strong> y despliegue de software (PXE,
+WDS).</li>
+</ul>
+<h3 id="44-seguridad-supervisión-y-alta-disponibilidad">4.4. Seguridad,
+supervisión y alta disponibilidad</h3>
+<ul>
+<li><strong>Seguridad</strong>: cortafuegos, control de acceso, cifrado,
+certificados (infraestructura de clave pública), auditoría y registros
+(tema 72).</li>
+<li><strong>Supervisión y gestión</strong>: SNMP, consolas de
+administración, herramientas como Zabbix o Nagios.</li>
+<li><strong>Copias de seguridad</strong> centralizadas.</li>
+<li><strong>Alta disponibilidad</strong>: <strong>clústeres</strong> de
+conmutación por error, <strong>balanceo de carga</strong>,
+<strong>replicación</strong> de servicios y de datos, y almacenamiento
+compartido (NAS, SAN).</li>
+</ul>
+<h2 id="5-estructura">5. Estructura</h2>
+<h3 id="51-modelos-de-arquitectura">5.1. Modelos de arquitectura</h3>
+<ul>
+<li><strong>Cliente-servidor</strong>: los servidores ofrecen servicios
+y los clientes los piden. Puede ser de <strong>dos niveles</strong>
+(cliente y servidor de datos) o de <strong>tres niveles</strong>
+(presentación, lógica de negocio y datos), como la aplicación de notas:
+navegador, servidor de aplicaciones y base de datos.</li>
+<li><strong>Entre iguales</strong> (P2P): todos los nodos son a la vez
+clientes y servidores; sin punto único de fallo.</li>
+<li><strong>Grupo de trabajo</strong> frente a <strong>dominio</strong>
+en redes Windows: en el grupo de trabajo cada equipo gestiona sus
+cuentas; en el dominio, un controlador las centraliza.</li>
+</ul>
+<h3 id="52-arquitecturas-en-capas-y-por-servicios">5.2. Arquitecturas en
+capas y por servicios</h3>
+<ul>
+<li><strong>En capas</strong>: cada capa ofrece servicios a la superior
+(como los niveles de red del tema 62 y las capas de una aplicación
+web).</li>
+<li><strong>Orientada a servicios</strong> (SOA): funcionalidades
+ofrecidas como servicios reutilizables.</li>
+<li><strong>Microservicios</strong>: la aplicación se divide en
+servicios pequeños e independientes que se comunican por API y se
+despliegan por separado, frente a las aplicaciones
+<strong>monolíticas</strong>.</li>
+<li><strong>Arquitectura dirigida por eventos</strong>, con colas de
+mensajes.</li>
+</ul>
+<h3 id="53-virtualización-y-nube">5.3. Virtualización y nube</h3>
+<ul>
+<li><strong>Virtualización de servidores</strong> con hipervisores
+(VMware ESXi, Hyper-V, KVM, Proxmox), que consolida muchos servidores en
+pocos equipos físicos (tema 15).</li>
+<li><strong>Contenedores</strong> (Docker) y su
+<strong>orquestación</strong> (Kubernetes), base de los
+microservicios.</li>
+<li><strong>Computación en la nube</strong>: modelos
+<strong>IaaS</strong>, <strong>PaaS</strong> y <strong>SaaS</strong>, y
+despliegues pública, privada e híbrida.</li>
+<li><strong>Redes definidas por software</strong> (SDN) e
+<strong>infraestructura como código</strong> (Ansible, Terraform).</li>
+</ul>
+<p>En el ejemplo: la aplicación de notas tiene tres niveles desplegados
+en contenedores Docker sobre un servidor virtualizado con Proxmox, y la
+autenticación de profesorado se integra con el directorio del
+instituto.</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0224 Sistemas Operativos
+en Red y 0227 Servicios en Red de SMR, 0374 Administración de Sistemas
+Operativos y 0375 Servicios de Red e Internet de ASIR y 0614 Despliegue
+de Aplicaciones Web de DAW. Los llevo al aula con la situación de
+aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado monta en máquinas virtuales
+la infraestructura que necesita: un controlador de dominio con Active
+Directory o Samba con las unidades organizativas de profesorado y
+alumnado, DHCP y DNS, una carpeta compartida con permisos por grupos, y
+la aplicación de notas en tres niveles con Docker Compose, comprobando
+que un cliente del dominio inicia sesión y accede a todo con su cuenta.
+La evaluación es continua y formativa, con rúbrica, autoevaluación y
+coevaluación a partir de los resultados de aprendizaje y criterios de
+evaluación del módulo, y la inclusión se atiende con los principios del
+Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto
+104/2018 y la Orden 20/2019: guías paso a paso con capturas, máquinas
+virtuales ya preparadas para quien lo necesite y ampliación con
+Kubernetes o con un clúster de alta disponibilidad.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, el software de sistemas en red, formado por
+sistemas operativos de red, servicios, <em>middleware</em> y
+herramientas de gestión, cumple funciones de directorio y autenticación,
+compartición de recursos, servicios de infraestructura, seguridad y alta
+disponibilidad, y se organiza en arquitecturas cliente-servidor, en
+capas, de microservicios, virtualizadas y en la nube. Este tema no puede
+entenderse de forma aislada: se apoya en el sistema operativo y su
+administración (temas 15 y 20), funciona sobre la red local (tema 67)
+con los servicios del nivel de aplicación (tema 66), y la seguridad en
+red (tema 72) lo protege, para que la aplicación de notas reciba el dato
+de la alumna y lo haga llegar al móvil de su familia. Para nuestro
+alumnado de Formación Profesional, dominar estos contenidos es una
+competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en los módulos de sistemas operativos en red,
+servicios y despliegue de SMR, ASIR y DAW, porque gestionar dominios,
+servidores y contenedores es el día a día de cualquier técnico de
+sistemas. Como reflexión personal, construir en clase un pequeño dominio
+igual que el del propio instituto, con sus cuentas y sus servicios,
+ayuda al alumnado a entender por qué todo funciona cuando inicia sesión
+cada mañana.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Van Steen, M. <em>Sistemas distribuidos:
+principios y paradigmas</em>. Pearson.</li>
+<li>Coulouris, G.; Dollimore, J.; Kindberg, T.; Blair, G. <em>Sistemas
+distribuidos: conceptos y diseño</em>. Pearson.</li>
+<li>Silberschatz, A.; Galvin, P. B.; Gagne, G. <em>Fundamentos de
+sistemas operativos</em>. McGraw-Hill.</li>
+<li>Documentación oficial de Microsoft Learn (Windows Server y Active
+Directory), Samba, Ubuntu Server, Docker y Kubernetes.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; el software convierte la
+red en un sistema · E: inicio de sesión en el dominio, directorio, DHCP,
+DNS, aplicación en contenedores, base de datos · S: S-C-F-E.</li>
+<li><strong>Software de sistemas en red</strong>: compartir de forma
+coordinada, segura y transparente · centralizado → NetWare →
+UNIX/Windows Server → distribuido, virtual, nube · NOS (cada equipo su
+SO; Windows Server, Linux) frente a SO distribuido
+(transparencias).</li>
+<li><strong>Componentes</strong>: servidor: núcleo, servicios
+(demonios), ficheros, administración · cliente: redirector, clientes
+SMB/NFS/DNS, agentes · comunicaciones: pila TCP/IP, drivers, sockets ·
+middleware: RPC, RMI, gRPC, CORBA, RabbitMQ, Kafka, MQTT, REST/SOAP,
+ODBC/JDBC.</li>
+<li><strong>Funciones</strong>: directorio (AD: dominios, árboles,
+bosques, UO; OpenLDAP), Kerberos y SSO, GPO, perfiles · SMB, NFS, DFS,
+impresión IPP/CUPS, RDS/VDI · DHCP, DNS, NTP, web, bases de datos,
+correo, PXE · seguridad, PKI, SNMP, copias, clústeres, balanceo,
+replicación, NAS/SAN.</li>
+<li><strong>Estructura</strong>: cliente-servidor de 2 y 3 niveles, P2P,
+grupo de trabajo/dominio · capas, SOA, microservicios frente a monolito,
+eventos · hipervisores, Docker y Kubernetes, IaaS/PaaS/SaaS, SDN,
+infraestructura como código.</li>
+<li><strong>Aplicación en el aula</strong>: 0224, 0227, 0374, 0375, 0614
+· dominio con UO, DHCP y DNS, carpeta compartida, aplicación de notas en
+3 niveles con Docker Compose · rúbrica, autoevaluación y coevaluación ·
+DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: componentes, funciones, estructura · I:
+15/20 → 67 → 66 → 72 · N: dominios, servidores y contenedores a diario +
+reflexión: por qué funciona al iniciar sesión.</li>
+</ol>
+</body></html>

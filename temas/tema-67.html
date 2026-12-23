@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 67 · Redes de área local. Componentes. Topologías. Estándares. Protocolos</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-67.pdf">Descargar PDF</a></nav><h1
+id="tema-67-redes-de-área-local-componentes-topologías-estándares-protocolos">Tema
+67. Redes de área local. Componentes. Topologías. Estándares.
+Protocolos</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>R-C-T-E-P</strong> («Red Conectada, Todos En Pasillos»): Redes
+de área local, Componentes, Topologías, Estándares, Protocolos.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Redes de área local
+<ul>
+<li>2.1. Concepto y características</li>
+<li>2.2. Evolución y tipos</li>
+</ul></li>
+<li>3. Componentes
+<ul>
+<li>3.1. Dispositivos finales y tarjetas de red</li>
+<li>3.2. Dispositivos intermedios</li>
+<li>3.3. Medios de transmisión y cableado estructurado</li>
+<li>3.4. Componentes software de red</li>
+</ul></li>
+<li>4. Topologías
+<ul>
+<li>4.1. Topologías físicas</li>
+<li>4.2. Topologías lógicas y diseño jerárquico</li>
+</ul></li>
+<li>5. Estándares
+<ul>
+<li>5.1. IEEE 802.3 (Ethernet)</li>
+<li>5.2. IEEE 802.11 (Wi-Fi)</li>
+<li>5.3. IEEE 802.15 (redes personales)</li>
+<li>5.4. Otros estándares IEEE 802</li>
+</ul></li>
+<li>6. Protocolos
+<ul>
+<li>6.1. Nivel de acceso a la red</li>
+<li>6.2. Nivel de Internet</li>
+<li>6.3. Nivel de transporte</li>
+<li>6.4. Nivel de aplicación</li>
+</ul></li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. La
+red de área local es la red que tenemos más cerca: la del aula, la del
+departamento, la de casa. En un instituto conecta ordenadores,
+servidores, impresoras, pizarras digitales y los dispositivos del
+alumnado, y de su buen diseño depende que todo lo demás funcione.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, el 8 sale del ordenador de la profesora
+por la red Wi-Fi del profesorado, pasa al conmutador de la planta por
+cable de cobre, sube por fibra al conmutador central del armario de
+comunicaciones, llega al servidor de notas en su VLAN y, desde allí, al
+router que da salida a Internet.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto de red de área local; sus componentes; sus topologías; los
+estándares; los protocolos; y, por último, su aplicación en el aula.</p>
+<h2 id="2-redes-de-área-local">2. Redes de área local</h2>
+<h3 id="21-concepto-y-características">2.1. Concepto y
+características</h3>
+<p>Una <strong>red de área local</strong> (LAN) es una red privada que
+conecta equipos en un área geográfica limitada (un edificio o un
+campus), bajo una única administración. Características:</p>
+<ul>
+<li>Alcance de metros a pocos kilómetros.</li>
+<li><strong>Alta velocidad</strong> (de 1 a 100 Gbit/s) y <strong>baja
+tasa de errores</strong>.</li>
+<li>Propiedad y gestión de la propia organización.</li>
+<li>Uso compartido de recursos: ficheros, impresoras, aplicaciones y
+acceso a Internet.</li>
+<li>Medio compartido o conmutado, con <strong>difusión</strong> dentro
+del mismo segmento.</li>
+</ul>
+<p>Una <strong>WLAN</strong> es una LAN inalámbrica, y una
+<strong>VLAN</strong>, una LAN lógica definida sobre la misma
+infraestructura física.</p>
+<h3 id="22-evolución-y-tipos">2.2. Evolución y tipos</h3>
+<ul>
+<li>Años setenta: <strong>Ethernet</strong> (Metcalfe, Xerox PARC, 1973)
+sobre cable coaxial.</li>
+<li>Años ochenta y noventa: Token Ring, FDDI, par trenzado y
+concentradores.</li>
+<li>Desde finales de los noventa: <strong>Ethernet conmutada</strong> y
+<strong>Wi-Fi</strong>, que se imponen.</li>
+<li>Hoy: velocidades multigigabit, Wi-Fi 6 y 7, redes definidas por
+software (SDN) y redes convergentes de datos, voz, vídeo e IoT.</li>
+</ul>
+<p>Según su arquitectura, las LAN pueden ser
+<strong>cliente-servidor</strong> (con servidores dedicados) o
+<strong>entre iguales</strong>.</p>
+<h2 id="3-componentes">3. Componentes</h2>
+<h3 id="31-dispositivos-finales-y-tarjetas-de-red">3.1. Dispositivos
+finales y tarjetas de red</h3>
+<ul>
+<li><strong>Dispositivos finales</strong>: ordenadores, servidores,
+impresoras, teléfonos IP, cámaras, móviles y dispositivos IoT.</li>
+<li><strong>Tarjeta de red</strong> (NIC): conecta el equipo al medio y
+tiene una <strong>dirección MAC</strong> única. Puede ser cableada
+(RJ-45, fibra) o inalámbrica.</li>
+</ul>
+<h3 id="32-dispositivos-intermedios">3.2. Dispositivos intermedios</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Dispositivo</th>
+<th>Nivel</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Repetidor</strong> y <strong>concentrador</strong>
+(<em>hub</em>)</td>
+<td>1</td>
+<td>Regeneran y repiten la señal por todos los puertos; un solo dominio
+de colisión. En desuso</td>
+</tr>
+<tr class="even">
+<td><strong>Puente</strong> (<em>bridge</em>)</td>
+<td>2</td>
+<td>Separa segmentos filtrando por dirección MAC</td>
+</tr>
+<tr class="odd">
+<td><strong>Conmutador</strong> (<em>switch</em>)</td>
+<td>2</td>
+<td>Reenvía cada trama solo por el puerto de destino gracias a su tabla
+de direcciones MAC; cada puerto es un dominio de colisión. Gestionables
+con VLAN, PoE y enlaces agregados</td>
+</tr>
+<tr class="even">
+<td><strong>Conmutador de nivel 3</strong></td>
+<td>3</td>
+<td>Conmutación y encaminamiento entre VLAN a alta velocidad</td>
+</tr>
+<tr class="odd">
+<td><strong>Encaminador</strong> (<em>router</em>)</td>
+<td>3</td>
+<td>Conecta la LAN con otras redes e Internet; separa dominios de
+difusión</td>
+</tr>
+<tr class="even">
+<td><strong>Punto de acceso</strong> (AP)</td>
+<td>2</td>
+<td>Conecta los dispositivos inalámbricos a la red cableada;
+gestionables con controladora</td>
+</tr>
+<tr class="odd">
+<td><strong>Cortafuegos</strong></td>
+<td>3 a 7</td>
+<td>Filtra el tráfico entre la LAN y el exterior (tema 72)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-medios-de-transmisión-y-cableado-estructurado">3.3. Medios de
+transmisión y cableado estructurado</h3>
+<ul>
+<li><strong>Medios guiados</strong>: par trenzado (categorías 6 y 6A
+para el puesto de trabajo) y <strong>fibra óptica</strong> para las
+troncales entre plantas y edificios (tema 63).</li>
+<li><strong>Medios no guiados</strong>: Wi-Fi en las bandas de 2,4, 5 y
+6 GHz.</li>
+<li><strong>Cableado estructurado</strong> (ISO/IEC 11801, TIA-568):
+sistema organizado en subsistemas: <strong>cableado horizontal</strong>
+(de la roseta al armario, máximo 90 m más 10 m de latiguillos),
+<strong>cableado vertical</strong> o troncal, <strong>armarios de
+comunicaciones</strong> (<em>racks</em>) con paneles de parcheo,
+<strong>cuarto de equipos</strong> y <strong>campus</strong>. Se
+etiqueta y se documenta.</li>
+</ul>
+<h3 id="34-componentes-software-de-red">3.4. Componentes software de
+red</h3>
+<ul>
+<li><strong>Sistemas operativos de red</strong> y de servidor: Windows
+Server, distribuciones Linux (tema 68).</li>
+<li><strong>Controladores</strong> de las tarjetas y <strong>pila de
+protocolos</strong> TCP/IP.</li>
+<li><strong>Servicios de red</strong>: DHCP, DNS, directorio, ficheros e
+impresión.</li>
+<li><strong>Software de gestión</strong>: consolas de los conmutadores,
+controladoras Wi-Fi, monitorización con SNMP.</li>
+<li><strong>Software de seguridad</strong>: cortafuegos, antimalware,
+control de acceso a la red.</li>
+</ul>
+<h2 id="4-topologías">4. Topologías</h2>
+<h3 id="41-topologías-físicas">4.1. Topologías físicas</h3>
+<ul>
+<li><strong>Bus</strong>: medio común; la Ethernet original sobre
+coaxial.</li>
+<li><strong>Anillo</strong>: Token Ring y FDDI (doble anillo).</li>
+<li><strong>Estrella</strong>: todos los equipos a un nodo central
+(conmutador). Es la topología de las LAN actuales: fácil de ampliar y de
+diagnosticar.</li>
+<li><strong>Estrella extendida</strong> o <strong>árbol</strong>:
+estrellas unidas jerárquicamente, típica de un edificio con un
+conmutador por planta.</li>
+<li><strong>Malla</strong>: enlaces redundantes entre conmutadores del
+núcleo, para alta disponibilidad.</li>
+</ul>
+<h3 id="42-topologías-lógicas-y-diseño-jerárquico">4.2. Topologías
+lógicas y diseño jerárquico</h3>
+<ul>
+<li>La <strong>topología lógica</strong> describe cómo circulan los
+datos: <strong>difusión</strong> (Ethernet: todas las estaciones reciben
+la trama) o <strong>paso de testigo</strong> (Token Ring).</li>
+<li><strong>Diseño jerárquico</strong> de Cisco en tres capas:
+<strong>acceso</strong> (conmutadores a los que se conectan los
+equipos), <strong>distribución</strong> (agrega el acceso, aplica
+políticas y encamina entre VLAN) y <strong>núcleo</strong> (troncal de
+alta velocidad). En redes pequeñas, distribución y núcleo se unen
+(<strong>núcleo contraído</strong>).</li>
+<li><strong>Redundancia</strong>: enlaces dobles con
+<strong>STP</strong> para evitar bucles y <strong>agregación de
+enlaces</strong> (LACP).</li>
+</ul>
+<p>En el ejemplo: el instituto tiene un conmutador de acceso por planta,
+unidos por fibra a un conmutador central de nivel 3 que encamina entre
+las VLAN de profesorado, alumnado, servidores e invitados.</p>
+<h2 id="5-estándares">5. Estándares</h2>
+<p>El comité <strong>IEEE 802</strong> define los estándares de las
+redes locales y metropolitanas en los niveles físico y de enlace.</p>
+<h3 id="51-ieee-8023-ethernet">5.1. IEEE 802.3 (Ethernet)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Estándar</th>
+<th>Nombre</th>
+<th>Velocidad</th>
+<th>Medio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>802.3i</td>
+<td>10BASE-T</td>
+<td>10 Mbit/s</td>
+<td>Par trenzado cat 3</td>
+</tr>
+<tr class="even">
+<td>802.3u</td>
+<td>100BASE-TX (Fast Ethernet)</td>
+<td>100 Mbit/s</td>
+<td>Par trenzado cat 5</td>
+</tr>
+<tr class="odd">
+<td>802.3ab</td>
+<td>1000BASE-T (Gigabit)</td>
+<td>1 Gbit/s</td>
+<td>Par trenzado cat 5e/6</td>
+</tr>
+<tr class="even">
+<td>802.3z</td>
+<td>1000BASE-SX/LX</td>
+<td>1 Gbit/s</td>
+<td>Fibra multimodo/monomodo</td>
+</tr>
+<tr class="odd">
+<td>802.3an</td>
+<td>10GBASE-T</td>
+<td>10 Gbit/s</td>
+<td>Par trenzado cat 6A</td>
+</tr>
+<tr class="even">
+<td>802.3ae</td>
+<td>10GBASE-SR/LR</td>
+<td>10 Gbit/s</td>
+<td>Fibra</td>
+</tr>
+<tr class="odd">
+<td>802.3bz</td>
+<td>2.5GBASE-T y 5GBASE-T</td>
+<td>2,5 y 5 Gbit/s</td>
+<td>Cat 5e/6, para Wi-Fi rápido</td>
+</tr>
+<tr class="even">
+<td>802.3ba y siguientes</td>
+<td>40G, 100G, 400G</td>
+<td>40–400 Gbit/s</td>
+<td>Fibra, centros de datos</td>
+</tr>
+</tbody>
+</table>
+<p>Trama Ethernet: preámbulo, MAC de destino y de origen, EtherType,
+datos (46–1.500 bytes) y FCS (tema 64). Complementos:
+<strong>PoE</strong> (802.3af/at/bt) y control de flujo (802.3x).</p>
+<h3 id="52-ieee-80211-wi-fi">5.2. IEEE 802.11 (Wi-Fi)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Estándar</th>
+<th>Nombre comercial</th>
+<th>Bandas</th>
+<th>Velocidad máxima teórica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>802.11b/a/g</td>
+<td>—</td>
+<td>2,4 y 5 GHz</td>
+<td>11 y 54 Mbit/s</td>
+</tr>
+<tr class="even">
+<td>802.11n</td>
+<td>Wi-Fi 4</td>
+<td>2,4 y 5 GHz</td>
+<td>600 Mbit/s (MIMO)</td>
+</tr>
+<tr class="odd">
+<td>802.11ac</td>
+<td>Wi-Fi 5</td>
+<td>5 GHz</td>
+<td>Unos 3,5 Gbit/s (MU-MIMO)</td>
+</tr>
+<tr class="even">
+<td>802.11ax</td>
+<td>Wi-Fi 6 y 6E</td>
+<td>2,4, 5 y 6 GHz</td>
+<td>Unos 9,6 Gbit/s (OFDMA)</td>
+</tr>
+<tr class="odd">
+<td>802.11be</td>
+<td>Wi-Fi 7</td>
+<td>2,4, 5 y 6 GHz</td>
+<td>Más de 40 Gbit/s (canales de 320 MHz, MLO)</td>
+</tr>
+</tbody>
+</table>
+<p>Modos <strong>infraestructura</strong> (con punto de acceso) y
+<strong>ad hoc</strong>; identificación por <strong>SSID</strong>;
+acceso CSMA/CA; seguridad con <strong>WPA2</strong> y
+<strong>WPA3</strong>, personal (clave compartida) o empresarial (802.1X
+con RADIUS). Itinerancia entre puntos de acceso (802.11r/k/v).</p>
+<h3 id="53-ieee-80215-redes-personales">5.3. IEEE 802.15 (redes
+personales)</h3>
+<ul>
+<li><strong>802.15.1</strong>: Bluetooth (hoy mantenido por el Bluetooth
+SIG), para periféricos y audio; Bluetooth Low Energy para IoT.</li>
+<li><strong>802.15.4</strong>: base de <strong>Zigbee</strong> y Thread,
+redes de sensores de bajo consumo.</li>
+</ul>
+<h3 id="54-otros-estándares-ieee-802">5.4. Otros estándares IEEE
+802</h3>
+<ul>
+<li><strong>802.1</strong>: puentes y gestión: 802.1Q (VLAN), 802.1D/w/s
+(árbol de expansión STP, RSTP, MSTP), 802.1AX (agregación de enlaces),
+802.1X (autenticación de puertos).</li>
+<li><strong>802.2</strong>: LLC.</li>
+<li><strong>802.16</strong>: WiMAX, acceso inalámbrico metropolitano,
+hoy superado por 4G y 5G.</li>
+<li><strong>802.5</strong> (Token Ring), ya en desuso.</li>
+</ul>
+<h2 id="6-protocolos">6. Protocolos</h2>
+<p>Siguiendo la arquitectura TCP/IP, en una LAN intervienen protocolos
+de todos los niveles.</p>
+<h3 id="61-nivel-de-acceso-a-la-red">6.1. Nivel de acceso a la red</h3>
+<p>Ethernet y Wi-Fi, <strong>ARP</strong> (de IP a MAC), VLAN 802.1Q,
+STP y RSTP, LACP, 802.1X y, para descubrir vecinos, LLDP.</p>
+<h3 id="62-nivel-de-internet">6.2. Nivel de Internet</h3>
+<p><strong>IPv4</strong> con direccionamiento privado y subredes,
+<strong>IPv6</strong>, <strong>ICMP</strong> para el diagnóstico y
+encaminamiento entre VLAN en los conmutadores de nivel 3 (tema 65).</p>
+<h3 id="63-nivel-de-transporte">6.3. Nivel de transporte</h3>
+<p><strong>TCP</strong> para los servicios fiables (web, ficheros,
+correo) y <strong>UDP</strong> para los que necesitan rapidez (DNS,
+DHCP, voz IP, vídeo).</p>
+<h3 id="64-nivel-de-aplicación">6.4. Nivel de aplicación</h3>
+<p><strong>DHCP</strong> (configuración automática),
+<strong>DNS</strong> (nombres), <strong>SMB</strong> y
+<strong>NFS</strong> (ficheros compartidos), <strong>IPP</strong>
+(impresión), <strong>LDAP</strong> y Kerberos (directorio y
+autenticación), <strong>SNMP</strong> (gestión) y
+<strong>HTTP/HTTPS</strong> (aplicaciones internas como la de notas)
+(tema 66).</p>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales de
+SMR, 0370 Planificación y Administración de Redes de ASIR y 0483
+Sistemas Informáticos de DAM y DAW. Los llevo al aula con la situación
+de aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado diseña la red local del
+instituto que la usará: dibuja el plano del cableado estructurado con su
+armario y sus rosetas, elige conmutadores, puntos de acceso y
+estándares, crea en Packet Tracer y en equipos reales las VLAN de
+profesorado, alumnado, servidores e invitados con encaminamiento entre
+ellas, configura una red Wi-Fi con WPA3 y comprueba la conectividad con
+el servidor de notas. La evaluación es continua y formativa, con
+rúbrica, autoevaluación y coevaluación a partir de los resultados de
+aprendizaje y criterios de evaluación del módulo, y la inclusión se
+atiende con los principios del Diseño Universal para el Aprendizaje
+(DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: plantillas
+del plano de red, roles rotativos en el equipo y ampliación con
+redundancia mediante STP y LACP.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, una red de área local conecta los equipos de una
+organización a alta velocidad mediante dispositivos finales,
+conmutadores, routers, puntos de acceso y un cableado estructurado; se
+organiza en topología de estrella extendida con un diseño jerárquico, se
+basa en los estándares IEEE 802.3 y 802.11 y funciona con los protocolos
+de todos los niveles de TCP/IP. Este tema no puede entenderse de forma
+aislada: la LAN es el camino por el que la nota de la alumna sale del
+instituto, construida sobre el nivel físico (tema 63) y el de enlace
+(tema 64), con el direccionamiento del tema 65 y los servicios del tema
+66; se gestiona con software de red (tema 68), se conecta a las redes de
+área extensa (tema 69) y se protege con la seguridad en red (tema 72).
+Para nuestro alumnado de Formación Profesional, dominar estos contenidos
+es una competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en los módulos de redes de SMR, ASIR y DAM y
+DAW, porque instalar y mantener redes locales es una de las salidas más
+directas de estos ciclos. Como reflexión personal, diseñar la red del
+propio instituto, recorriendo sus armarios y sus pasillos, convierte el
+centro en un laboratorio real y da sentido a cada estándar que se
+estudia.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Stallings, W. <em>Comunicaciones y redes de computadores</em>.
+Pearson.</li>
+<li>Oppenheimer, P. <em>Top-Down Network Design</em>. Cisco Press.</li>
+<li>IEEE 802.3, 802.11, 802.15, 802.1Q, 802.1X; ISO/IEC 11801 y TIA-568
+(cableado estructurado).</li>
+<li>Cisco Networking Academy (netacad.com); Wi-Fi Alliance
+(wi-fi.org).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; la red más cercana · E:
+Wi-Fi del profesorado, switch de planta, fibra al central, VLAN del
+servidor, router · S: R-C-T-E-P.</li>
+<li><strong>Redes de área local</strong>: privada, limitada, una
+administración · alta velocidad, pocos errores, recursos compartidos,
+difusión · WLAN, VLAN · Ethernet 1973, Token Ring, FDDI, conmutada,
+Wi-Fi, SDN.</li>
+<li><strong>Componentes</strong>: finales y NIC (MAC) · hub, puente,
+switch (tabla MAC, gestionable), switch L3, router, AP, cortafuegos ·
+par trenzado cat 6/6A, fibra troncal, Wi-Fi · cableado estructurado:
+horizontal 90 + 10 m, vertical, armario, cuarto de equipos, campus · SO
+de red, drivers, servicios, gestión, seguridad.</li>
+<li><strong>Topologías</strong>: bus, anillo, estrella, estrella
+extendida, malla · lógica: difusión, testigo · jerárquico: acceso,
+distribución, núcleo (contraído) · STP, LACP.</li>
+<li><strong>Estándares</strong>: 802.3: 10BASE-T, 100BASE-TX,
+1000BASE-T, 10GBASE-T, 2.5/5GBASE-T, 40–400G, PoE · 802.11: Wi-Fi 4 (n),
+5 (ac), 6/6E (ax), 7 (be); SSID, WPA2/WPA3, 802.1X · 802.15.1 Bluetooth,
+802.15.4 Zigbee · 802.1Q, STP, 802.1X, 802.2, 802.16 WiMAX.</li>
+<li><strong>Protocolos</strong>: acceso: Ethernet, Wi-Fi, ARP, VLAN,
+STP, LLDP · Internet: IPv4/IPv6, ICMP · transporte: TCP, UDP ·
+aplicación: DHCP, DNS, SMB, NFS, IPP, LDAP, SNMP, HTTPS.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0370, 0483 · diseñar
+la LAN del instituto: plano de cableado, VLAN, Wi-Fi WPA3, conectividad
+con el servidor de notas · rúbrica, autoevaluación y coevaluación · DUA
+(Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: componentes, estrella jerárquica,
+802.3/802.11, protocolos · I: 63 → 64 → 65 → 66 → 68 → 69 → 72 · N:
+salida directa de los ciclos + reflexión: el instituto como
+laboratorio.</li>
+</ol>
+</body></html>

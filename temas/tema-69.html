@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 69 · Integración de sistemas. Medios de interconexión. Estándares. Protocolos de acceso a redes de área extensa</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-69.pdf">Descargar PDF</a></nav><h1
+id="tema-69-integración-de-sistemas-medios-de-interconexión-estándares-protocolos-de-acceso-a-redes-de-área-extensa">Tema
+69. Integración de sistemas. Medios de interconexión. Estándares.
+Protocolos de acceso a redes de área extensa</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>I-M-E-P</strong> («Internet Mueve El Planeta»): Integración,
+Medios, Estándares, Protocolos.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Integración de sistemas
+<ul>
+<li>2.1. Integración de arquitecturas de red</li>
+<li>2.2. Integración de sistemas en redes de área local
+<ul>
+<li>2.2.1. Equipos finales en redes de área local</li>
+<li>2.2.2. Equipos intermedios en redes de área local</li>
+</ul></li>
+<li>2.3. Integración de sistemas en redes de área extensa e
+Internet</li>
+</ul></li>
+<li>3. Medios de interconexión
+<ul>
+<li>3.1. Medios guiados</li>
+<li>3.2. Medios no guiados</li>
+</ul></li>
+<li>4. Estándares</li>
+<li>5. Protocolos de acceso a redes de área extensa
+<ul>
+<li>5.1. Protocolos de nivel de enlace</li>
+<li>5.2. Protocolos de nivel de red</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo.
+Ninguna red está sola: la red del instituto tiene que integrarse con la
+de la Conselleria, con Internet y con las redes de los operadores
+móviles, aunque usen tecnologías, medios y protocolos distintos.
+Integrar sistemas heterogéneos y conectarlos a través de redes de área
+extensa es lo que hace posible que un dato llegue a cualquier lugar.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, el 8 sale de la red local por el router
+del instituto, que hace NAT y cifra el tráfico con la sede de la
+Conselleria por una VPN; viaja por la fibra del operador, que lo
+transporta por su red MPLS; cruza Internet de sistema autónomo en
+sistema autónomo con BGP y llega por 5G al móvil de la familia.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: la
+integración de sistemas en redes locales y extensas; los medios de
+interconexión; los estándares; los protocolos de acceso a redes de área
+extensa; y, por último, su aplicación en el aula.</p>
+<h2 id="2-integración-de-sistemas">2. Integración de sistemas</h2>
+<p>La <strong>integración de sistemas</strong> consiste en conseguir que
+equipos, redes y aplicaciones de distintos fabricantes, tecnologías y
+épocas funcionen como un conjunto, compartiendo información y
+servicios.</p>
+<h3 id="21-integración-de-arquitecturas-de-red">2.1. Integración de
+arquitecturas de red</h3>
+<ul>
+<li>Se apoya en <strong>arquitecturas por niveles</strong> y en
+<strong>estándares abiertos</strong> (tema 62): TCP/IP es hoy el
+lenguaje común que permite integrar casi cualquier red.</li>
+<li>La interconexión puede hacerse en distintos niveles:
+<strong>física</strong> (repetidores, conversores de medio), <strong>de
+enlace</strong> (puentes y conmutadores), <strong>de red</strong>
+(routers) y <strong>de aplicación</strong> (pasarelas o
+<em>gateways</em> que traducen protocolos, como de VoIP a telefonía
+clásica).</li>
+<li>Se integran también <strong>sistemas operativos
+heterogéneos</strong> (Windows, Linux, macOS) con protocolos comunes:
+SMB mediante Samba, NFS, LDAP, Kerberos, SSH y servicios web.</li>
+<li>Coexistencia de <strong>IPv4 e IPv6</strong> mediante doble pila,
+túneles y traducción (NAT64).</li>
+</ul>
+<h3 id="22-integración-de-sistemas-en-redes-de-área-local">2.2.
+Integración de sistemas en redes de área local</h3>
+<h4 id="221-equipos-finales-en-redes-de-área-local">2.2.1. Equipos
+finales en redes de área local</h4>
+<ul>
+<li>Ordenadores, servidores, impresoras, teléfonos IP, cámaras y
+dispositivos IoT se integran mediante su <strong>tarjeta de red</strong>
+y la configuración IP, normalmente automática por
+<strong>DHCP</strong>.</li>
+<li><strong>Integración en el dominio</strong> o directorio para la
+autenticación centralizada (tema 68).</li>
+<li><strong>Dispositivos personales</strong> (BYOD) y de invitados,
+aislados en sus propias VLAN y controlados con
+<strong>802.1X</strong>.</li>
+</ul>
+<h4 id="222-equipos-intermedios-en-redes-de-área-local">2.2.2. Equipos
+intermedios en redes de área local</h4>
+<ul>
+<li><strong>Conmutadores</strong> (con VLAN, enlaces troncales 802.1Q y
+agregación), <strong>puntos de acceso</strong> con controladora,
+<strong>conmutadores de nivel 3</strong> y <strong>routers</strong>
+(tema 67).</li>
+<li><strong>Cortafuegos</strong> perimetrales y
+<strong>proxies</strong>.</li>
+<li><strong>Pasarelas</strong> entre redes de distinta tecnología (por
+ejemplo, de Zigbee a IP en los sistemas domóticos).</li>
+</ul>
+<h3
+id="23-integración-de-sistemas-en-redes-de-área-extensa-e-internet">2.3.
+Integración de sistemas en redes de área extensa e Internet</h3>
+<p>Una <strong>red de área extensa</strong> (WAN) conecta redes situadas
+a gran distancia, normalmente a través de las infraestructuras de un
+<strong>operador de telecomunicaciones</strong>.</p>
+<ul>
+<li><strong>Conmutación de circuitos</strong> (se reserva un camino
+durante toda la comunicación: telefonía clásica, RDSI) frente a
+<strong>conmutación de paquetes</strong> (los datos se dividen en
+paquetes que comparten los enlaces: X.25, Frame Relay, IP).</li>
+<li><strong>Líneas dedicadas</strong> punto a punto y <strong>redes de
+operador</strong> compartidas (MPLS).</li>
+<li><strong>Acceso a Internet</strong>: el router frontera, a menudo con
+<strong>NAT</strong>, une la LAN con la red del proveedor (ISP);
+Internet es una red de redes de sistemas autónomos unidos con
+<strong>BGP</strong> en puntos neutros de intercambio (como ESPANIX en
+España).</li>
+<li><strong>Redes privadas virtuales</strong> (VPN): túneles cifrados
+sobre Internet para unir sedes (<em>site-to-site</em>) o dar acceso
+remoto a personas usuarias (IPsec, SSL/TLS, WireGuard).</li>
+<li><strong>SD-WAN</strong>: gestión por software de varios enlaces WAN
+(fibra, 4G y 5G) para elegir el mejor camino en cada momento.</li>
+</ul>
+<h2 id="3-medios-de-interconexión">3. Medios de interconexión</h2>
+<h3 id="31-medios-guiados">3.1. Medios guiados</h3>
+<ul>
+<li><strong>Par de cobre</strong> de la red telefónica: tecnologías
+<strong>xDSL</strong> (ADSL, VDSL), hoy sustituidas por la fibra.</li>
+<li><strong>Cable coaxial</strong> en redes híbridas fibra-coaxial
+(<strong>HFC</strong>) con DOCSIS.</li>
+<li><strong>Fibra óptica</strong>: base de las troncales y del acceso
+<strong>FTTH</strong> con redes ópticas pasivas (<strong>GPON</strong>,
+XGS-PON); enlaces dedicados y cables submarinos que unen
+continentes.</li>
+<li><strong>Ethernet metropolitana</strong> (<em>Metro Ethernet</em>)
+para unir sedes con fibra.</li>
+</ul>
+<h3 id="32-medios-no-guiados">3.2. Medios no guiados</h3>
+<ul>
+<li><strong>Redes móviles</strong>: 4G (LTE) y <strong>5G</strong> (más
+velocidad, latencia de pocos milisegundos y conexión masiva de
+dispositivos).</li>
+<li><strong>Radioenlaces de microondas</strong> punto a punto entre
+edificios o como acceso fijo inalámbrico.</li>
+<li><strong>Satélite</strong>: geoestacionario y constelaciones de
+órbita baja (LEO), útiles en zonas rurales.</li>
+<li><strong>Wi-Fi</strong> de exterior y <strong>WiMAX</strong> (en
+desuso) para enlaces metropolitanos.</li>
+</ul>
+<h2 id="4-estándares">4. Estándares</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Organización</th>
+<th>Estándares relevantes en WAN e interconexión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>UIT-T</strong></td>
+<td>X.25, serie G (G.992 ADSL, G.993 VDSL, G.984 GPON, G.9807 XGS-PON),
+SDH</td>
+</tr>
+<tr class="even">
+<td><strong>IETF</strong></td>
+<td>RFC de IP, BGP, PPP, MPLS, IPsec, L2TP</td>
+</tr>
+<tr class="odd">
+<td><strong>IEEE</strong></td>
+<td>802.3 (Ethernet, también en larga distancia por fibra), 802.1Q
+(VLAN), 802.1ad (QinQ), 802.11</td>
+</tr>
+<tr class="even">
+<td><strong>3GPP</strong></td>
+<td>Telefonía móvil: LTE (4G) y 5G NR</td>
+</tr>
+<tr class="odd">
+<td><strong>ETSI</strong></td>
+<td>Normas europeas de telecomunicaciones</td>
+</tr>
+<tr class="even">
+<td><strong>MEF</strong></td>
+<td>Servicios Carrier Ethernet</td>
+</tr>
+<tr class="odd">
+<td><strong>CableLabs</strong></td>
+<td>DOCSIS para redes de cable</td>
+</tr>
+</tbody>
+</table>
+<p>En España, la <strong>Ley 11/2022, General de
+Telecomunicaciones</strong>, regula los servicios de los operadores y el
+uso del espectro.</p>
+<h2 id="5-protocolos-de-acceso-a-redes-de-área-extensa">5. Protocolos de
+acceso a redes de área extensa</h2>
+<h3 id="51-protocolos-de-nivel-de-enlace">5.1. Protocolos de nivel de
+enlace</h3>
+<ul>
+<li><strong>HDLC</strong>: protocolo orientado a bit, base de muchos
+protocolos WAN (tema 64).</li>
+<li><strong>PPP</strong>: enlaces punto a punto con negociación del
+enlace (LCP), configuración del nivel de red (NCP) y autenticación PAP o
+<strong>CHAP</strong>. Su variante <strong>PPPoE</strong> encapsula PPP
+sobre Ethernet en el acceso a Internet de los operadores.</li>
+<li><strong>X.25</strong>: red pública de paquetes con circuitos
+virtuales y control de errores en cada nodo; histórica.</li>
+<li><strong>Frame Relay</strong>: evolución de X.25 sin control de
+errores en los nodos, con circuitos virtuales permanentes (DLCI); en
+desuso.</li>
+<li><strong>ATM</strong>: celdas de tamaño fijo (53 bytes) con calidad
+de servicio; usado en las primeras redes ADSL.</li>
+<li><strong>Ethernet de operador</strong> (Carrier Ethernet) y
+<strong>SDH/SONET</strong> para el transporte sobre fibra.</li>
+</ul>
+<h3 id="52-protocolos-de-nivel-de-red">5.2. Protocolos de nivel de
+red</h3>
+<ul>
+<li><strong>IP</strong> (IPv4 e IPv6), con <strong>NAT</strong> en la
+frontera.</li>
+<li><strong>MPLS</strong>: conmuta los paquetes por
+<strong>etiquetas</strong> en lugar de mirar la dirección IP en cada
+salto; permite ingeniería de tráfico, calidad de servicio y <strong>VPN
+de operador</strong> que unen las sedes de una organización. Es la base
+de las redes corporativas actuales.</li>
+<li><strong>BGP</strong>: encaminamiento entre sistemas autónomos en
+Internet (tema 65).</li>
+<li><strong>Protocolos de túnel y VPN</strong>: <strong>IPsec</strong>
+(cabeceras AH y ESP, intercambio de claves IKE, modos túnel y
+transporte), <strong>GRE</strong>, <strong>L2TP</strong> (con IPsec) y
+<strong>WireGuard</strong>; y VPN de acceso remoto sobre TLS.</li>
+<li><strong>DHCP</strong> y la autoconfiguración de IPv6 en el acceso
+del cliente.</li>
+</ul>
+<p>En el ejemplo: la sede del instituto se une al centro de datos de la
+Conselleria con una VPN IPsec sobre la fibra; el operador transporta el
+tráfico por su red MPLS y el router del instituto anuncia sus rutas por
+OSPF dentro de la red educativa.</p>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales y 0227
+Servicios en Red de SMR, 0370 Planificación y Administración de Redes y
+0378 Seguridad y Alta Disponibilidad de ASIR y 0483 Sistemas
+Informáticos de DAM y DAW. Los llevo al aula con la situación de
+aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado integra el servidor de notas
+con una segunda sede: simula en Packet Tracer o GNS3 dos sedes unidas
+por un enlace PPP con CHAP y por una VPN IPsec sobre Internet, configura
+NAT para publicar la aplicación, integra en la red un cliente Windows y
+uno Linux que acceden a la carpeta compartida con Samba y compara las
+tecnologías de acceso de los operadores de la zona. La evaluación es
+continua y formativa, con rúbrica, autoevaluación y coevaluación a
+partir de los resultados de aprendizaje y criterios de evaluación del
+módulo, y la inclusión se atiende con los principios del Diseño
+Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y
+la Orden 20/2019: topologías de partida ya montadas, guías de comandos y
+ampliación con WireGuard o con una red MPLS simulada.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, integrar sistemas es lograr que equipos y redes
+heterogéneos funcionen juntos gracias a arquitecturas por niveles y
+estándares abiertos, tanto en la red local como en las redes de área
+extensa; estas usan medios guiados como la fibra y no guiados como el
+5G, se rigen por estándares de la UIT-T, el IETF, el IEEE o el 3GPP, y
+emplean protocolos de enlace como PPP y de red como IP, MPLS e IPsec.
+Este tema no puede entenderse de forma aislada: es el tramo final del
+viaje de la nota de la alumna, que sale de la red local (tema 67) con el
+direccionamiento y el encaminamiento del tema 65, sobre medios del nivel
+físico (tema 63) y de enlace (tema 64), protegida por las VPN y la
+seguridad del tema 72, hasta llegar al móvil de su familia. Para nuestro
+alumnado de Formación Profesional, dominar estos contenidos es una
+competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en los módulos de redes y de seguridad de
+SMR, ASIR y DAM y DAW, porque conectar sedes, publicar servicios y
+configurar VPN son tareas habituales en cualquier empresa con varias
+oficinas o teletrabajo. Como reflexión personal, este tema muestra al
+alumnado que la informática real es casi siempre integración de piezas
+distintas, y que saber hacerlas convivir es tan valioso como dominar una
+sola tecnología.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Stallings, W. <em>Comunicaciones y redes de computadores</em>.
+Pearson.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>RFC 1661 (PPP), RFC 1994 (CHAP), RFC 2516 (PPPoE), RFC 3031 (MPLS),
+RFC 4271 (BGP-4), RFC 4301 (IPsec); UIT-T G.984 y G.9807.</li>
+<li>Cisco Networking Academy (netacad.com); 3GPP (3gpp.org).</li>
+<li>Ley 11/2022, General de Telecomunicaciones.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; ninguna red está sola · E:
+router con NAT, VPN con la Conselleria, MPLS del operador, BGP en
+Internet, 5G · S: I-M-E-P.</li>
+<li><strong>Integración</strong>: equipos y redes heterogéneos como un
+conjunto · TCP/IP lenguaje común · interconexión física, enlace, red,
+aplicación (pasarelas) · Samba, NFS, LDAP, Kerberos · IPv4/IPv6: doble
+pila, túneles, NAT64 · LAN: finales con DHCP, dominio, BYOD y 802.1X;
+intermedios: switches, AP, L3, routers, cortafuegos, pasarelas · WAN:
+circuitos frente a paquetes, líneas dedicadas, MPLS, ISP, NAT, BGP,
+ESPANIX, VPN, SD-WAN.</li>
+<li><strong>Medios</strong>: cobre xDSL, HFC/DOCSIS, fibra FTTH (GPON,
+XGS-PON), submarinos, Metro Ethernet · 4G/5G, radioenlaces, satélite
+GEO/LEO, Wi-Fi exterior.</li>
+<li><strong>Estándares</strong>: UIT-T (X.25, G.992, G.984, SDH), IETF,
+IEEE (802.3, 802.1Q, QinQ), 3GPP, ETSI, MEF, CableLabs · Ley
+11/2022.</li>
+<li><strong>Protocolos de acceso a WAN</strong>: enlace: HDLC, PPP (LCP,
+NCP, CHAP), PPPoE, X.25, Frame Relay, ATM, Carrier Ethernet, SDH · red:
+IP y NAT, MPLS (etiquetas, VPN de operador), BGP, IPsec (AH, ESP, IKE),
+GRE, L2TP, WireGuard, VPN TLS.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0227, 0370, 0378, 0483
+· dos sedes con PPP/CHAP y VPN IPsec, NAT para publicar la aplicación,
+clientes Windows y Linux con Samba · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: integración, medios, estándares,
+protocolos WAN · I: 67 → 65 → 63/64 → 72 · N: conectar sedes y VPN,
+tarea habitual + reflexión: la informática real es integración.</li>
+</ol>
+</body></html>

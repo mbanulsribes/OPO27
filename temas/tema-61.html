@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 61 · Redes y servicios de comunicaciones</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-61.pdf">Descargar PDF</a></nav><h1 id="tema-61-redes-y-servicios-de-comunicaciones">Tema 61. Redes y
+servicios de comunicaciones</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>A-T-C-S-E</strong> («A Todos Conecta Su Escuela»):
+Arquitecturas, Tipos, Componentes, Servicios, Ejemplos.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Arquitecturas de red
+<ul>
+<li>2.1. Modelo de referencia OSI</li>
+<li>2.2. Arquitectura TCP/IP</li>
+<li>2.3. Comparación entre OSI y TCP/IP</li>
+</ul></li>
+<li>3. Tipos de redes
+<ul>
+<li>3.1. Según su extensión</li>
+<li>3.2. Según su ámbito</li>
+<li>3.3. Según su medio de transmisión</li>
+<li>3.4. Según su arquitectura</li>
+<li>3.5. Según su topología</li>
+</ul></li>
+<li>4. Componentes de una red
+<ul>
+<li>4.1. Componentes hardware</li>
+<li>4.2. Componentes software</li>
+</ul></li>
+<li>5. Servicios de comunicaciones
+<ul>
+<li>5.1. El correo electrónico</li>
+<li>5.2. La web y la navegación por Internet</li>
+<li>5.3. Transferencia de archivos</li>
+<li>5.4. Servicios de voz</li>
+<li>5.5. Otros servicios</li>
+</ul></li>
+<li>6. Ejemplos de redes</li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Esos
+datos solo tienen valor si llegan a quien los necesita, y para eso
+existen las redes de comunicaciones, que hoy conectan a miles de
+millones de personas y dispositivos y sostienen desde el correo hasta la
+enseñanza a distancia.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Es la última parada del viaje, los pasillos y el cableado: el 8 sale del
+servidor por la red local del instituto, cruza Internet y llega al móvil
+de la familia por la red móvil, convertido en una notificación, un
+correo o una página web.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: las
+arquitecturas de red; los tipos de redes; sus componentes; los servicios
+de comunicaciones; algunos ejemplos de redes; y, por último, su
+aplicación en el aula.</p>
+<h2 id="2-arquitecturas-de-red">2. Arquitecturas de red</h2>
+<p>Una <strong>red de comunicaciones</strong> es un conjunto de equipos
+y dispositivos conectados entre sí para compartir información, recursos
+y servicios. Para que equipos de distintos fabricantes se entiendan, la
+comunicación se organiza en <strong>niveles</strong> o
+<strong>capas</strong>, cada uno con sus funciones y
+<strong>protocolos</strong> (tema 62).</p>
+<h3 id="21-modelo-de-referencia-osi">2.1. Modelo de referencia OSI</h3>
+<p>Definido por la <strong>ISO</strong> (norma ISO/IEC 7498, 1984),
+tiene siete niveles:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nivel</th>
+<th>Nombre</th>
+<th>Función principal</th>
+<th>Unidad de datos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>Aplicación</td>
+<td>Servicios para las aplicaciones</td>
+<td>Datos</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Presentación</td>
+<td>Formato, cifrado y compresión</td>
+<td>Datos</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Sesión</td>
+<td>Diálogo y sincronización</td>
+<td>Datos</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Transporte</td>
+<td>Comunicación extremo a extremo fiable</td>
+<td>Segmento</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Red</td>
+<td>Direccionamiento y encaminamiento</td>
+<td>Paquete</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Enlace</td>
+<td>Tramas, control de errores y acceso al medio</td>
+<td>Trama</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Físico</td>
+<td>Transmisión de bits por el medio</td>
+<td>Bit</td>
+</tr>
+</tbody>
+</table>
+<p>Cada nivel añade su cabecera al bajar
+(<strong>encapsulación</strong>) y la quita al subir.</p>
+<h3 id="22-arquitectura-tcpip">2.2. Arquitectura TCP/IP</h3>
+<p>Es la arquitectura real de Internet, desarrollada a partir de ARPANET
+y publicada en los documentos RFC del IETF. Tiene cuatro niveles:
+<strong>acceso a la red</strong> (Ethernet, Wi-Fi),
+<strong>Internet</strong> (IP, ICMP), <strong>transporte</strong> (TCP,
+UDP) y <strong>aplicación</strong> (HTTP, DNS, SMTP).</p>
+<h3 id="23-comparación-entre-osi-y-tcpip">2.3. Comparación entre OSI y
+TCP/IP</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Origen</td>
+<td>Modelo teórico de la ISO</td>
+<td>Protocolos reales de Internet</td>
+</tr>
+<tr class="even">
+<td>Niveles</td>
+<td>7</td>
+<td>4 (o 5, si se separan físico y enlace)</td>
+</tr>
+<tr class="odd">
+<td>Aplicación</td>
+<td>Separa sesión, presentación y aplicación</td>
+<td>Las reúne en una sola</td>
+</tr>
+<tr class="even">
+<td>Uso</td>
+<td>Referencia para enseñar y describir</td>
+<td>Implantación en todo el mundo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-tipos-de-redes">3. Tipos de redes</h2>
+<h3 id="31-según-su-extensión">3.1. Según su extensión</h3>
+<ul>
+<li><strong>PAN</strong> (área personal): pocos metros; Bluetooth.</li>
+<li><strong>LAN</strong> (área local): un edificio o un campus; Ethernet
+y Wi-Fi (tema 67).</li>
+<li><strong>MAN</strong> (área metropolitana): una ciudad.</li>
+<li><strong>WAN</strong> (área extensa): países y continentes; Internet
+es la mayor (tema 69).</li>
+</ul>
+<h3 id="32-según-su-ámbito">3.2. Según su ámbito</h3>
+<ul>
+<li><strong>Públicas</strong> y <strong>privadas</strong>.</li>
+<li><strong>Intranet</strong> (red privada de una organización con
+tecnología de Internet), <strong>extranet</strong> (intranet abierta a
+colaboradores externos) e <strong>Internet</strong>.</li>
+<li><strong>VPN</strong>: red privada virtual que crea un túnel cifrado
+sobre una red pública (tema 72).</li>
+</ul>
+<h3 id="33-según-su-medio-de-transmisión">3.3. Según su medio de
+transmisión</h3>
+<p><strong>Cableadas</strong> (par trenzado, coaxial, fibra óptica) e
+<strong>inalámbricas</strong> (Wi-Fi, redes móviles 4G y 5G, satélite).
+Los medios se estudian en el tema 63.</p>
+<h3 id="34-según-su-arquitectura">3.4. Según su arquitectura</h3>
+<ul>
+<li><strong>Cliente-servidor</strong>: unos equipos ofrecen servicios y
+otros los piden. Es el modelo de la aplicación de notas.</li>
+<li><strong>Entre iguales</strong> (P2P): todos los equipos pueden ser
+clientes y servidores a la vez.</li>
+<li><strong>Computación en la nube</strong>: servicios ofrecidos a
+través de Internet como infraestructura (IaaS), plataforma (PaaS) o
+software (SaaS).</li>
+</ul>
+<h3 id="35-según-su-topología">3.5. Según su topología</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Topología</th>
+<th>Descripción</th>
+<th>Ventajas e inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Bus</strong></td>
+<td>Todos los equipos en un cable común</td>
+<td>Barata; un fallo del cable corta la red</td>
+</tr>
+<tr class="even">
+<td><strong>Anillo</strong></td>
+<td>Cada equipo conectado al siguiente, cerrando un círculo</td>
+<td>Ordenada; un fallo puede romper el anillo</td>
+</tr>
+<tr class="odd">
+<td><strong>Estrella</strong></td>
+<td>Todos conectados a un nodo central (conmutador)</td>
+<td>La más usada en LAN; depende del nodo central</td>
+</tr>
+<tr class="even">
+<td><strong>Árbol</strong> o jerárquica</td>
+<td>Estrellas conectadas entre sí</td>
+<td>Escalable; habitual en edificios</td>
+</tr>
+<tr class="odd">
+<td><strong>Malla</strong></td>
+<td>Varios caminos entre nodos</td>
+<td>Muy fiable; cara; típica de WAN e Internet</td>
+</tr>
+</tbody>
+</table>
+<p>Se distingue la topología <strong>física</strong> (cómo están los
+cables) de la <strong>lógica</strong> (cómo circulan los datos).</p>
+<h2 id="4-componentes-de-una-red">4. Componentes de una red</h2>
+<h3 id="41-componentes-hardware">4.1. Componentes hardware</h3>
+<ul>
+<li><strong>Equipos finales</strong>: ordenadores, servidores, móviles,
+impresoras, dispositivos IoT.</li>
+<li><strong>Tarjeta de red</strong> (NIC), con una <strong>dirección
+MAC</strong> única de 48 bits.</li>
+<li><strong>Dispositivos de interconexión</strong>:
+<strong>conmutador</strong> (<em>switch</em>, nivel 2),
+<strong>encaminador</strong> (<em>router</em>, nivel 3), <strong>punto
+de acceso</strong> inalámbrico, <strong>cortafuegos</strong> y, en el
+pasado, concentradores (<em>hubs</em>) y puentes.</li>
+<li><strong>Medios de transmisión</strong> y <strong>cableado
+estructurado</strong> (armarios de comunicaciones, paneles de parcheo y
+rosetas, según la norma ISO/IEC 11801).</li>
+</ul>
+<h3 id="42-componentes-software">4.2. Componentes software</h3>
+<ul>
+<li><strong>Sistemas operativos de red</strong> y de servidor (tema
+68).</li>
+<li><strong>Protocolos</strong> de cada nivel y
+<strong>controladores</strong> de las tarjetas.</li>
+<li><strong>Servicios de red</strong>: DHCP, DNS, servicios de
+directorio y de ficheros.</li>
+<li><strong>Aplicaciones</strong> cliente y servidor: navegadores,
+servidores web, clientes de correo.</li>
+<li><strong>Herramientas de gestión</strong> y de seguridad.</li>
+</ul>
+<h2 id="5-servicios-de-comunicaciones">5. Servicios de
+comunicaciones</h2>
+<h3 id="51-el-correo-electrónico">5.1. El correo electrónico</h3>
+<p>Envío asíncrono de mensajes entre buzones. <strong>SMTP</strong>
+envía el correo entre servidores; <strong>POP3</strong> lo descarga e
+<strong>IMAP</strong> lo gestiona en el servidor. El formato
+<strong>MIME</strong> permite adjuntos y caracteres de cualquier idioma.
+Para evitar la suplantación se usan SPF, DKIM y DMARC.</p>
+<h3 id="52-la-web-y-la-navegación-por-internet">5.2. La web y la
+navegación por Internet</h3>
+<p>La <strong>World Wide Web</strong> (Berners-Lee, CERN, 1989) es un
+sistema de documentos de hipertexto enlazados. Se basa en
+<strong>HTTP</strong> y su versión segura <strong>HTTPS</strong> (HTTP
+sobre TLS), en las <strong>URL</strong> para identificar los recursos y
+en <strong>HTML</strong>, CSS y JavaScript para las páginas. El
+<strong>DNS</strong> traduce los nombres de dominio a direcciones IP.
+Versiones actuales: HTTP/2 y HTTP/3 (sobre QUIC).</p>
+<h3 id="53-transferencia-de-archivos">5.3. Transferencia de
+archivos</h3>
+<p><strong>FTP</strong> (y sus versiones seguras <strong>SFTP</strong> y
+FTPS), servicios de ficheros en red como <strong>SMB</strong> (Windows)
+y <strong>NFS</strong> (Linux), y almacenamiento en la nube.</p>
+<h3 id="54-servicios-de-voz">5.4. Servicios de voz</h3>
+<p><strong>Voz sobre IP</strong> (VoIP): la voz se digitaliza y viaja en
+paquetes por la red, con protocolos como <strong>SIP</strong> para
+establecer la llamada y <strong>RTP</strong> para transportar el audio.
+Incluye la telefonía IP de las organizaciones y las aplicaciones de
+mensajería y videollamada.</p>
+<h3 id="55-otros-servicios">5.5. Otros servicios</h3>
+<p>Acceso remoto (SSH, escritorio remoto), mensajería instantánea,
+videoconferencia (como las plataformas de clases a distancia),
+<em>streaming</em> de audio y vídeo, servicios en la nube y
+notificaciones <em>push</em> en los móviles.</p>
+<h2 id="6-ejemplos-de-redes">6. Ejemplos de redes</h2>
+<ul>
+<li><strong>Internet</strong>: red mundial de redes basada en TCP/IP,
+gobernada por organismos como el IETF, la ICANN y el W3C.</li>
+<li><strong>Redes de telefonía móvil</strong>: 4G (LTE) y
+<strong>5G</strong>, con mayor velocidad, menor latencia y conexión
+masiva de dispositivos IoT.</li>
+<li><strong>Redes de fibra hasta el hogar</strong> (FTTH), que dan
+acceso a Internet a la mayoría de los hogares.</li>
+<li><strong>Redes educativas</strong>: en la Comunitat Valenciana, la
+red de los centros educativos públicos gestionada por la Conselleria, y
+<strong>RedIRIS</strong>, la red académica y de investigación
+española.</li>
+<li><strong>Redes de sensores e IoT</strong> y <strong>redes de
+satélites</strong> de órbita baja.</li>
+</ul>
+<p>En el ejemplo: el 8 viaja por la LAN del instituto (estrella de
+Ethernet), sale por la red educativa a Internet y llega al móvil de la
+familia por la red 5G.</p>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales y 0227
+Servicios en Red de SMR, 0370 Planificación y Administración de Redes de
+ASIR y 0483 Sistemas Informáticos de DAM y DAW. Los llevo al aula con la
+situación de aprendizaje que recorre todo el temario, «El instituto
+necesita una aplicación de notas», en la que el alumnado dibuja el mapa
+de la red del instituto, identifica sus componentes, topología y tipo, y
+sigue con <code>tracert</code>, <code>nslookup</code> y Wireshark el
+camino que recorre una petición desde el servidor de notas hasta un
+móvil, reconociendo cada servicio que interviene. La evaluación es
+continua y formativa, con rúbrica, autoevaluación y coevaluación a
+partir de los resultados de aprendizaje y criterios de evaluación del
+módulo, y la inclusión se atiende con los principios del Diseño
+Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y
+la Orden 20/2019: plantillas del mapa de red y ampliación con un
+simulador como Packet Tracer.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, las redes de comunicaciones se organizan en
+arquitecturas por niveles como OSI y TCP/IP, se clasifican por
+extensión, ámbito, medio, arquitectura y topología, se componen de
+elementos hardware y software, y ofrecen servicios como el correo, la
+web, la transferencia de archivos o la voz. Este tema no puede
+entenderse de forma aislada: es la puerta de la última parada del viaje
+de la nota de la alumna, que se desarrolla nivel a nivel en los temas 62
+a 66, se concreta en la red local (tema 67) y en las redes de área
+extensa (tema 69), y se protege con la seguridad en red (tema 72) hasta
+llegar al móvil de su familia. Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en
+los módulos de redes y servicios de SMR, ASIR y DAM y DAW, porque no
+existe ya ningún sistema informático aislado. Como reflexión personal,
+partir de la propia red del instituto convierte algo invisible para el
+alumnado en un objeto de estudio cercano que puede ver, tocar y
+analizar.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>Stallings, W. <em>Comunicaciones y redes de computadores</em>.
+Pearson.</li>
+<li>ISO/IEC 7498-1 (modelo OSI); RFC 1122 (requisitos de los equipos en
+Internet); ISO/IEC 11801 (cableado estructurado).</li>
+<li>Cisco Networking Academy (netacad.com); IETF (ietf.org).</li>
+<li>Ley 11/2022, General de Telecomunicaciones.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; solo valen si llegan · E:
+última parada, pasillos y cableado: LAN, Internet, red móvil · S:
+A-T-C-S-E.</li>
+<li><strong>Arquitecturas</strong>: red = compartir · niveles y
+protocolos · OSI 7 (físico, enlace, red, transporte, sesión,
+presentación, aplicación; bit, trama, paquete, segmento) · TCP/IP 4
+(acceso, Internet, transporte, aplicación) · teórico frente a real.</li>
+<li><strong>Tipos</strong>: PAN, LAN, MAN, WAN · pública/privada,
+intranet, extranet, VPN · cableada/inalámbrica · cliente-servidor, P2P,
+nube (IaaS, PaaS, SaaS) · bus, anillo, estrella, árbol, malla;
+física/lógica.</li>
+<li><strong>Componentes</strong>: equipos finales, NIC y MAC, switch,
+router, punto de acceso, cortafuegos, cableado estructurado (ISO/IEC
+11801) · SO de red, protocolos, drivers, DHCP/DNS, aplicaciones,
+gestión.</li>
+<li><strong>Servicios</strong>: correo SMTP/POP3/IMAP, MIME,
+SPF/DKIM/DMARC · web HTTP/HTTPS, URL, HTML, DNS, HTTP/3 · FTP/SFTP, SMB,
+NFS · VoIP SIP y RTP · SSH, videoconferencia, streaming, push.</li>
+<li><strong>Ejemplos</strong>: Internet (IETF, ICANN, W3C), 4G/5G, FTTH,
+red educativa y RedIRIS, IoT, satélites.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0227, 0370, 0483 ·
+mapa de la red del instituto + tracert, nslookup, Wireshark · rúbrica,
+autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: arquitecturas, tipos, componentes,
+servicios · I: 62–66 → 67 → 69 → 72 · N: ningún sistema aislado +
+reflexión: la red del instituto, visible.</li>
+</ol>
+</body></html>

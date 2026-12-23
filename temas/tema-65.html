@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 65 · Funciones y servicios del nivel de red y del nivel de transporte. Técnicas. Protocolos</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-65.pdf">Descargar PDF</a></nav><h1
+id="tema-65-funciones-y-servicios-del-nivel-de-red-y-del-nivel-de-transporte-técnicas-protocolos">Tema
+65. Funciones y servicios del nivel de red y del nivel de transporte.
+Técnicas. Protocolos</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>S-R-T</strong> («Siempre Rumbo al Teléfono»): Servicios, Red,
+Transporte.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Servicios
+<ul>
+<li>2.1. Servicios no orientados a conexión (CLNS)</li>
+<li>2.2. Servicios orientados a conexión (CONS)</li>
+</ul></li>
+<li>3. Nivel de red
+<ul>
+<li>3.1. Funciones y técnicas
+<ul>
+<li>3.1.1. Encaminamiento</li>
+<li>3.1.2. Control de congestión</li>
+<li>3.1.3. Calidad de servicio (QoS)</li>
+</ul></li>
+<li>3.2. Protocolos de direccionamiento y encaminamiento
+<ul>
+<li>3.2.1. El protocolo IP</li>
+<li>3.2.2. Protocolos de pasarela interior (IGP)</li>
+<li>3.2.3. Protocolos de pasarela exterior (EGP)</li>
+</ul></li>
+<li>3.3. Protocolos de control de Internet</li>
+</ul></li>
+<li>4. Nivel de transporte
+<ul>
+<li>4.1. Funciones</li>
+<li>4.2. Protocolos
+<ul>
+<li>4.2.1. TCP</li>
+<li>4.2.2. UDP</li>
+<li>4.2.3. QUIC</li>
+</ul></li>
+</ul></li>
+<li>5. Aplicación en el aula</li>
+<li>6. Conclusión</li>
+<li>7. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Para
+que un dato cruce el mundo hacen falta dos cosas: alguien que decida el
+camino entre miles de redes distintas, y alguien que garantice que llega
+completo, en orden y a la aplicación correcta. De lo primero se encarga
+el nivel de red y de lo segundo, el de transporte, el corazón de
+Internet con IP y TCP.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, TCP trocea el mensaje del 8 en segmentos
+numerados con el puerto 443 de la aplicación; IP les pone la dirección
+del móvil y los routers del instituto, del operador y de Internet eligen
+en cada salto el mejor camino. En el móvil, TCP reordena los segmentos,
+pide los que faltan y entrega el aviso a la aplicación.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: los
+servicios con y sin conexión; el nivel de red, con sus funciones,
+técnicas y protocolos; el nivel de transporte, con sus funciones y
+protocolos; y, por último, su aplicación en el aula.</p>
+<h2 id="2-servicios">2. Servicios</h2>
+<p>Los niveles de red y de transporte pueden ofrecer dos tipos de
+servicio.</p>
+<h3 id="21-servicios-no-orientados-a-conexión-clns">2.1. Servicios no
+orientados a conexión (CLNS)</h3>
+<p>Cada unidad de datos (<strong>datagrama</strong>) lleva la dirección
+completa de destino y se encamina de forma independiente: pueden seguir
+caminos distintos, llegar desordenados o perderse. Es sencillo, robusto
+ante fallos y no necesita reservar recursos. Es el modelo de
+<strong>IP</strong> en el nivel de red y de <strong>UDP</strong> en el
+de transporte.</p>
+<h3 id="22-servicios-orientados-a-conexión-cons">2.2. Servicios
+orientados a conexión (CONS)</h3>
+<p>Antes de transmitir se establece una conexión (en el nivel de red, un
+<strong>circuito virtual</strong>); todos los datos siguen el mismo
+camino, llegan en orden y después se libera la conexión. Permite
+garantizar recursos y calidad. Ejemplos: X.25, Frame Relay, ATM y MPLS
+en el nivel de red, y <strong>TCP</strong> en el de transporte, que
+ofrece una conexión fiable sobre la red sin conexión de IP.</p>
+<h2 id="3-nivel-de-red">3. Nivel de red</h2>
+<p>El <strong>nivel de red</strong> (nivel 3 de OSI, Internet en TCP/IP)
+lleva los <strong>paquetes</strong> desde el origen hasta el destino a
+través de varias redes. Los equipos de este nivel son los
+<strong>encaminadores</strong> (<em>routers</em>).</p>
+<h3 id="31-funciones-y-técnicas">3.1. Funciones y técnicas</h3>
+<p>Funciones: <strong>direccionamiento lógico</strong>,
+<strong>encaminamiento</strong> y <strong>reenvío</strong>,
+<strong>fragmentación</strong> de paquetes, <strong>control de
+congestión</strong>, <strong>calidad de servicio</strong> e
+<strong>interconexión de redes</strong> heterogéneas.</p>
+<h4 id="311-encaminamiento">3.1.1. Encaminamiento</h4>
+<p>El <strong>encaminamiento</strong> (<em>routing</em>) decide el
+camino; el <strong>reenvío</strong> (<em>forwarding</em>) envía cada
+paquete por la interfaz adecuada según la <strong>tabla de
+encaminamiento</strong>, que asocia redes de destino con la siguiente
+máquina (<em>next hop</em>). Se elige la ruta con el <strong>prefijo más
+largo</strong> que coincida.</p>
+<ul>
+<li><strong>Estático</strong>: rutas configuradas a mano. Sencillo y
+seguro; no se adapta a los cambios.</li>
+<li><strong>Dinámico</strong>: los routers intercambian información y
+recalculan las rutas.
+<ul>
+<li><strong>Vector distancia</strong> (Bellman-Ford): cada router
+comparte su tabla con los vecinos; problema de la cuenta al infinito.
+Ejemplo: RIP.</li>
+<li><strong>Estado del enlace</strong> (Dijkstra): cada router conoce la
+topología completa y calcula el camino más corto. Ejemplo: OSPF.</li>
+</ul></li>
+<li>Otras técnicas: inundación, encaminamiento jerárquico, <strong>ruta
+por defecto</strong>, multidifusión y difusión.</li>
+</ul>
+<h4 id="312-control-de-congestión">3.1.2. Control de congestión</h4>
+<p>Hay <strong>congestión</strong> cuando llegan más paquetes de los que
+la red puede atender: crecen los retardos y se pierden paquetes.
+Técnicas: control de admisión, descarte selectivo (RED), notificación
+explícita de congestión (<strong>ECN</strong>), conformado del tráfico
+(algoritmos de <strong>cubo con goteo</strong>, <em>leaky bucket</em>, y
+<strong>cubo de testigos</strong>, <em>token bucket</em>) y, en
+Internet, el control de congestión de TCP en los extremos.</p>
+<h4 id="313-calidad-de-servicio-qos">3.1.3. Calidad de servicio
+(QoS)</h4>
+<p>La <strong>QoS</strong> garantiza a ciertos tráficos (voz, vídeo)
+unos valores de <strong>ancho de banda</strong>,
+<strong>retardo</strong>, <strong>variación del retardo</strong>
+(<em>jitter</em>) y <strong>pérdidas</strong>. Modelos:
+<strong>servicios integrados</strong> (IntServ, reserva de recursos con
+RSVP) y <strong>servicios diferenciados</strong> (DiffServ, marcado de
+los paquetes con el campo DSCP). <strong>MPLS</strong> combina
+encaminamiento IP y etiquetas para ingeniería de tráfico.</p>
+<h3 id="32-protocolos-de-direccionamiento-y-encaminamiento">3.2.
+Protocolos de direccionamiento y encaminamiento</h3>
+<h4 id="321-el-protocolo-ip">3.2.1. El protocolo IP</h4>
+<p><strong>IP</strong> (<em>Internet Protocol</em>) ofrece un servicio
+de datagramas <strong>sin conexión y de mejor esfuerzo</strong>: no
+garantiza la entrega ni el orden.</p>
+<ul>
+<li><strong>IPv4</strong> (RFC 791): direcciones de <strong>32
+bits</strong> en notación decimal con puntos (192.168.10.25). Cabecera
+con versión, TTL (evita bucles), protocolo, direcciones y suma de
+comprobación.
+<ul>
+<li>Clases A, B y C (hoy en desuso) y direccionamiento sin clases
+<strong>CIDR</strong> con máscara o prefijo (/24).</li>
+<li><strong>Subredes</strong> y máscaras de longitud variable
+(VLSM).</li>
+<li><strong>Direcciones privadas</strong> (10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, RFC 1918) y <strong>NAT</strong> para salir a Internet
+con una dirección pública.</li>
+<li>Especiales: red, difusión, bucle local (127.0.0.1).</li>
+</ul></li>
+<li><strong>IPv6</strong> (RFC 8200): direcciones de <strong>128
+bits</strong> en hexadecimal (2001:db8::1), cabecera simplificada con
+extensiones, autoconfiguración (SLAAC), sin difusión y con seguridad
+(IPsec) integrada. Resuelve el agotamiento de IPv4; convive con él
+mediante doble pila y túneles.</li>
+</ul>
+<p>En el ejemplo: el servidor de notas tiene la dirección privada
+10.0.5.20/24; el router hace NAT para salir a Internet; el móvil de la
+familia usa IPv6 en la red 5G.</p>
+<h4 id="322-protocolos-de-pasarela-interior-igp">3.2.2. Protocolos de
+pasarela interior (IGP)</h4>
+<p>Encaminan dentro de un <strong>sistema autónomo</strong> (la red de
+una organización o un operador):</p>
+<ul>
+<li><strong>RIP</strong> (v2 y RIPng): vector distancia, métrica de
+saltos (máximo 15); sencillo, para redes pequeñas.</li>
+<li><strong>OSPF</strong>: estado del enlace, métrica de coste, áreas
+jerárquicas, convergencia rápida. El más usado en organizaciones.</li>
+<li><strong>IS-IS</strong> (estado del enlace, en operadores) y
+<strong>EIGRP</strong> (Cisco, vector distancia avanzado).</li>
+</ul>
+<h4 id="323-protocolos-de-pasarela-exterior-egp">3.2.3. Protocolos de
+pasarela exterior (EGP)</h4>
+<p>Encaminan entre sistemas autónomos. <strong>BGP</strong> (v4) es el
+protocolo que une Internet: es de <strong>vector de caminos</strong>,
+intercambia rutas entre operadores y aplica políticas comerciales. Los
+sistemas autónomos se identifican con números (ASN) asignados por los
+registros regionales.</p>
+<h3 id="33-protocolos-de-control-de-internet">3.3. Protocolos de control
+de Internet</h3>
+<ul>
+<li><strong>ICMP</strong> (y ICMPv6): mensajes de error y de diagnóstico
+(destino inalcanzable, tiempo excedido); lo usan <code>ping</code> y
+<code>traceroute</code>.</li>
+<li><strong>ARP</strong> (IPv4) y <strong>NDP</strong> (IPv6): de
+dirección IP a dirección MAC (tema 64).</li>
+<li><strong>DHCP</strong>: asignación automática de dirección IP,
+máscara, puerta de enlace y DNS.</li>
+<li><strong>IGMP</strong>: gestión de grupos de multidifusión.</li>
+<li><strong>IPsec</strong>: autenticación y cifrado en el nivel de red,
+base de muchas VPN (tema 72).</li>
+</ul>
+<h2 id="4-nivel-de-transporte">4. Nivel de transporte</h2>
+<h3 id="41-funciones">4.1. Funciones</h3>
+<p>El <strong>nivel de transporte</strong> (nivel 4) ofrece comunicación
+<strong>extremo a extremo entre procesos</strong>, sin que las
+aplicaciones conozcan la red. Funciones:</p>
+<ul>
+<li><strong>Direccionamiento de procesos</strong> mediante
+<strong>puertos</strong> (16 bits): bien conocidos (0–1023, como 80 para
+HTTP, 443 para HTTPS, 22 para SSH, 53 para DNS), registrados
+(1024–49151) y dinámicos. Un <strong>socket</strong> es la combinación
+de dirección IP y puerto.</li>
+<li><strong>Multiplexación y demultiplexación</strong> de varias
+aplicaciones sobre la misma conexión de red.</li>
+<li><strong>Segmentación</strong> y reensamblado.</li>
+<li><strong>Establecimiento y liberación de conexiones</strong>,
+<strong>fiabilidad</strong> (confirmaciones y retransmisiones),
+<strong>control de flujo</strong> y <strong>control de
+congestión</strong>.</li>
+</ul>
+<h3 id="42-protocolos">4.2. Protocolos</h3>
+<h4 id="421-tcp">4.2.1. TCP</h4>
+<p><strong>TCP</strong> (<em>Transmission Control Protocol</em>, RFC
+9293) ofrece un flujo de bytes <strong>fiable, ordenado y orientado a
+conexión</strong>.</p>
+<ul>
+<li><strong>Establecimiento en tres pasos</strong> (<em>three-way
+handshake</em>): SYN, SYN-ACK, ACK. Liberación con FIN y ACK en cada
+sentido.</li>
+<li><strong>Números de secuencia y de confirmación</strong>,
+retransmisión tras un temporizador o tras tres ACK duplicados
+(retransmisión rápida).</li>
+<li><strong>Control de flujo</strong> con <strong>ventana
+deslizante</strong> anunciada por el receptor.</li>
+<li><strong>Control de congestión</strong>: arranque lento, evitación de
+la congestión, recuperación rápida (Reno, CUBIC) y algoritmos modernos
+como BBR.</li>
+<li>Cabecera de 20 bytes como mínimo, con puertos, secuencia,
+confirmación, indicadores (SYN, ACK, FIN, RST, PSH) y ventana.</li>
+<li>Usos: web, correo, transferencia de archivos, SSH.</li>
+</ul>
+<h4 id="422-udp">4.2.2. UDP</h4>
+<p><strong>UDP</strong> (<em>User Datagram Protocol</em>, RFC 768)
+ofrece un servicio <strong>sin conexión y sin fiabilidad</strong>: solo
+añade puertos y una suma de comprobación en una cabecera de 8 bytes. Es
+rápido y con poco retardo, adecuado cuando importa más la puntualidad
+que la integridad: DNS, DHCP, voz y vídeo en tiempo real (con RTP),
+videojuegos en línea y SNMP.</p>
+<h4 id="423-quic">4.2.3. QUIC</h4>
+<p><strong>QUIC</strong> (RFC 9000), diseñado por Google y estandarizado
+por el IETF, funciona sobre UDP y ofrece conexiones fiables,
+multiplexadas y <strong>cifradas con TLS 1.3</strong> desde el inicio,
+con un establecimiento más rápido que TCP. Es la base de
+<strong>HTTP/3</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+<th>QUIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Conexión</td>
+<td>Sí</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Fiabilidad y orden</td>
+<td>Sí</td>
+<td>No</td>
+<td>Sí, por flujo</td>
+</tr>
+<tr class="odd">
+<td>Control de flujo y congestión</td>
+<td>Sí</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Cifrado</td>
+<td>Aparte (TLS)</td>
+<td>No</td>
+<td>Integrado</td>
+</tr>
+<tr class="odd">
+<td>Uso</td>
+<td>Web, correo, SSH</td>
+<td>DNS, voz, vídeo, juegos</td>
+<td>HTTP/3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-aplicación-en-el-aula">5. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales de
+SMR, 0370 Planificación y Administración de Redes de ASIR, 0483 Sistemas
+Informáticos de DAM y DAW y 0490 Programación de Servicios y Procesos de
+DAM. Los llevo al aula con la situación de aprendizaje que recorre todo
+el temario, «El instituto necesita una aplicación de notas», en la que
+el alumnado diseña el plan de direccionamiento con subredes para el
+servidor de notas y las aulas, configura el encaminamiento estático y
+OSPF entre dos sedes en Packet Tracer, sigue con <code>traceroute</code>
+y Wireshark el camino y el saludo en tres pasos de una consulta de
+notas, y programa en Java o Python un pequeño cliente y servidor con
+sockets TCP y UDP para comparar ambos. La evaluación es continua y
+formativa, con rúbrica, autoevaluación y coevaluación a partir de los
+resultados de aprendizaje y criterios de evaluación del módulo, y la
+inclusión se atiende con los principios del Diseño Universal para el
+Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019:
+calculadoras de subredes y hojas de pasos para quien lo necesite, y
+ampliación con IPv6 y NAT.</p>
+<h2 id="6-conclusión">6. Conclusión</h2>
+<p>Como hemos visto, el nivel de red lleva los paquetes de una red a
+otra con el direccionamiento IPv4 e IPv6, el encaminamiento estático y
+dinámico con protocolos como OSPF y BGP, y técnicas de control de
+congestión y calidad de servicio; el nivel de transporte entrega los
+datos a cada proceso mediante puertos, de forma fiable con TCP, rápida
+con UDP o moderna con QUIC. Este tema no puede entenderse de forma
+aislada: los paquetes de la nota de la alumna viajan dentro de las
+tramas del nivel de enlace (tema 64), transportan los datos de las
+aplicaciones del tema 66 y atraviesan la red local (tema 67) y las redes
+de área extensa (tema 69), protegidos por la seguridad en red (tema 72),
+hasta llegar al móvil de su familia. Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en
+los módulos de redes de SMR, ASIR y DAM y DAW, porque direccionar,
+encaminar y diagnosticar conexiones es la base de cualquier puesto
+técnico en redes. Como reflexión personal, el direccionamiento IP suele
+resultar árido, pero cuando el alumnado diseña las subredes de su propio
+instituto y ve funcionar el plan, el cálculo cobra sentido.</p>
+<h2 id="7-bibliografía-webgrafía-y-normativa">7. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>Comer, D. E. <em>Redes de computadoras e Internet</em>.
+Pearson.</li>
+<li>RFC 791 (IPv4), RFC 8200 (IPv6), RFC 1918, RFC 2328 (OSPFv2), RFC
+4271 (BGP-4), RFC 792 (ICMP), RFC 2131 (DHCP), RFC 9293 (TCP), RFC 768
+(UDP), RFC 9000 (QUIC).</li>
+<li>Cisco Networking Academy (netacad.com).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; elegir el camino y
+garantizar que llega · E: TCP trocea con el puerto 443, IP pone la
+dirección, los routers eligen; el móvil reordena · S: S-R-T.</li>
+<li><strong>Servicios</strong>: CLNS, datagramas independientes (IP,
+UDP) · CONS, circuito virtual, en orden (X.25, ATM, MPLS, TCP).</li>
+<li><strong>Nivel de red</strong>: routers, paquetes · encaminamiento y
+reenvío, tabla, prefijo más largo, estático/dinámico, vector distancia
+(Bellman-Ford, RIP) y estado del enlace (Dijkstra, OSPF) · congestión:
+RED, ECN, leaky y token bucket · QoS: ancho de banda, retardo, jitter,
+pérdidas; IntServ/RSVP, DiffServ/DSCP, MPLS · IPv4 32 bits, CIDR,
+subredes, VLSM, privadas RFC 1918, NAT · IPv6 128 bits, SLAAC · IGP:
+RIP, OSPF, IS-IS, EIGRP · EGP: BGP, vector de caminos, ASN · ICMP (ping,
+traceroute), ARP/NDP, DHCP, IGMP, IPsec.</li>
+<li><strong>Nivel de transporte</strong>: procesos, puertos (80, 443,
+22, 53), socket = IP + puerto, multiplexación · TCP: three-way
+handshake, secuencia y ACK, ventana, arranque lento, CUBIC, BBR · UDP: 8
+bytes, DNS, voz, juegos · QUIC: sobre UDP, TLS 1.3, HTTP/3.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0370, 0483, 0490 ·
+plan de subredes, estático y OSPF en Packet Tracer, traceroute y
+handshake en Wireshark, sockets TCP/UDP · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: red = camino; transporte = entrega a
+procesos · I: 64 → 66 → 67 → 69 → 72 · N: direccionar y encaminar, base
+técnica + reflexión: las subredes de su propio instituto.</li>
+</ol>
+</body></html>

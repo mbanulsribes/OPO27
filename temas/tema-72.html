@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 72 · La seguridad en sistemas en red. Servicios de seguridad. Técnicas y sistemas de protección. Estándares</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-72.pdf">Descargar PDF</a></nav><h1
+id="tema-72-la-seguridad-en-sistemas-en-red-servicios-de-seguridad-técnicas-y-sistemas-de-protección-estándares">Tema
+72. La seguridad en sistemas en red. Servicios de seguridad. Técnicas y
+sistemas de protección. Estándares</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>A-S-T-E</strong> («Antes Siempre Tu Escudo»): Amenazas,
+Servicios, Técnicas, Estándares.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. La seguridad en sistemas en red
+<ul>
+<li>2.1. Conceptos básicos</li>
+<li>2.2. Vulnerabilidades, amenazas y ataques</li>
+<li>2.3. Análisis y gestión de riesgos</li>
+</ul></li>
+<li>3. Servicios de seguridad
+<ul>
+<li>3.1. Confidencialidad, integridad y disponibilidad</li>
+<li>3.2. Autenticación, autorización y no repudio</li>
+</ul></li>
+<li>4. Técnicas de protección
+<ul>
+<li>4.1. Criptografía simétrica y asimétrica</li>
+<li>4.2. Funciones resumen y firma digital</li>
+<li>4.3. Certificados e infraestructura de clave pública</li>
+<li>4.4. Protocolos seguros</li>
+</ul></li>
+<li>5. Sistemas de protección
+<ul>
+<li>5.1. Cortafuegos y segmentación</li>
+<li>5.2. Detección y prevención de intrusiones</li>
+<li>5.3. Redes privadas virtuales y acceso seguro</li>
+<li>5.4. Protección de equipos, copias y alta disponibilidad</li>
+</ul></li>
+<li>6. Estándares y normativa
+<ul>
+<li>6.1. Estándares de seguridad</li>
+<li>6.2. Normativa legal</li>
+</ul></li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo.
+Precisamente por eso son también un objetivo: el <em>ransomware</em>, la
+suplantación de identidad y las fugas de datos afectan cada año a
+empresas, hospitales y centros educativos. La seguridad ya no es un
+añadido, sino una condición para que cualquier sistema en red pueda
+funcionar.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En todo el recorrido hay que protegerlo: que nadie lo lea por el camino
+(confidencialidad), que nadie lo cambie por un 3 (integridad), que la
+aplicación esté disponible el día de la evaluación (disponibilidad), y
+que solo la profesora pueda ponerlo y solo la familia pueda verlo
+(autenticación y autorización). Además, son datos personales de una
+menor que la ley obliga a proteger.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: los
+conceptos de seguridad en sistemas en red; los servicios de seguridad;
+las técnicas de protección; los sistemas de protección; los estándares y
+la normativa; y, por último, su aplicación en el aula.</p>
+<h2 id="2-la-seguridad-en-sistemas-en-red">2. La seguridad en sistemas
+en red</h2>
+<h3 id="21-conceptos-básicos">2.1. Conceptos básicos</h3>
+<ul>
+<li><strong>Seguridad de la información</strong>: preservar la
+confidencialidad, la integridad y la disponibilidad de la información
+(tríada <strong>CIA</strong>), junto a otras propiedades como la
+autenticidad y la trazabilidad.</li>
+<li><strong>Activo</strong>: todo lo que tiene valor para la
+organización (datos, equipos, servicios, personas, reputación).</li>
+<li><strong>Seguridad física</strong> (acceso a los equipos, suministro
+eléctrico, incendios) y <strong>lógica</strong> (software, datos,
+comunicaciones).</li>
+<li><strong>Seguridad activa</strong> (evita incidentes: contraseñas,
+cifrado, cortafuegos) y <strong>pasiva</strong> (reduce sus efectos:
+copias, redundancia).</li>
+<li><strong>Defensa en profundidad</strong>: varias capas de protección,
+de modo que si falla una actúe la siguiente.</li>
+</ul>
+<h3 id="22-vulnerabilidades-amenazas-y-ataques">2.2. Vulnerabilidades,
+amenazas y ataques</h3>
+<ul>
+<li><strong>Vulnerabilidad</strong>: debilidad de un sistema (fallo de
+software, mala configuración, contraseña débil). Se catalogan como
+CVE.</li>
+<li><strong>Amenaza</strong>: posible causa de un incidente que
+aprovecha una vulnerabilidad.</li>
+<li><strong>Ataque</strong>: materialización intencionada de una
+amenaza. Tipos según su efecto: <strong>interrupción</strong> (contra la
+disponibilidad), <strong>interceptación</strong> (confidencialidad),
+<strong>modificación</strong> (integridad) y
+<strong>fabricación</strong> (autenticidad). <strong>Pasivos</strong>
+(escuchar) o <strong>activos</strong> (alterar).</li>
+</ul>
+<p>Ataques habituales:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Malware</strong></td>
+<td>Virus, gusanos, troyanos, <em>ransomware</em>, <em>spyware</em>,
+<em>rootkits</em>, <em>botnets</em></td>
+</tr>
+<tr class="even">
+<td><strong>Ingeniería social</strong></td>
+<td><em>Phishing</em>, <em>smishing</em>, suplantación de identidad,
+fraude del CEO</td>
+</tr>
+<tr class="odd">
+<td><strong>Ataques a la red</strong></td>
+<td>Escucha (<em>sniffing</em>), suplantación ARP, IP o DNS
+(<em>spoofing</em>), intermediario (<em>man-in-the-middle</em>),
+denegación de servicio (DoS y DDoS)</td>
+</tr>
+<tr class="even">
+<td><strong>Ataques a credenciales</strong></td>
+<td>Fuerza bruta, diccionario, relleno de credenciales</td>
+</tr>
+<tr class="odd">
+<td><strong>Ataques a aplicaciones web</strong></td>
+<td>Inyección SQL, <em>cross-site scripting</em> (XSS), falsificación de
+peticiones (CSRF) (lista OWASP Top 10)</td>
+</tr>
+<tr class="even">
+<td><strong>Amenazas internas y errores humanos</strong></td>
+<td>Pérdida de dispositivos, permisos excesivos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-análisis-y-gestión-de-riesgos">2.3. Análisis y gestión de
+riesgos</h3>
+<ul>
+<li><strong>Riesgo</strong> = probabilidad de que una amenaza se
+materialice × <strong>impacto</strong>.</li>
+<li>El <strong>análisis de riesgos</strong> identifica los activos, sus
+amenazas y vulnerabilidades, y estima el riesgo. En España se usa la
+metodología <strong>MAGERIT</strong> con la herramienta
+<strong>PILAR</strong>, del Centro Criptológico Nacional (CCN).</li>
+<li>La <strong>gestión de riesgos</strong> decide qué hacer con cada
+uno: <strong>reducirlo</strong> con salvaguardas,
+<strong>transferirlo</strong> (seguros), <strong>evitarlo</strong> o
+<strong>aceptarlo</strong>. El resultado se recoge en un <strong>plan de
+seguridad</strong> y un <strong>plan de continuidad del
+negocio</strong>.</li>
+</ul>
+<h2 id="3-servicios-de-seguridad">3. Servicios de seguridad</h2>
+<p>Según la arquitectura de seguridad de OSI (ISO 7498-2 y UIT-T X.800),
+los servicios de seguridad son:</p>
+<h3 id="31-confidencialidad-integridad-y-disponibilidad">3.1.
+Confidencialidad, integridad y disponibilidad</h3>
+<ul>
+<li><strong>Confidencialidad</strong>: la información solo la conocen
+las personas autorizadas. Se consigue con <strong>cifrado</strong> y
+control de acceso.</li>
+<li><strong>Integridad</strong>: la información no se modifica sin
+autorización. Se comprueba con <strong>funciones resumen</strong>,
+códigos de autenticación de mensajes (MAC, HMAC) y firmas.</li>
+<li><strong>Disponibilidad</strong>: los sistemas y los datos están
+accesibles cuando se necesitan. Se garantiza con
+<strong>redundancia</strong>, copias de seguridad, protección frente a
+DoS y planes de recuperación.</li>
+</ul>
+<h3 id="32-autenticación-autorización-y-no-repudio">3.2. Autenticación,
+autorización y no repudio</h3>
+<ul>
+<li><strong>Autenticación</strong>: comprobar la identidad de una
+persona o un equipo mediante algo que <strong>sabe</strong>
+(contraseña), algo que <strong>tiene</strong> (tarjeta, móvil, llave
+FIDO2) o algo que <strong>es</strong> (biometría). La
+<strong>autenticación multifactor</strong> (MFA) combina varios.</li>
+<li><strong>Autorización</strong> o <strong>control de acceso</strong>:
+decidir qué puede hacer cada identidad, con modelos como el discrecional
+(DAC), el obligatorio (MAC) y el basado en roles
+(<strong>RBAC</strong>), siempre con <strong>mínimo
+privilegio</strong>.</li>
+<li><strong>No repudio</strong>: impedir que el emisor niegue haber
+enviado un mensaje (de origen) o el receptor haberlo recibido (de
+destino); se consigue con <strong>firma digital</strong>.</li>
+<li><strong>Trazabilidad</strong> o <strong>auditoría</strong>: registro
+de quién hizo qué y cuándo.</li>
+</ul>
+<p>El modelo <strong>AAA</strong> (autenticación, autorización y
+contabilidad) reúne estas funciones, con servidores como
+<strong>RADIUS</strong> o TACACS+.</p>
+<h2 id="4-técnicas-de-protección">4. Técnicas de protección</h2>
+<h3 id="41-criptografía-simétrica-y-asimétrica">4.1. Criptografía
+simétrica y asimétrica</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Simétrica (clave secreta)</th>
+<th>Asimétrica (clave pública)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claves</td>
+<td>Una sola, compartida</td>
+<td>Un par: pública y privada</td>
+</tr>
+<tr class="even">
+<td>Velocidad</td>
+<td>Muy rápida</td>
+<td>Lenta</td>
+</tr>
+<tr class="odd">
+<td>Problema</td>
+<td>Distribuir la clave de forma segura</td>
+<td>Garantizar a quién pertenece la clave pública</td>
+</tr>
+<tr class="even">
+<td>Algoritmos</td>
+<td><strong>AES</strong> (estándar actual), ChaCha20; antes DES y
+3DES</td>
+<td><strong>RSA</strong>, criptografía de curva elíptica
+(<strong>ECC</strong>), Diffie-Hellman para el intercambio de
+claves</td>
+</tr>
+<tr class="odd">
+<td>Uso</td>
+<td>Cifrar grandes volúmenes de datos</td>
+<td>Intercambiar claves, firmar, autenticar</td>
+</tr>
+</tbody>
+</table>
+<p>En la práctica se usan <strong>sistemas híbridos</strong>: la
+criptografía asimétrica intercambia una clave de sesión simétrica, que
+cifra los datos (como en TLS). Ante la amenaza de los ordenadores
+cuánticos, el NIST publicó en 2024 los primeros estándares de
+<strong>criptografía poscuántica</strong>.</p>
+<h3 id="42-funciones-resumen-y-firma-digital">4.2. Funciones resumen y
+firma digital</h3>
+<ul>
+<li>Una <strong>función resumen</strong> (<em>hash</em>) obtiene de
+cualquier mensaje un valor de longitud fija; es de un solo sentido y
+resistente a colisiones. <strong>SHA-256</strong> y SHA-3 son las
+actuales; MD5 y SHA-1 están rotas. Usos: integridad, almacenamiento de
+contraseñas (con sal y algoritmos lentos como bcrypt o Argon2).</li>
+<li>La <strong>firma digital</strong> se obtiene cifrando el resumen del
+mensaje con la <strong>clave privada</strong> del emisor; cualquiera
+puede verificarla con su <strong>clave pública</strong>. Garantiza
+autenticidad, integridad y no repudio.</li>
+</ul>
+<h3 id="43-certificados-e-infraestructura-de-clave-pública">4.3.
+Certificados e infraestructura de clave pública</h3>
+<ul>
+<li>Un <strong>certificado digital</strong> (formato
+<strong>X.509</strong>) vincula una clave pública con una identidad y
+está firmado por una <strong>autoridad de certificación</strong>
+(CA).</li>
+<li>La <strong>infraestructura de clave pública</strong> (PKI) incluye
+las autoridades de certificación y de registro, los repositorios y las
+listas de revocación (CRL, OCSP).</li>
+<li>Ejemplos: los certificados de los servidores web (como los gratuitos
+de Let's Encrypt), el certificado digital de la FNMT o de la ACCV en la
+Comunitat Valenciana, el DNI electrónico, y la firma electrónica
+regulada por el reglamento europeo <strong>eIDAS</strong>.</li>
+</ul>
+<h3 id="44-protocolos-seguros">4.4. Protocolos seguros</h3>
+<ul>
+<li><strong>TLS 1.3</strong>: confidencialidad, integridad y
+autenticación del servidor para HTTPS, correo seguro (SMTPS, IMAPS) y
+otros servicios.</li>
+<li><strong>SSH</strong>: acceso remoto y transferencia cifrados, con
+autenticación por clave pública.</li>
+<li><strong>IPsec</strong>: seguridad en el nivel de red, base de muchas
+VPN (tema 69).</li>
+<li><strong>DNSSEC</strong>, <strong>WPA3</strong> en Wi-Fi,
+<strong>802.1X</strong> con EAP para el control de acceso a la red, y
+<strong>S/MIME</strong> o PGP para el correo cifrado y firmado.</li>
+</ul>
+<h2 id="5-sistemas-de-protección">5. Sistemas de protección</h2>
+<h3 id="51-cortafuegos-y-segmentación">5.1. Cortafuegos y
+segmentación</h3>
+<ul>
+<li>Un <strong>cortafuegos</strong> filtra el tráfico entre redes según
+unas reglas. Tipos: de <strong>filtrado de paquetes</strong>
+(direcciones, puertos y protocolo), <strong>con estado</strong> (sigue
+las conexiones), <strong>de aplicación</strong> o <em>proxy</em>, y de
+<strong>nueva generación</strong> (NGFW, que inspeccionan el contenido e
+identifican aplicaciones). También los hay en cada equipo
+(<code>iptables</code>/<code>nftables</code>, <code>ufw</code>, Firewall
+de Windows) y para aplicaciones web (<strong>WAF</strong>).</li>
+<li><strong>Política por defecto restrictiva</strong>: se deniega todo
+lo que no está expresamente permitido.</li>
+<li><strong>Zona desmilitarizada</strong> (DMZ): red intermedia en la
+que se colocan los servidores accesibles desde Internet, aislados de la
+red interna.</li>
+<li><strong>Segmentación</strong> con VLAN y subredes, y modelo de
+<strong>confianza cero</strong> (<em>zero trust</em>): no se confía en
+nada por estar dentro de la red; se verifica cada acceso.</li>
+</ul>
+<p>En el ejemplo: el servidor de notas está en la DMZ detrás de un WAF;
+solo acepta HTTPS (puerto 443) desde Internet y solo habla con la base
+de datos de la red interna por su puerto concreto.</p>
+<h3 id="52-detección-y-prevención-de-intrusiones">5.2. Detección y
+prevención de intrusiones</h3>
+<ul>
+<li><strong>IDS</strong> (sistemas de detección) e <strong>IPS</strong>
+(de prevención, que además bloquean): de red (NIDS, como Snort o
+Suricata) o de equipo (HIDS, como Wazuh), por firmas o por
+anomalías.</li>
+<li><strong>SIEM</strong>: recoge y correlaciona los registros de toda
+la organización para detectar incidentes (Wazuh, Splunk, Elastic).</li>
+<li><strong>Señuelos</strong> (<em>honeypots</em>) y centros de
+operaciones de seguridad (SOC).</li>
+<li><strong>Gestión de incidentes</strong>: detección, contención,
+erradicación, recuperación y lecciones aprendidas; en España se
+notifican al <strong>INCIBE-CERT</strong> o al
+<strong>CCN-CERT</strong>.</li>
+</ul>
+<h3 id="53-redes-privadas-virtuales-y-acceso-seguro">5.3. Redes privadas
+virtuales y acceso seguro</h3>
+<ul>
+<li><strong>VPN</strong> de sede a sede y de acceso remoto con IPsec,
+TLS o WireGuard (tema 69).</li>
+<li><strong>Control de acceso a la red</strong> (NAC) con 802.1X y
+RADIUS.</li>
+<li><strong>Proxies</strong> y filtrado de contenidos, especialmente en
+centros educativos.</li>
+<li><strong>Gestión de identidades</strong> con inicio de sesión único y
+MFA.</li>
+</ul>
+<h3 id="54-protección-de-equipos-copias-y-alta-disponibilidad">5.4.
+Protección de equipos, copias y alta disponibilidad</h3>
+<ul>
+<li><strong>Bastionado</strong> de sistemas,
+<strong>actualizaciones</strong> y parches, antimalware y
+<strong>EDR</strong> (detección y respuesta en los equipos).</li>
+<li><strong>Cifrado</strong> de discos y de copias.</li>
+<li><strong>Copias de seguridad</strong> siguiendo la regla
+<strong>3-2-1</strong>, con una copia aislada o inmutable frente al
+<em>ransomware</em>, y pruebas de restauración (tema 20).</li>
+<li><strong>Alta disponibilidad</strong>: RAID, sistemas de alimentación
+ininterrumpida (SAI), redundancia de enlaces y equipos, clústeres y
+balanceo de carga, y un <strong>plan de recuperación ante
+desastres</strong>.</li>
+<li><strong>Concienciación y formación</strong> de las personas
+usuarias, el eslabón más atacado.</li>
+</ul>
+<h2 id="6-estándares-y-normativa">6. Estándares y normativa</h2>
+<h3 id="61-estándares-de-seguridad">6.1. Estándares de seguridad</h3>
+<ul>
+<li><strong>ISO/IEC 27001</strong> (requisitos de un sistema de gestión
+de la seguridad de la información, SGSI, certificable) e <strong>ISO/IEC
+27002</strong> (controles); el resto de la familia 27000, e ISO 22301
+(continuidad del negocio).</li>
+<li><strong>ISO/IEC 15408</strong> (Criterios Comunes) para evaluar la
+seguridad de productos.</li>
+<li>Arquitectura de seguridad OSI: <strong>ISO 7498-2</strong> y
+<strong>UIT-T X.800</strong>.</li>
+<li><strong>NIST Cybersecurity Framework</strong> (identificar,
+proteger, detectar, responder y recuperar) y las publicaciones del NIST
+(AES, SHA, criptografía poscuántica).</li>
+<li><strong>OWASP</strong> para la seguridad de las aplicaciones web, y
+las guías <strong>CCN-STIC</strong> del Centro Criptológico
+Nacional.</li>
+<li>Estándares técnicos del IETF: TLS (RFC 8446), IPsec (RFC 4301), SSH;
+IEEE 802.1X y 802.11i (WPA2).</li>
+</ul>
+<h3 id="62-normativa-legal">6.2. Normativa legal</h3>
+<ul>
+<li><strong>Reglamento General de Protección de Datos</strong> (RGPD,
+Reglamento (UE) 2016/679) y <strong>Ley Orgánica 3/2018</strong>, de
+Protección de Datos Personales y garantía de los derechos digitales
+(LOPDGDD). Los centros educativos tratan datos de menores, incluidas las
+calificaciones, y deben aplicar medidas de seguridad, informar a las
+familias y contar con un delegado de protección de datos.</li>
+<li><strong>Esquema Nacional de Seguridad</strong> (Real Decreto
+311/2022), obligatorio para el sector público, con medidas según la
+categoría del sistema.</li>
+<li><strong>Directiva NIS2</strong> (Directiva (UE) 2022/2555) sobre
+ciberseguridad de entidades esenciales e importantes.</li>
+<li><strong>Reglamento eIDAS</strong> sobre identificación y firma
+electrónica.</li>
+<li><strong>Código Penal</strong>: delitos informáticos como el acceso
+ilícito a sistemas o los daños informáticos.</li>
+</ul>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0226 Seguridad
+Informática de SMR, 0378 Seguridad y Alta Disponibilidad de ASIR, 0483
+Sistemas Informáticos de DAM y DAW y en los cursos de especialización en
+ciberseguridad. Los llevo al aula con la situación de aprendizaje que
+recorre todo el temario, «El instituto necesita una aplicación de
+notas», en la que el alumnado protege la aplicación en un laboratorio
+virtual aislado: hace un análisis de riesgos sencillo con MAGERIT,
+coloca el servidor en una DMZ con un cortafuegos de política
+restrictiva, le instala un certificado para HTTPS, obliga a usar doble
+factor, comprueba con un escáner de vulnerabilidades y con la guía OWASP
+que la aplicación resiste la inyección SQL, programa copias cifradas y
+revisa con Wazuh las alertas de un ataque de fuerza bruta simulado, todo
+ello aplicando las exigencias del RGPD a los datos del alumnado. La
+evaluación es continua y formativa, con rúbrica, autoevaluación y
+coevaluación a partir de los resultados de aprendizaje y criterios de
+evaluación del módulo, y la inclusión se atiende con los principios del
+Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto
+104/2018 y la Orden 20/2019: retos graduados por niveles, guías de
+laboratorio y ampliación con un reto de captura de la bandera (CTF),
+siempre en un entorno controlado y con un código ético de hacking.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, la seguridad en sistemas en red protege los activos
+frente a vulnerabilidades, amenazas y ataques a partir de un análisis de
+riesgos; ofrece servicios de confidencialidad, integridad,
+disponibilidad, autenticación, autorización y no repudio; se apoya en
+técnicas criptográficas, certificados y protocolos seguros, y en
+sistemas como cortafuegos, IDS, VPN, copias y alta disponibilidad,
+siguiendo estándares como ISO/IEC 27001 y normas como el RGPD y el
+Esquema Nacional de Seguridad. Este tema no puede entenderse de forma
+aislada: protege la nota de la alumna en todas las paradas de su viaje,
+desde la aplicación programada y probada en el aula (temas 23 a 30) y el
+sistema operativo bien administrado (tema 20), hasta la red local (tema
+67), los protocolos de cada nivel (temas 64 a 66) y las conexiones con
+las redes de área extensa (tema 69), para que llegue intacta y solo a su
+familia. Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de seguridad de
+SMR y ASIR y en los cursos de especialización en ciberseguridad, porque
+la ciberseguridad es uno de los perfiles con más demanda y menos
+profesionales disponibles. Como reflexión personal, más allá de la
+técnica, este tema permite educar al alumnado en el uso ético y
+responsable de la tecnología, y en el respeto a los datos de las demás
+personas.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Stallings, W. <em>Network Security Essentials: Applications and
+Standards</em>. Pearson.</li>
+<li>Stallings, W.; Brown, L. <em>Computer Security: Principles and
+Practice</em>. Pearson.</li>
+<li>Anderson, R. <em>Security Engineering</em>. Wiley.</li>
+<li>ISO/IEC 27001:2022 e ISO/IEC 27002:2022; UIT-T X.800; NIST
+Cybersecurity Framework 2.0; OWASP Top 10; MAGERIT v3 y guías CCN-STIC
+(ccn-cert.cni.es).</li>
+<li>INCIBE (incibe.es); RFC 8446 (TLS 1.3), RFC 4301 (IPsec).</li>
+<li>Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD);
+Real Decreto 311/2022 (Esquema Nacional de Seguridad); Directiva (UE)
+2022/2555 (NIS2); Reglamento (UE) 910/2014 (eIDAS).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo, y por eso objetivo · E:
+que nadie lea el 8, que no lo cambien por un 3, que la aplicación
+funcione, que solo la profesora lo ponga y la familia lo vea; datos de
+una menor · S: A-S-T-E.</li>
+<li><strong>Seguridad en red</strong>: tríada CIA, activo,
+física/lógica, activa/pasiva, defensa en profundidad · vulnerabilidad
+(CVE), amenaza, ataque: interrupción, interceptación, modificación,
+fabricación; pasivos/activos · malware, ransomware, phishing, sniffing,
+spoofing, MITM, DDoS, fuerza bruta, inyección SQL, XSS (OWASP) · riesgo
+= probabilidad × impacto, MAGERIT y PILAR, reducir, transferir, evitar,
+aceptar.</li>
+<li><strong>Servicios</strong>: confidencialidad (cifrado), integridad
+(hash, HMAC), disponibilidad (redundancia, copias) · autenticación
+(sabe, tiene, es; MFA), autorización (DAC, MAC, RBAC, mínimo
+privilegio), no repudio (firma), auditoría · AAA, RADIUS · ISO 7498-2,
+X.800.</li>
+<li><strong>Técnicas</strong>: simétrica (AES, ChaCha20) / asimétrica
+(RSA, ECC, Diffie-Hellman), híbrida, poscuántica · hash SHA-256, sal,
+bcrypt/Argon2 · firma = resumen cifrado con la privada · X.509, CA, PKI,
+CRL/OCSP, Let's Encrypt, FNMT, ACCV, eIDAS · TLS 1.3, SSH, IPsec,
+DNSSEC, WPA3, 802.1X, S/MIME.</li>
+<li><strong>Sistemas</strong>: cortafuegos de paquetes, con estado, de
+aplicación, NGFW, WAF; política restrictiva, DMZ, VLAN, zero trust ·
+IDS/IPS (Snort, Suricata), SIEM (Wazuh), honeypots, SOC, gestión de
+incidentes, INCIBE-CERT, CCN-CERT · VPN, NAC, proxies, MFA · bastionado,
+parches, EDR, cifrado, copias 3-2-1 inmutables, RAID, SAI, clústeres,
+plan de recuperación, concienciación.</li>
+<li><strong>Estándares y normativa</strong>: ISO/IEC 27001 y 27002,
+22301, 15408, NIST CSF, OWASP, CCN-STIC · RGPD y LOPDGDD (datos de
+menores, delegado de protección de datos), ENS (RD 311/2022), NIS2,
+eIDAS, Código Penal.</li>
+<li><strong>Aplicación en el aula</strong>: 0226, 0378, 0483, cursos de
+ciberseguridad · proteger la aplicación de notas: MAGERIT, DMZ, HTTPS,
+MFA, OWASP, copias cifradas, Wazuh, RGPD · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019) · código
+ético.</li>
+<li><strong>FIN</strong> · F: amenazas, servicios, técnicas, sistemas,
+estándares · I: 23–30 → 20 → 67 → 64–66 → 69 · N: perfil con más demanda
++ reflexión: uso ético y respeto a los datos ajenos.</li>
+</ol>
+</body></html>

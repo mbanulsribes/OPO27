@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 62 · Arquitectura de sistemas de comunicaciones. Arquitecturas basadas en niveles. Estándares</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-62.pdf">Descargar PDF</a></nav><h1
+id="tema-62-arquitectura-de-sistemas-de-comunicaciones-arquitecturas-basadas-en-niveles-estándares">Tema
+62. Arquitectura de sistemas de comunicaciones. Arquitecturas basadas en
+niveles. Estándares</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>S-N-E</strong> («Sin Niveles, Error»): Sistemas de
+comunicaciones, Niveles, Estándares.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Arquitecturas de sistemas de comunicaciones
+<ul>
+<li>2.1. Sistema de comunicaciones</li>
+<li>2.2. Funciones y servicios</li>
+</ul></li>
+<li>3. Arquitecturas basadas en niveles
+<ul>
+<li>3.1. Modelo OSI
+<ul>
+<li>3.1.1. Niveles y funciones</li>
+<li>3.1.2. Servicios, interfaces y protocolos</li>
+<li>3.1.3. Unidades de información</li>
+</ul></li>
+<li>3.2. Arquitectura TCP/IP
+<ul>
+<li>3.2.1. Niveles y funciones</li>
+<li>3.2.2. Protocolos</li>
+<li>3.2.3. Unidades de información</li>
+</ul></li>
+<li>3.3. Comparativa entre OSI y TCP/IP</li>
+</ul></li>
+<li>4. Estándares
+<ul>
+<li>4.1. Tipos de estándares</li>
+<li>4.2. Organizaciones de normalización</li>
+</ul></li>
+<li>5. Aplicación en el aula</li>
+<li>6. Conclusión</li>
+<li>7. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Que
+un móvil de cualquier marca pueda recibir datos de un servidor de
+cualquier otra a través de redes de operadores distintos solo es posible
+porque todos siguen la misma arquitectura por niveles y los mismos
+estándares.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En los pasillos y el cableado, el 8 baja por los niveles del servidor:
+la aplicación lo pone en un mensaje HTTPS, el transporte lo trocea en
+segmentos TCP, la red les pone la dirección IP del móvil y el enlace los
+convierte en tramas que viajan como bits. En el móvil, el proceso se
+repite al revés.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: las
+arquitecturas de sistemas de comunicaciones; las arquitecturas basadas
+en niveles, OSI y TCP/IP; los estándares; y, por último, su aplicación
+en el aula.</p>
+<h2 id="2-arquitecturas-de-sistemas-de-comunicaciones">2. Arquitecturas
+de sistemas de comunicaciones</h2>
+<h3 id="21-sistema-de-comunicaciones">2.1. Sistema de
+comunicaciones</h3>
+<p>Un <strong>sistema de comunicaciones</strong> permite intercambiar
+información entre equipos a través de un medio. Sus elementos (tema 1)
+son el emisor, el receptor, el mensaje, el medio, el codificador y el
+decodificador, y el protocolo.</p>
+<p>Una <strong>arquitectura de comunicaciones</strong> es el conjunto
+organizado de niveles, protocolos e interfaces que define cómo se
+comunican los equipos. Dividir el problema en niveles aporta:</p>
+<ul>
+<li><strong>Modularidad</strong>: cada nivel resuelve una parte del
+problema.</li>
+<li><strong>Independencia</strong>: se puede cambiar la implementación
+de un nivel sin afectar a los demás (por ejemplo, pasar de cable a Wi-Fi
+sin cambiar el navegador).</li>
+<li><strong>Interoperabilidad</strong> entre fabricantes y
+<strong>facilidad para estandarizar</strong>.</li>
+</ul>
+<h3 id="22-funciones-y-servicios">2.2. Funciones y servicios</h3>
+<p>Funciones que debe resolver cualquier arquitectura:
+<strong>direccionamiento</strong>, <strong>segmentación y
+reensamblado</strong>, <strong>encapsulación</strong>, <strong>control
+de errores</strong>, <strong>control de flujo</strong>, <strong>control
+de congestión</strong>, <strong>encaminamiento</strong>,
+<strong>multiplexación</strong>, <strong>sincronización</strong> y
+<strong>seguridad</strong>.</p>
+<p>Los servicios que un nivel da al superior pueden ser:</p>
+<ul>
+<li><strong>Orientados a conexión</strong>: se establece la conexión, se
+transmiten los datos y se libera (como una llamada telefónica). Ejemplo:
+TCP.</li>
+<li><strong>No orientados a conexión</strong>: cada mensaje viaja de
+forma independiente (como una carta). Ejemplo: UDP e IP.</li>
+<li><strong>Con o sin confirmación</strong> de la recepción.</li>
+</ul>
+<h2 id="3-arquitecturas-basadas-en-niveles">3. Arquitecturas basadas en
+niveles</h2>
+<h3 id="31-modelo-osi">3.1. Modelo OSI</h3>
+<p>El modelo de <strong>interconexión de sistemas abiertos</strong>
+(OSI) fue publicado por la ISO en 1984 (ISO/IEC 7498-1) como modelo de
+referencia. No es una arquitectura implantada, sino un marco para
+describir y comparar protocolos.</p>
+<h4 id="311-niveles-y-funciones">3.1.1. Niveles y funciones</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Nivel</th>
+<th>Funciones</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7 Aplicación</td>
+<td>Servicios a las aplicaciones</td>
+<td>HTTP, SMTP, DNS</td>
+</tr>
+<tr class="even">
+<td>6 Presentación</td>
+<td>Representación, cifrado y compresión de los datos</td>
+<td>TLS, JPEG, UTF-8</td>
+</tr>
+<tr class="odd">
+<td>5 Sesión</td>
+<td>Establecimiento, mantenimiento y sincronización del diálogo</td>
+<td>RPC, NetBIOS</td>
+</tr>
+<tr class="even">
+<td>4 Transporte</td>
+<td>Comunicación extremo a extremo, fiabilidad, control de flujo,
+puertos</td>
+<td>TCP, UDP</td>
+</tr>
+<tr class="odd">
+<td>3 Red</td>
+<td>Direccionamiento lógico y encaminamiento entre redes</td>
+<td>IP, ICMP</td>
+</tr>
+<tr class="even">
+<td>2 Enlace</td>
+<td>Tramas, direcciones físicas, control de errores y acceso al
+medio</td>
+<td>Ethernet, Wi-Fi</td>
+</tr>
+<tr class="odd">
+<td>1 Físico</td>
+<td>Transmisión de bits: señales, conectores, medios</td>
+<td>Cables, fibra, radio</td>
+</tr>
+</tbody>
+</table>
+<p>Los niveles 1 a 3 forman la <strong>subred de comunicaciones</strong>
+(se ejecutan en cada nodo del camino) y los niveles 4 a 7 son
+<strong>extremo a extremo</strong>. Los temas 63 a 66 desarrollan cada
+nivel.</p>
+<h4 id="312-servicios-interfaces-y-protocolos">3.1.2. Servicios,
+interfaces y protocolos</h4>
+<ul>
+<li><strong>Entidad</strong>: elemento activo de un nivel. Las entidades
+del mismo nivel en equipos distintos son <strong>entidades
+pares</strong>.</li>
+<li><strong>Protocolo</strong>: reglas de comunicación entre entidades
+pares (comunicación <strong>horizontal</strong> y virtual).</li>
+<li><strong>Servicio</strong>: lo que un nivel ofrece al superior
+(comunicación <strong>vertical</strong> y real), a través de un
+<strong>punto de acceso al servicio</strong> (SAP).</li>
+<li><strong>Interfaz</strong>: frontera entre dos niveles
+contiguos.</li>
+<li><strong>Primitivas de servicio</strong>: solicitud, indicación,
+respuesta y confirmación.</li>
+</ul>
+<h4 id="313-unidades-de-información">3.1.3. Unidades de información</h4>
+<p>Cada nivel recibe del superior una <strong>unidad de datos de
+servicio</strong> (SDU), le añade su <strong>información de
+control</strong> (PCI, normalmente una cabecera) y forma su
+<strong>unidad de datos de protocolo</strong> (PDU):
+<strong>bits</strong> en el físico, <strong>tramas</strong> en el
+enlace, <strong>paquetes</strong> en la red, <strong>segmentos</strong>
+en el transporte y <strong>datos</strong> en los niveles superiores.
+Este proceso es la <strong>encapsulación</strong>, y el inverso, la
+<strong>desencapsulación</strong>.</p>
+<h3 id="32-arquitectura-tcpip">3.2. Arquitectura TCP/IP</h3>
+<p>Nació de la red <strong>ARPANET</strong> del Departamento de Defensa
+de EE. UU. Cerf y Kahn diseñaron TCP/IP en 1974, y en 1983 se convirtió
+en el protocolo de ARPANET. Es la base de Internet y sus normas se
+publican como <strong>RFC</strong>.</p>
+<h4 id="321-niveles-y-funciones">3.2.1. Niveles y funciones</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Nivel TCP/IP</th>
+<th>Funciones</th>
+<th>Equivalencia OSI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aplicación</td>
+<td>Servicios para las aplicaciones</td>
+<td>5, 6 y 7</td>
+</tr>
+<tr class="even">
+<td>Transporte</td>
+<td>Comunicación entre procesos mediante puertos</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Internet</td>
+<td>Direccionamiento IP y encaminamiento</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Acceso a la red</td>
+<td>Envío por la red física concreta</td>
+<td>1 y 2</td>
+</tr>
+</tbody>
+</table>
+<h4 id="322-protocolos">3.2.2. Protocolos</h4>
+<ul>
+<li><strong>Aplicación</strong>: HTTP/HTTPS, DNS, DHCP, SMTP, IMAP, FTP,
+SSH, SNMP.</li>
+<li><strong>Transporte</strong>: <strong>TCP</strong> (fiable, orientado
+a conexión) y <strong>UDP</strong> (rápido, sin conexión); QUIC sobre
+UDP en HTTP/3.</li>
+<li><strong>Internet</strong>: <strong>IPv4</strong> e
+<strong>IPv6</strong>, ICMP, y protocolos de encaminamiento como OSPF y
+BGP.</li>
+<li><strong>Acceso a la red</strong>: Ethernet (IEEE 802.3), Wi-Fi (IEEE
+802.11), ARP, PPP.</li>
+</ul>
+<h4 id="323-unidades-de-información">3.2.3. Unidades de información</h4>
+<p>Mensaje o datos en aplicación; <strong>segmento</strong> (TCP) o
+<strong>datagrama</strong> (UDP) en transporte; <strong>paquete</strong>
+o datagrama IP en Internet; <strong>trama</strong> en acceso a la
+red.</p>
+<h3 id="33-comparativa-entre-osi-y-tcpip">3.3. Comparativa entre OSI y
+TCP/IP</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Aspecto</th>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Naturaleza</td>
+<td>Modelo de referencia teórico</td>
+<td>Arquitectura práctica e implantada</td>
+</tr>
+<tr class="even">
+<td>Origen</td>
+<td>ISO, 1984</td>
+<td>ARPANET, 1974–1983</td>
+</tr>
+<tr class="odd">
+<td>Niveles</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Diseño</td>
+<td>Primero el modelo, después los protocolos</td>
+<td>Primero los protocolos, después el modelo</td>
+</tr>
+<tr class="odd">
+<td>Servicio de red</td>
+<td>Con y sin conexión</td>
+<td>Solo sin conexión (IP)</td>
+</tr>
+<tr class="even">
+<td>Uso actual</td>
+<td>Enseñanza y vocabulario técnico («switch de nivel 2»)</td>
+<td>Internet y casi todas las redes</td>
+</tr>
+</tbody>
+</table>
+<p>Muchos autores usan un <strong>modelo híbrido de cinco
+niveles</strong> (físico, enlace, red, transporte y aplicación), que es
+el que sigue este temario.</p>
+<h2 id="4-estándares">4. Estándares</h2>
+<h3 id="41-tipos-de-estándares">4.1. Tipos de estándares</h3>
+<p>Un <strong>estándar</strong> es una especificación técnica aceptada
+que garantiza la compatibilidad entre productos.</p>
+<ul>
+<li><strong>De iure</strong>: aprobados por un organismo oficial
+(ISO/IEC 7498, IEEE 802.3).</li>
+<li><strong>De facto</strong>: se imponen por su uso sin aprobación
+formal inicial (TCP/IP en sus orígenes, PDF).</li>
+<li><strong>Abiertos</strong> (cualquiera puede implementarlos) o
+<strong>propietarios</strong> (controlados por una empresa).</li>
+</ul>
+<h3 id="42-organizaciones-de-normalización">4.2. Organizaciones de
+normalización</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Organización</th>
+<th>Ámbito</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ISO</strong></td>
+<td>Internacional</td>
+<td>Modelo OSI, ISO/IEC 27001</td>
+</tr>
+<tr class="even">
+<td><strong>UIT-T</strong> (ITU-T)</td>
+<td>Telecomunicaciones, Naciones Unidas</td>
+<td>Recomendaciones de la serie V y X, G.652 (fibra)</td>
+</tr>
+<tr class="odd">
+<td><strong>IEEE</strong></td>
+<td>Ingeniería eléctrica y electrónica</td>
+<td>Familia 802: 802.3 Ethernet, 802.11 Wi-Fi, 802.1Q VLAN</td>
+</tr>
+<tr class="even">
+<td><strong>IETF</strong></td>
+<td>Protocolos de Internet</td>
+<td>RFC: IP (RFC 791), TCP (RFC 9293), HTTP</td>
+</tr>
+<tr class="odd">
+<td><strong>W3C</strong></td>
+<td>Web</td>
+<td>HTML, CSS, accesibilidad (WCAG)</td>
+</tr>
+<tr class="even">
+<td><strong>ICANN</strong> e <strong>IANA</strong></td>
+<td>Gestión de Internet</td>
+<td>Nombres de dominio, direcciones IP y puertos</td>
+</tr>
+<tr class="odd">
+<td><strong>ETSI</strong> y <strong>CEN/CENELEC</strong></td>
+<td>Europa</td>
+<td>GSM, normas europeas</td>
+</tr>
+<tr class="even">
+<td><strong>ANSI</strong>, <strong>TIA/EIA</strong></td>
+<td>EE. UU.</td>
+<td>Cableado estructurado TIA-568</td>
+</tr>
+<tr class="odd">
+<td><strong>UNE</strong> (Asociación Española de Normalización)</td>
+<td>España</td>
+<td>Adopción de normas europeas e internacionales</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-aplicación-en-el-aula">5. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales de
+SMR, 0370 Planificación y Administración de Redes de ASIR y 0483
+Sistemas Informáticos de DAM y DAW. Los llevo al aula con la situación
+de aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado captura con Wireshark la
+petición que envía el 8 al servidor y la desmonta nivel a nivel,
+identificando la cabecera, la unidad de datos y el protocolo de cada
+capa, y busca el RFC o la norma que define cada uno. La evaluación es
+continua y formativa, con rúbrica, autoevaluación y coevaluación a
+partir de los resultados de aprendizaje y criterios de evaluación del
+módulo, y la inclusión se atiende con los principios del Diseño
+Universal para el Aprendizaje (DUA) y las medidas del Decreto 104/2018 y
+la Orden 20/2019: una plantilla de las capas para rellenar y ampliación
+con el análisis de una conexión HTTP/3.</p>
+<h2 id="6-conclusión">6. Conclusión</h2>
+<p>Como hemos visto, las arquitecturas de comunicaciones dividen la
+comunicación en niveles con funciones, servicios y protocolos propios;
+el modelo OSI ofrece el marco de referencia de siete niveles y TCP/IP la
+arquitectura real de Internet de cuatro, y los estándares de organismos
+como ISO, IEEE o IETF garantizan que todo funcione junto. Este tema no
+puede entenderse de forma aislada: la nota de la alumna baja y sube por
+estos niveles, que se desarrollan uno a uno en el nivel físico (tema
+63), de enlace (tema 64), de red y transporte (tema 65) y superiores
+(tema 66), y que dan forma a la red local (tema 67) y a la seguridad
+(tema 72). Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en los módulos de redes de SMR,
+ASIR y DAM y DAW, porque pensar por niveles es la forma profesional de
+diagnosticar cualquier problema de red. Como reflexión personal, ver el
+propio mensaje dentro de Wireshark, con sus cabeceras una dentro de
+otra, convierte un modelo abstracto en algo que el alumnado puede
+comprobar con sus propios ojos.</p>
+<h2 id="7-bibliografía-webgrafía-y-normativa">7. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Tanenbaum, A. S.; Wetherall, D. J. <em>Redes de computadoras</em>.
+Pearson.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>Stallings, W. <em>Comunicaciones y redes de computadores</em>.
+Pearson.</li>
+<li>Cerf, V.; Kahn, R. (1974). «A Protocol for Packet Network
+Intercommunication». <em>IEEE Transactions on Communications</em>.</li>
+<li>ISO/IEC 7498-1 (modelo OSI); RFC 791 (IP), RFC 9293 (TCP), RFC
+1122.</li>
+<li>Ley 11/2022, General de Telecomunicaciones.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD
+686/2010 (DAW) y RD 405/2023; currículos de la Comunitat
+Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; cualquier marca se
+entiende con cualquier otra · E: el 8 baja por los niveles: HTTPS, TCP,
+IP, tramas, bits; y sube en el móvil · S: S-N-E.</li>
+<li><strong>Sistemas de comunicaciones</strong>: elementos del tema 1 ·
+arquitectura = niveles + protocolos + interfaces · modularidad,
+independencia, interoperabilidad · funciones: direccionamiento,
+segmentación, encapsulación, errores, flujo, congestión, encaminamiento,
+multiplexación · servicios con/sin conexión, con/sin confirmación.</li>
+<li><strong>Niveles</strong>: OSI ISO 1984, 7 niveles, subred 1–3 y
+extremo a extremo 4–7 · entidad, entidades pares, protocolo horizontal,
+servicio vertical, SAP, interfaz, primitivas · SDU + PCI = PDU: bit,
+trama, paquete, segmento, datos · TCP/IP: ARPANET, Cerf y Kahn 1974,
+RFC; aplicación, transporte, Internet, acceso; protocolos de cada nivel
+· comparativa y modelo híbrido de 5.</li>
+<li><strong>Estándares</strong>: de iure, de facto, abiertos,
+propietarios · ISO, UIT-T, IEEE 802, IETF y RFC, W3C, ICANN/IANA, ETSI,
+TIA/EIA, UNE.</li>
+<li><strong>Aplicación en el aula</strong>: 0225, 0370, 0483 · desmontar
+en Wireshark la petición del 8, capa a capa, con su norma · rúbrica,
+autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: niveles, OSI y TCP/IP, estándares · I: 63
+→ 64 → 65 → 66 → 67 → 72 · N: pensar por niveles para diagnosticar +
+reflexión: el mensaje en Wireshark.</li>
+</ol>
+</body></html>
