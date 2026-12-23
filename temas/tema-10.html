@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 10 · Representación interna de los datos</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-10.pdf">Descargar PDF</a></nav><h1 id="tema-10-representación-interna-de-los-datos">Tema 10.
+Representación interna de los datos</h1>
+<p><strong>Parada 1 · Conserjería</strong> · Sigla del índice:
+<strong>T-E-R-C-M</strong> («Todo En Ram Cabe Medido»): Tipos, Enteros,
+Reales, Caracteres, Multimedia.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Datos y tipos de datos
+<ul>
+<li>2.1. Dato, información y bit</li>
+<li>2.2. Clasificación de los tipos de datos</li>
+<li>2.3. Organización en memoria</li>
+</ul></li>
+<li>3. Representación de números enteros
+<ul>
+<li>3.1. Enteros sin signo</li>
+<li>3.2. Signo y magnitud</li>
+<li>3.3. Complemento a uno y complemento a dos</li>
+<li>3.4. Exceso a 2^(n−1)</li>
+<li>3.5. Decimal codificado en binario (BCD)</li>
+</ul></li>
+<li>4. Representación de números reales
+<ul>
+<li>4.1. Coma fija</li>
+<li>4.2. Coma flotante: norma IEEE 754</li>
+<li>4.3. Precisión, redondeo y errores</li>
+</ul></li>
+<li>5. Representación de caracteres y datos lógicos
+<ul>
+<li>5.1. Códigos de caracteres: ASCII e ISO 8859</li>
+<li>5.2. Unicode: UTF-8, UTF-16 y UTF-32</li>
+<li>5.3. Datos lógicos</li>
+</ul></li>
+<li>6. Representación de datos multimedia y estructurados
+<ul>
+<li>6.1. Imagen</li>
+<li>6.2. Sonido y vídeo</li>
+<li>6.3. Datos estructurados y formatos de intercambio</li>
+</ul></li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Pero
+un ordenador solo entiende dos estados, el 0 y el 1: números, textos,
+imágenes y sonidos tienen que traducirse a secuencias de bits. Cómo se
+haga esa traducción decide cuánto ocupa un dato, qué valores puede tomar
+y qué errores pueden aparecer, y por eso conocerla es la base de toda la
+informática.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En la conserjería, en el ordenador que la recibe, ese 8 se guarda como
+un entero en complemento a dos, la media de 7,25 como un número en coma
+flotante IEEE 754, el nombre de la alumna, con su tilde, en UTF-8, y la
+foto de su ficha como una matriz de píxeles.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: los
+datos y sus tipos; la representación de los números enteros; la de los
+números reales; la de los caracteres y los datos lógicos; la de los
+datos multimedia y estructurados; y, por último, su aplicación en el
+aula.</p>
+<h2 id="2-datos-y-tipos-de-datos">2. Datos y tipos de datos</h2>
+<h3 id="21-dato-información-y-bit">2.1. Dato, información y bit</h3>
+<p>Un <strong>dato</strong> es la representación simbólica de un hecho;
+la <strong>información</strong> es el dato interpretado en un contexto
+(tema 1). El <strong>bit</strong> (<em>binary digit</em>) es la unidad
+mínima, con dos valores; un <strong>byte</strong> son 8 bits y una
+<strong>palabra</strong> es el número de bits que la CPU procesa a la
+vez (32 o 64 bits). Los múltiplos del sistema internacional son
+decimales (1 kB = 1000 B) y los de la norma IEC 80000-13, binarios (1
+KiB = 1024 B).</p>
+<p>Con <strong>n bits</strong> se pueden representar
+<strong>2^n</strong> combinaciones distintas: 8 bits dan 256
+valores.</p>
+<h3 id="22-clasificación-de-los-tipos-de-datos">2.2. Clasificación de
+los tipos de datos</h3>
+<ul>
+<li><strong>Simples</strong> o primitivos: <strong>numéricos</strong>
+(enteros y reales), <strong>caracteres</strong> y
+<strong>lógicos</strong>.</li>
+<li><strong>Compuestos</strong> o estructurados: cadenas, vectores,
+registros, objetos (temas 11 y 12).</li>
+<li><strong>Definidos por el usuario</strong>: enumerados, clases.</li>
+</ul>
+<p>Cada lenguaje fija el tamaño de sus tipos. En <strong>Java</strong>:
+<code>byte</code> (8 bits), <code>short</code> (16), <code>int</code>
+(32), <code>long</code> (64), <code>float</code> (32),
+<code>double</code> (64), <code>char</code> (16, UTF-16) y
+<code>boolean</code>. En <strong>Python</strong> los enteros tienen
+<strong>precisión arbitraria</strong> y <code>float</code> es un doble
+IEEE 754.</p>
+<h3 id="23-organización-en-memoria">2.3. Organización en memoria</h3>
+<ul>
+<li><strong>Orden de los bytes</strong> (<em>endianness</em>):
+<em><strong>big-endian</strong></em> guarda primero el byte más
+significativo (orden de red) y <em><strong>little-endian</strong></em>,
+el menos significativo (procesadores x86 y la mayoría de ARM).</li>
+<li><strong>Alineación</strong>: los datos se colocan en direcciones
+múltiplo de su tamaño para acceder más rápido, lo que puede dejar huecos
+de relleno en los registros.</li>
+<li><strong>Desbordamiento</strong> (<em>overflow</em>): el resultado no
+cabe en los bits disponibles.</li>
+</ul>
+<h2 id="3-representación-de-números-enteros">3. Representación de
+números enteros</h2>
+<h3 id="31-enteros-sin-signo">3.1. Enteros sin signo</h3>
+<p>Se usa el <strong>binario natural</strong>: con n bits, el rango es
+<strong>[0, 2^n − 1]</strong>. Con 8 bits, de 0 a 255. El 8 de la nota
+es <code>00001000</code>.</p>
+<h3 id="32-signo-y-magnitud">3.2. Signo y magnitud</h3>
+<p>El bit más significativo indica el <strong>signo</strong> (0
+positivo, 1 negativo) y el resto, el <strong>valor absoluto</strong>.
+Rango: <strong>[−(2^(n−1) − 1), 2^(n−1) − 1]</strong>. Con 8 bits, −8 es
+<code>10001000</code>. Inconvenientes: <strong>dos ceros</strong> (+0 y
+−0) y una aritmética más compleja.</p>
+<h3 id="33-complemento-a-uno-y-complemento-a-dos">3.3. Complemento a uno
+y complemento a dos</h3>
+<ul>
+<li><strong>Complemento a uno</strong> (C1): los negativos se obtienen
+<strong>invirtiendo todos los bits</strong> del positivo. Mantiene dos
+ceros y el mismo rango que signo y magnitud.</li>
+<li><strong>Complemento a dos</strong> (C2): los negativos son el C1
+<strong>más uno</strong>. Rango: <strong>[−2^(n−1), 2^(n−1) −
+1]</strong>, con 8 bits de −128 a 127. Tiene <strong>un solo
+cero</strong> y permite <strong>restar sumando</strong>, por lo que es
+la representación de los enteros con signo en todos los procesadores
+actuales. −8 en C2 es <code>11111000</code>.</li>
+<li>El <strong>desbordamiento</strong> en C2 se detecta cuando dos
+operandos del mismo signo dan un resultado de signo contrario.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">byte</span> b <span class="op">=</span> <span class="dv">127</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b<span class="op">++;</span>                       <span class="co">// desbordamiento: b vale -128</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="bu">Integer</span><span class="op">.</span><span class="fu">toBinaryString</span><span class="op">(-</span><span class="dv">8</span> <span class="op">&amp;</span> <span class="bn">0xFF</span><span class="op">));</span> <span class="co">// 11111000</span></span></code></pre></div>
+<h3 id="34-exceso-a-2n1">3.4. Exceso a 2^(n−1)</h3>
+<p>Se suma un <strong>sesgo</strong> de 2^(n−1) al número y se guarda en
+binario natural: con 8 bits, el sesgo es 128 y el 0 se guarda como
+<code>10000000</code>. Tiene un solo cero, el orden de los códigos
+coincide con el de los valores y se usa para el
+<strong>exponente</strong> de la coma flotante.</p>
+<h3 id="35-decimal-codificado-en-binario-bcd">3.5. Decimal codificado en
+binario (BCD)</h3>
+<p>Cada <strong>dígito decimal</strong> se codifica con 4 bits (8421):
+25 es <code>0010 0101</code>. Puede ser <strong>desempaquetado</strong>
+(un dígito por byte) o <strong>empaquetado</strong> (dos por byte, con
+el signo en el último medio byte). Evita errores de conversión en
+aplicaciones <strong>financieras</strong> y en dispositivos como relojes
+y calculadoras. Otros códigos decimales: <strong>exceso a 3</strong> y
+<strong>Aiken</strong>; y el código <strong>Gray</strong>, en el que dos
+valores consecutivos difieren en un solo bit.</p>
+<h2 id="4-representación-de-números-reales">4. Representación de números
+reales</h2>
+<h3 id="41-coma-fija">4.1. Coma fija</h3>
+<p>Se reserva un número fijo de bits para la parte entera y otro para la
+fraccionaria. Es simple y exacta para cantidades con decimales fijos
+(como los céntimos), pero tiene un rango muy limitado. Se usa en
+procesadores de señal y en tipos como <code>BigDecimal</code> de Java o
+<code>decimal</code> de Python.</p>
+<h3 id="42-coma-flotante-norma-ieee-754">4.2. Coma flotante: norma IEEE
+754</h3>
+<p>El número se expresa en <strong>notación científica binaria</strong>:
+<strong>(−1)^S · 1,M · 2^(E − sesgo)</strong>, con un bit de
+<strong>signo</strong> S, un <strong>exponente</strong> E en exceso y
+una <strong>mantisa</strong> M normalizada con un <strong>bit
+implícito</strong> a 1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Formato</th>
+<th>Bits</th>
+<th>Signo</th>
+<th>Exponente</th>
+<th>Mantisa</th>
+<th>Sesgo</th>
+<th>Decimales aprox.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simple (<code>float</code>)</td>
+<td>32</td>
+<td>1</td>
+<td>8</td>
+<td>23</td>
+<td>127</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Doble (<code>double</code>)</td>
+<td>64</td>
+<td>1</td>
+<td>11</td>
+<td>52</td>
+<td>1023</td>
+<td>15–16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Valores especiales</strong>: el <strong>cero</strong>
+(exponente y mantisa a cero, con +0 y −0), los
+<strong>infinitos</strong> (exponente todo a unos y mantisa cero), los
+<strong>NaN</strong> (<em>not a number</em>, exponente todo a unos y
+mantisa distinta de cero, como 0/0) y los <strong>números
+desnormalizados</strong> (exponente cero), que cubren los valores muy
+próximos a cero.</p>
+<p>Ejemplo: la media 7,25 = 111,01 en binario = 1,1101 · 2^2. En simple
+precisión: S = 0, E = 2 + 127 = 129 = <code>10000001</code>, M =
+<code>1101000…0</code>. La revisión de 2008 añadió la <strong>media
+precisión</strong> (16 bits) y los formatos <strong>decimales</strong>,
+y hoy la inteligencia artificial usa formatos reducidos como
+<strong>bfloat16</strong>.</p>
+<h3 id="43-precisión-redondeo-y-errores">4.3. Precisión, redondeo y
+errores</h3>
+<p>Muchos decimales no tienen representación exacta en binario: 0,1 es
+periódico. Por eso <code>0.1 + 0.2</code> no da exactamente
+<code>0.3</code>. Errores típicos: de <strong>redondeo</strong>, de
+<strong>truncamiento</strong>, <strong>desbordamiento</strong> y
+<strong>subdesbordamiento</strong> y <strong>cancelación</strong> al
+restar números muy parecidos. Buenas prácticas: no comparar reales con
+<code>==</code>, sino con una tolerancia; usar <strong>tipos
+decimales</strong> para el dinero; y conocer los modos de redondeo de la
+norma (al par más cercano, por defecto).</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)                                   <span class="co"># False</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>((<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>) <span class="op">-</span> <span class="fl">0.3</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span>)                      <span class="co"># True</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Decimal(<span class="st">&quot;0.1&quot;</span>) <span class="op">+</span> Decimal(<span class="st">&quot;0.2&quot;</span>) <span class="op">==</span> Decimal(<span class="st">&quot;0.3&quot;</span>))  <span class="co"># True</span></span></code></pre></div>
+<h2 id="5-representación-de-caracteres-y-datos-lógicos">5.
+Representación de caracteres y datos lógicos</h2>
+<h3 id="51-códigos-de-caracteres-ascii-e-iso-8859">5.1. Códigos de
+caracteres: ASCII e ISO 8859</h3>
+<ul>
+<li><strong>ASCII</strong> (1963): 7 bits, 128 caracteres: 33 de
+<strong>control</strong> y 95 imprimibles. La «A» es 65 y el «0»,
+48.</li>
+<li><strong>EBCDIC</strong>: código de 8 bits de los grandes sistemas de
+IBM.</li>
+<li><strong>ASCII extendido</strong> de 8 bits: <strong>ISO
+8859</strong> (ISO 8859-1 o Latin-1 y ISO 8859-15 con el símbolo del
+euro) y las páginas de código de Windows (Windows-1252). Cada una sirve
+para un grupo de idiomas, y mezclarlas produce el conocido texto con
+caracteres extraños (<em>mojibake</em>).</li>
+</ul>
+<h3 id="52-unicode-utf-8-utf-16-y-utf-32">5.2. Unicode: UTF-8, UTF-16 y
+UTF-32</h3>
+<p><strong>Unicode</strong> asigna un <strong>punto de código</strong>
+único (U+0000 a U+10FFFF) a cada carácter de todos los sistemas de
+escritura y a los emojis. Se codifica de varias formas:</p>
+<ul>
+<li><strong>UTF-8</strong>: longitud variable de <strong>1 a 4
+bytes</strong>, compatible con ASCII. Es la codificación de la web y la
+recomendada para todo; la «ñ» (U+00F1) ocupa 2 bytes:
+<code>C3 B1</code>.</li>
+<li><strong>UTF-16</strong>: 2 o 4 bytes (pares sustitutos); la usan
+Java, JavaScript y Windows internamente. Puede llevar una marca de orden
+de bytes (BOM).</li>
+<li><strong>UTF-32</strong>: 4 bytes fijos.</li>
+</ul>
+<p>Unicode también define la <strong>normalización</strong> (una «á»
+puede ser un carácter o una «a» más una tilde combinable), algo que
+importa al comparar o buscar nombres.</p>
+<h3 id="53-datos-lógicos">5.3. Datos lógicos</h3>
+<p>Tienen dos valores, <strong>verdadero</strong> y
+<strong>falso</strong>, y teóricamente necesitan un bit, aunque suelen
+ocupar un byte o una palabra. Con ellos se aplica el <strong>álgebra de
+Boole</strong> (y, o, no, o exclusivo), y se usan también como
+<strong>máscaras de bits</strong> para guardar varios indicadores en un
+solo entero, como los permisos de Unix (tema 20).</p>
+<h2 id="6-representación-de-datos-multimedia-y-estructurados">6.
+Representación de datos multimedia y estructurados</h2>
+<h3 id="61-imagen">6.1. Imagen</h3>
+<ul>
+<li><strong>Mapa de bits</strong> (<em>raster</em>): matriz de
+<strong>píxeles</strong>; cada píxel con una <strong>profundidad de
+color</strong> (1 bit, 8 bits con paleta, 24 bits RGB o 32 con
+transparencia). Tamaño sin comprimir = ancho · alto · profundidad.
+Formatos: BMP, PNG (sin pérdida), JPEG (con pérdida), GIF, WebP y
+AVIF.</li>
+<li><strong>Vectorial</strong>: figuras geométricas descritas
+matemáticamente, escalables sin pérdida: SVG, PDF.</li>
+<li>Modelos de color: <strong>RGB</strong> (pantallas),
+<strong>CMYK</strong> (imprenta), <strong>HSL</strong>.</li>
+</ul>
+<h3 id="62-sonido-y-vídeo">6.2. Sonido y vídeo</h3>
+<ul>
+<li><strong>Sonido</strong>: la señal analógica se
+<strong>muestrea</strong> (frecuencia de muestreo, al menos el doble de
+la frecuencia máxima según el <strong>teorema de
+Nyquist-Shannon</strong>; 44,1 kHz en el CD) y se
+<strong>cuantifica</strong> (profundidad de 16 o 24 bits), lo que da la
+modulación <strong>PCM</strong>. Formatos: WAV, FLAC (sin pérdida), MP3,
+AAC y Opus.</li>
+<li><strong>Vídeo</strong>: secuencia de fotogramas (resolución y
+fotogramas por segundo) con <strong>compresión espacial y
+temporal</strong>; códecs H.264, H.265, VP9 y AV1 en contenedores MP4,
+MKV o WebM.</li>
+<li><strong>Compresión sin pérdida</strong> (Huffman, LZ77, RLE) y
+<strong>con pérdida</strong> (transformada del coseno en JPEG y MP3)
+(tema 74).</li>
+</ul>
+<h3 id="63-datos-estructurados-y-formatos-de-intercambio">6.3. Datos
+estructurados y formatos de intercambio</h3>
+<ul>
+<li>En memoria: <strong>vectores</strong> en posiciones contiguas,
+<strong>registros</strong> con sus campos y <strong>punteros</strong> o
+referencias (temas 11 y 12).</li>
+<li>Para intercambiar o guardar: formatos <strong>de texto</strong> como
+<strong>CSV</strong>, <strong>XML</strong>, <strong>JSON</strong> y
+<strong>YAML</strong>, y <strong>binarios</strong> como Protocol
+Buffers. La <strong>serialización</strong> convierte un objeto en una
+secuencia de bytes o de texto.</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;estudiante&quot;</span><span class="fu">:</span> <span class="st">&quot;Alumna 1.º DAM&quot;</span><span class="fu">,</span> <span class="dt">&quot;modulo&quot;</span><span class="fu">:</span> <span class="st">&quot;0485&quot;</span><span class="fu">,</span> <span class="dt">&quot;nota&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span> <span class="dt">&quot;media&quot;</span><span class="fu">:</span> <span class="fl">7.25</span> <span class="fu">}</span></span></code></pre></div>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0485 Programación de DAM
+y DAW y 0221 Montaje y Mantenimiento de Equipos de SMR. Los llevo al
+aula con la situación de aprendizaje que recorre todo el temario, «El
+instituto necesita una aplicación de notas», en la que el alumnado elige
+los tipos de datos de cada campo de la aplicación justificando su tamaño
+y su rango, comprueba en Java y en Python el desbordamiento de un
+entero, el error de redondeo de las medias y la solución con tipos
+decimales, analiza los bytes de un nombre con tilde en UTF-8 y en
+Latin-1 para entender por qué a veces sale mal escrito, y exporta las
+notas en JSON. La evaluación es continua y formativa, con rúbrica,
+autoevaluación y coevaluación a partir de los resultados de aprendizaje
+y criterios de evaluación del módulo, y la inclusión se atiende con los
+principios del Diseño Universal para el Aprendizaje (DUA) y las medidas
+del Decreto 104/2018 y la Orden 20/2019: tablas de conversión,
+simuladores en línea de IEEE 754 y ampliación con la lectura de un
+fichero binario byte a byte.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, el ordenador representa todos los datos con bits:
+los enteros en binario natural, signo y magnitud, complemento a uno,
+complemento a dos, exceso o BCD; los reales en coma fija o en coma
+flotante según la norma IEEE 754, con sus límites de precisión; los
+caracteres con ASCII, ISO 8859 y Unicode en UTF-8, UTF-16 o UTF-32; los
+valores lógicos con el álgebra de Boole; y las imágenes, los sonidos,
+los vídeos y los datos estructurados con sus formatos y técnicas de
+compresión. Este tema no puede entenderse de forma aislada: amplía la
+representación y comunicación de la información del tema 1, explica lo
+que guardan las estructuras de datos y los ficheros (temas 11, 12 y 13)
+y fundamenta los tipos de los lenguajes de programación (temas 24 y 25),
+de modo que la nota de la alumna es, en cada parada de su viaje, una
+secuencia concreta de bits. Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en
+Programación de DAM y DAW y en Montaje y Mantenimiento de Equipos de
+SMR, porque muchos errores reales, como un importe mal redondeado o un
+nombre con caracteres extraños, solo se resuelven sabiendo cómo se
+guardan los datos. Como reflexión personal, cuando el alumnado ve que
+0,1 más 0,2 no da 0,3 descubre que entender lo que hay debajo del código
+es lo que convierte a quien programa en profesional.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Prieto, A.; Lloris, A.; Torres, J. C. <em>Introducción a la
+informática</em>. McGraw-Hill.</li>
+<li>Stallings, W. <em>Organización y arquitectura de computadores</em>.
+Pearson.</li>
+<li>Tanenbaum, A. S.; Austin, T. <em>Organización de computadoras: un
+enfoque estructurado</em>. Pearson.</li>
+<li>Goldberg, D. (1991). «What Every Computer Scientist Should Know
+About Floating-Point Arithmetic». <em>ACM Computing Surveys</em>.</li>
+<li>IEEE 754-2019, <em>Standard for Floating-Point Arithmetic</em>; The
+Unicode Standard (unicode.org); RFC 3629 (UTF-8); RFC 8259 (JSON).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 450/2010 (DAM), RD 686/2010 (DAW) y RD
+405/2023; currículos de la Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; el ordenador solo entiende
+0 y 1 · E: el 8 en C2, la media 7,25 en IEEE 754, el nombre con tilde en
+UTF-8, la foto en píxeles · S: T-E-R-C-M.</li>
+<li><strong>Tipos</strong>: dato e información, bit, byte, palabra, kB y
+KiB, 2^n combinaciones · simples, compuestos, definidos por el usuario ·
+tamaños de Java, enteros de precisión arbitraria en Python · big-endian
+y little-endian, alineación, desbordamiento.</li>
+<li><strong>Enteros</strong>: sin signo [0, 2^n − 1] · signo y magnitud
+(dos ceros) · C1 (invertir) y C2 (invertir + 1; [−2^(n−1), 2^(n−1) − 1];
+un cero; restar sumando) · exceso 2^(n−1) (exponentes) · BCD empaquetado
+y desempaquetado, exceso a 3, Aiken, Gray.</li>
+<li><strong>Reales</strong>: coma fija (BigDecimal, decimal) · IEEE 754:
+(−1)^S · 1,M · 2^(E − sesgo); simple 1-8-23 sesgo 127; doble 1-11-52
+sesgo 1023 · cero, infinitos, NaN, desnormalizados · 7,25 = 1,1101 · 2^2
+· media precisión, bfloat16 · 0,1 + 0,2 ≠ 0,3: tolerancia y
+decimales.</li>
+<li><strong>Caracteres y lógicos</strong>: ASCII 7 bits (A = 65),
+EBCDIC, ISO 8859-1 y -15, Windows-1252, mojibake · Unicode
+U+0000–U+10FFFF: UTF-8 (1–4 bytes, ñ = C3 B1), UTF-16 (Java), UTF-32,
+normalización · lógicos: Boole y máscaras de bits.</li>
+<li><strong>Multimedia y estructurados</strong>: raster (píxeles,
+profundidad; PNG, JPEG, WebP) y vectorial (SVG); RGB, CMYK · sonido:
+muestreo (Nyquist, 44,1 kHz), cuantificación, PCM; MP3, FLAC · vídeo:
+H.264, AV1 · compresión con y sin pérdida · vectores, registros,
+punteros · CSV, XML, JSON, YAML, serialización.</li>
+<li><strong>Aplicación en el aula</strong>: 0485 y 0221 · tipos de los
+campos de la aplicación de notas, desbordamiento, redondeo y decimales,
+UTF-8 frente a Latin-1, exportar en JSON · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: enteros, reales, caracteres, lógicos,
+multimedia · I: 1 → 11/12/13 → 24/25 · N: errores reales de redondeo y
+codificación + reflexión: entender lo de debajo hace profesional.</li>
+</ol>
+</body></html>

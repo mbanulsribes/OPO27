@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 71 · Explotación y administración de sistemas en red local. Facilidades de gestión</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-71.pdf">Descargar PDF</a></nav><h1
+id="tema-71-explotación-y-administración-de-sistemas-en-red-local-facilidades-de-gestión">Tema
+71. Explotación y administración de sistemas en red local. Facilidades
+de gestión</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>E-A-G-H</strong> («En Activo, Gestiono con Herramientas»):
+Explotación, Administración, Gestión (modelos y protocolos),
+Herramientas.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Explotación de sistemas en red local
+<ul>
+<li>2.1. Concepto y funciones</li>
+<li>2.2. Gestión de servicios: ITIL e ISO/IEC 20000</li>
+<li>2.3. Procedimientos de operación</li>
+</ul></li>
+<li>3. Administración de sistemas en red local
+<ul>
+<li>3.1. Usuarios, grupos y directorio</li>
+<li>3.2. Recursos compartidos y permisos</li>
+<li>3.3. Despliegue y actualización de equipos y software</li>
+<li>3.4. Copias de seguridad y recuperación</li>
+<li>3.5. Seguridad en la explotación</li>
+</ul></li>
+<li>4. Facilidades de gestión
+<ul>
+<li>4.1. El modelo de gestión de red FCAPS</li>
+<li>4.2. Arquitectura de la gestión de red</li>
+<li>4.3. Protocolos de gestión</li>
+</ul></li>
+<li>5. Herramientas de gestión
+<ul>
+<li>5.1. Monitorización y alertas</li>
+<li>5.2. Análisis del tráfico y diagnóstico</li>
+<li>5.3. Inventario, documentación y automatización</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Una
+red bien diseñada no sirve de nada si después nadie la vigila, la
+actualiza, gestiona sus usuarios o hace copias de seguridad: la mayor
+parte de la vida de un sistema es su explotación. Administrar una red es
+mantenerla disponible, segura y eficiente cada día, y las facilidades de
+gestión son las herramientas y protocolos que lo hacen posible sin
+recorrer el edificio equipo por equipo.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Por los pasillos y el cableado, el equipo de coordinación TIC se asegura
+de que la profesora pueda iniciar sesión con su cuenta, de que el
+conmutador que transporta la nota no esté saturado, de que una alerta
+avise si el servidor se cae y de que la copia de seguridad de esa noche
+incluya el 8.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: la
+explotación de sistemas en red local; su administración; las facilidades
+de gestión, con sus modelos y protocolos; las herramientas de gestión;
+y, por último, su aplicación en el aula.</p>
+<h2 id="2-explotación-de-sistemas-en-red-local">2. Explotación de
+sistemas en red local</h2>
+<h3 id="21-concepto-y-funciones">2.1. Concepto y funciones</h3>
+<p>La <strong>explotación</strong> es el conjunto de actividades para
+mantener en <strong>funcionamiento</strong> los sistemas y servicios de
+la red con los niveles de <strong>calidad</strong>,
+<strong>disponibilidad</strong> y <strong>seguridad</strong> acordados,
+una vez implantados (tema 70). Funciones principales:</p>
+<ul>
+<li><strong>Operación</strong> diaria: arranque y parada de servicios,
+tareas programadas, supervisión.</li>
+<li><strong>Atención a las personas usuarias</strong>: centro de
+atención o <em>service desk</em>, altas, bajas y dudas.</li>
+<li><strong>Gestión de incidencias</strong> y problemas.</li>
+<li><strong>Mantenimiento</strong> preventivo, correctivo, adaptativo y
+evolutivo.</li>
+<li><strong>Gestión de la capacidad</strong> y del
+<strong>rendimiento</strong>.</li>
+<li><strong>Copias de seguridad</strong> y continuidad.</li>
+<li><strong>Seguridad</strong> de la explotación.</li>
+<li><strong>Documentación</strong> e <strong>informes</strong>.</li>
+</ul>
+<h3 id="22-gestión-de-servicios-itil-e-isoiec-20000">2.2. Gestión de
+servicios: ITIL e ISO/IEC 20000</h3>
+<ul>
+<li><strong>ITIL</strong> (<em>IT Infrastructure Library</em>, versión 4
+de 2019) es un marco de buenas prácticas de <strong>gestión de servicios
+de TI</strong> basado en la <strong>cadena de valor del
+servicio</strong> y en <strong>34 prácticas</strong>, entre ellas:
+<ul>
+<li><strong>Gestión de incidentes</strong>: restaurar el servicio lo
+antes posible.</li>
+<li><strong>Gestión de problemas</strong>: encontrar y eliminar la
+<strong>causa raíz</strong> de los incidentes repetidos.</li>
+<li><strong>Gestión de cambios</strong> (habilitación de cambios):
+evaluar, aprobar y planificar los cambios para reducir los riesgos.</li>
+<li><strong>Gestión de la configuración</strong> con una base de datos
+de la configuración (<strong>CMDB</strong>).</li>
+<li><strong>Gestión de peticiones</strong>, de <strong>niveles de
+servicio</strong> (<strong>SLA</strong>), de la
+<strong>capacidad</strong>, de la <strong>disponibilidad</strong> y de
+la <strong>continuidad</strong>.</li>
+</ul></li>
+<li><strong>ISO/IEC 20000-1</strong>: norma certificable de sistemas de
+gestión de servicios.</li>
+<li><strong>ISO/IEC 27001</strong>: sistema de gestión de la seguridad
+de la información (tema 72).</li>
+<li>En los centros educativos valencianos, la Conselleria ofrece sus
+propios servicios centralizados (como el directorio de usuarios, las
+aplicaciones de gestión ITACA y la plataforma de soporte), y el centro
+tiene una <strong>coordinación TIC</strong> que gestiona sus recursos
+locales.</li>
+</ul>
+<h3 id="23-procedimientos-de-operación">2.3. Procedimientos de
+operación</h3>
+<ul>
+<li><strong>Procedimientos documentados</strong> para las tareas
+repetitivas: alta de usuarios, puesta en marcha de un aula, restauración
+de una copia.</li>
+<li><strong>Calendario de tareas programadas</strong> (cron en
+GNU/Linux, Programador de tareas en Windows).</li>
+<li><strong>Ventanas de mantenimiento</strong> acordadas para no
+interrumpir las clases.</li>
+<li><strong>Registro de incidencias</strong> con su prioridad (impacto y
+urgencia), su resolución y el tiempo empleado.</li>
+<li><strong>Escalado</strong> a niveles superiores de soporte cuando
+hace falta.</li>
+<li><strong>Informes</strong> periódicos de disponibilidad, uso y
+rendimiento.</li>
+</ul>
+<h2 id="3-administración-de-sistemas-en-red-local">3. Administración de
+sistemas en red local</h2>
+<h3 id="31-usuarios-grupos-y-directorio">3.1. Usuarios, grupos y
+directorio</h3>
+<ul>
+<li><strong>Cuentas de usuario</strong> y <strong>grupos</strong>, con
+el principio del <strong>mínimo privilegio</strong>: cada persona solo
+tiene los permisos que necesita.</li>
+<li><strong>Servicio de directorio</strong> centralizado:
+<strong>LDAP</strong> (OpenLDAP, 389 Directory Server), <strong>Active
+Directory</strong> de Microsoft o <strong>Samba</strong> como
+controlador de dominio, con autenticación <strong>Kerberos</strong> y
+<strong>inicio de sesión único</strong>.</li>
+<li>Estructura en <strong>unidades organizativas</strong> (profesorado,
+alumnado por curso, administración) y <strong>directivas de
+grupo</strong> (GPO) que aplican configuraciones a usuarios y
+equipos.</li>
+<li><strong>Políticas de contraseñas</strong>, <strong>autenticación
+multifactor</strong> para las cuentas con privilegios y <strong>ciclo de
+vida</strong> de las cuentas (alta al matricularse, baja al
+terminar).</li>
+<li><strong>Perfiles</strong> móviles o carpetas redirigidas y
+<strong>cuotas</strong> de disco.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alta de una cuenta de alumnado en Samba AD (GNU/Linux)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samba-tool</span> user create alu1dam01 <span class="at">--given-name</span><span class="op">=</span><span class="st">&quot;Alumna&quot;</span> <span class="at">--surname</span><span class="op">=</span><span class="st">&quot;1DAM&quot;</span> <span class="at">--must-change-at-next-login</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samba-tool</span> group addmembers <span class="st">&quot;Alumnado-1DAM&quot;</span> alu1dam01</span></code></pre></div>
+<h3 id="32-recursos-compartidos-y-permisos">3.2. Recursos compartidos y
+permisos</h3>
+<ul>
+<li><strong>Carpetas compartidas</strong> con <strong>SMB/CIFS</strong>
+(Samba y Windows) y <strong>NFS</strong> en entornos GNU/Linux.</li>
+<li><strong>Permisos</strong> de <strong>recurso compartido</strong> y
+del <strong>sistema de ficheros</strong> (NTFS con listas de control de
+acceso; en GNU/Linux, permisos rwx, propietario, grupo y ACL POSIX); el
+permiso efectivo es el más restrictivo.</li>
+<li><strong>Impresoras</strong> de red compartidas, con colas y cuotas
+(CUPS, servidor de impresión de Windows).</li>
+<li><strong>Almacenamiento en red</strong> (NAS, SAN) y servicios en la
+nube del entorno educativo.</li>
+</ul>
+<h3 id="33-despliegue-y-actualización-de-equipos-y-software">3.3.
+Despliegue y actualización de equipos y software</h3>
+<ul>
+<li><strong>Clonación</strong> e <strong>imágenes</strong> de los
+equipos de las aulas (Clonezilla, FOG, WDS o MDT) y arranque por red
+(<strong>PXE</strong>).</li>
+<li><strong>Instalación desatendida</strong> y <strong>gestión de
+paquetes</strong> (apt, winget) y <strong>gestión centralizada de
+actualizaciones</strong> (WSUS, repositorios locales), primero en un
+grupo piloto.</li>
+<li><strong>Gestión de la configuración</strong> de los equipos con
+<strong>Ansible</strong>, Puppet o directivas de grupo, y
+<strong>congelación</strong> de los equipos de aula.</li>
+<li><strong>Inventario</strong> de hardware y software y control de
+<strong>licencias</strong> (GLPI, OCS Inventory).</li>
+<li><strong>Gestión de dispositivos móviles</strong> (MDM) para tabletas
+y portátiles del alumnado.</li>
+<li>En los centros públicos valencianos, la distribución
+<strong>LliureX</strong> de la Conselleria incluye herramientas propias
+para gestionar las aulas y los servidores del centro.</li>
+</ul>
+<h3 id="34-copias-de-seguridad-y-recuperación">3.4. Copias de seguridad
+y recuperación</h3>
+<ul>
+<li><strong>Tipos</strong>: <strong>completa</strong>,
+<strong>incremental</strong> (cambios desde la última copia de cualquier
+tipo) y <strong>diferencial</strong> (cambios desde la última completa),
+e <strong>instantáneas</strong> (<em>snapshots</em>).</li>
+<li><strong>Regla 3-2-1</strong>: tres copias de los datos, en dos
+soportes distintos y una fuera del centro; hoy se añade una copia
+<strong>inmutable</strong> o desconectada frente al <em>ransomware</em>
+(3-2-1-1-0).</li>
+<li><strong>Política de copias</strong>: qué se copia, con qué
+<strong>frecuencia</strong>, cuánto tiempo se <strong>conserva</strong>
+y dónde, a partir del <strong>RPO</strong> (máxima pérdida de datos
+admisible) y del <strong>RTO</strong> (tiempo máximo de
+recuperación).</li>
+<li><strong>Pruebas de restauración</strong> periódicas: una copia que
+no se ha probado no es una copia.</li>
+<li>Herramientas: rsync, Bacula, BorgBackup, Restic, Veeam o Copias de
+seguridad de Windows Server.</li>
+<li><strong>Plan de continuidad</strong> y de <strong>recuperación ante
+desastres</strong>, con <strong>sistemas redundantes</strong> (RAID,
+clústeres, SAI) (tema 70).</li>
+</ul>
+<h3 id="35-seguridad-en-la-explotación">3.5. Seguridad en la
+explotación</h3>
+<ul>
+<li><strong>Actualizaciones</strong> y <strong>parches</strong> de
+seguridad al día.</li>
+<li><strong>Antivirus</strong> y protección de los puestos (EDR),
+<strong>cortafuegos</strong> de los equipos y del perímetro.</li>
+<li><strong>Registro</strong> y <strong>auditoría</strong> de los
+accesos y de los eventos, con la hora sincronizada por
+<strong>NTP</strong> y centralización en un servidor syslog o un
+SIEM.</li>
+<li><strong>Gestión de vulnerabilidades</strong> (escaneos autorizados
+con OpenVAS) y <strong>respuesta a incidentes</strong> de seguridad, con
+notificación al CSIRT competente y, si afectan a datos personales, a la
+autoridad de protección de datos en 72 horas.</li>
+<li>Cumplimiento del <strong>Esquema Nacional de Seguridad</strong> y
+del <strong>RGPD</strong> y la <strong>LOPDGDD</strong>, especialmente
+con los datos del alumnado menor de edad (tema 72).</li>
+</ul>
+<h2 id="4-facilidades-de-gestión">4. Facilidades de gestión</h2>
+<h3 id="41-el-modelo-de-gestión-de-red-fcaps">4.1. El modelo de gestión
+de red FCAPS</h3>
+<p>El modelo de gestión de red de la <strong>ISO</strong> (marco OSI,
+ISO/IEC 7498-4) y de la <strong>UIT-T</strong> (M.3400, TMN) define
+cinco áreas funcionales, conocidas como <strong>FCAPS</strong>:</p>
+<ul>
+<li><strong>Fallos</strong> (<em>Fault</em>): detectar, aislar,
+diagnosticar y corregir los fallos; alarmas y registros.</li>
+<li><strong>Configuración</strong> (<em>Configuration</em>): inventario,
+configuración de los equipos, cambios y versiones.</li>
+<li><strong>Contabilidad</strong> (<em>Accounting</em>): uso de los
+recursos por usuario o servicio, cuotas y costes.</li>
+<li><strong>Prestaciones</strong> (<em>Performance</em>): medir el
+rendimiento (utilización, latencia, errores), detectar cuellos de
+botella y planificar la capacidad (tema 73).</li>
+<li><strong>Seguridad</strong> (<em>Security</em>): control de acceso a
+los recursos y a la propia gestión, claves y registros de
+seguridad.</li>
+</ul>
+<p>Truco: «<strong>F</strong>altan <strong>C</strong>inco
+<strong>A</strong>ulas <strong>P</strong>or
+<strong>S</strong>ecurizar».</p>
+<h3 id="42-arquitectura-de-la-gestión-de-red">4.2. Arquitectura de la
+gestión de red</h3>
+<ul>
+<li><strong>Gestor</strong> o <strong>estación de gestión</strong>
+(NMS): consulta y configura los dispositivos y presenta la
+información.</li>
+<li><strong>Agentes</strong>: procesos en cada dispositivo gestionado
+(conmutadores, enrutadores, servidores, impresoras) que responden al
+gestor y envían avisos.</li>
+<li><strong>Base de información de gestión</strong>
+(<strong>MIB</strong>): estructura jerárquica de <strong>objetos
+gestionados</strong> identificados por un <strong>OID</strong> (por
+ejemplo, el contador de bytes de entrada de una interfaz), descrita con
+la <strong>SMI</strong>.</li>
+<li><strong>Protocolo de gestión</strong> entre gestor y agentes.</li>
+<li>Modos de gestión <strong>en banda</strong> (por la propia red de
+datos) o <strong>fuera de banda</strong> (red o VLAN de gestión dedicada
+o puerto de consola), <strong>centralizada</strong>,
+<strong>distribuida</strong> o <strong>jerárquica</strong>.</li>
+</ul>
+<h3 id="43-protocolos-de-gestión">4.3. Protocolos de gestión</h3>
+<ul>
+<li><strong>SNMP</strong> (<em>Simple Network Management Protocol</em>),
+sobre UDP en los puertos <strong>161</strong> (consultas) y
+<strong>162</strong> (avisos):
+<ul>
+<li>Operaciones <strong>Get</strong>, <strong>GetNext</strong>,
+<strong>GetBulk</strong> y <strong>Set</strong>, y notificaciones
+asíncronas <strong>Trap</strong> e <strong>Inform</strong>.</li>
+<li><strong>SNMPv1</strong> y <strong>v2c</strong>: autenticación débil
+mediante <strong>comunidades</strong> en texto claro.</li>
+<li><strong>SNMPv3</strong>: modelo de seguridad basado en usuarios con
+<strong>autenticación</strong> y <strong>cifrado</strong>; es la versión
+recomendada.</li>
+</ul></li>
+<li><strong>RMON</strong> (<em>Remote Monitoring</em>): sondas que
+recogen estadísticas del tráfico de un segmento.</li>
+<li><strong>Syslog</strong> (RFC 5424): envío centralizado de los
+mensajes de registro con niveles de gravedad del 0 (emergencia) al 7
+(depuración).</li>
+<li><strong>NetFlow</strong>, <strong>IPFIX</strong> y
+<strong>sFlow</strong>: exportan información de los
+<strong>flujos</strong> de tráfico (quién habla con quién, cuánto y con
+qué protocolo).</li>
+<li><strong>NETCONF</strong> con modelos <strong>YANG</strong>,
+<strong>RESTCONF</strong> y la <strong>telemetría</strong> en tiempo
+real (gNMI): gestión programable de la configuración en los equipos
+modernos.</li>
+<li><strong>Acceso remoto seguro</strong> para administrar:
+<strong>SSH</strong>, escritorio remoto (RDP con NLA) y consolas web con
+HTTPS; nunca Telnet.</li>
+<li>Otros: <strong>LLDP</strong> y CDP para descubrir los vecinos,
+<strong>ICMP</strong> para el diagnóstico y <strong>WMI</strong> o
+<strong>WinRM</strong> para gestionar equipos Windows.</li>
+</ul>
+<h2 id="5-herramientas-de-gestión">5. Herramientas de gestión</h2>
+<h3 id="51-monitorización-y-alertas">5.1. Monitorización y alertas</h3>
+<ul>
+<li>Plataformas de <strong>monitorización</strong>:
+<strong>Zabbix</strong>, <strong>Nagios</strong> y
+<strong>Icinga</strong>, <strong>PRTG</strong>,
+<strong>LibreNMS</strong> y <strong>Prometheus</strong> con
+<strong>Grafana</strong> para los paneles.</li>
+<li>Supervisan la <strong>disponibilidad</strong> de los equipos y
+servicios, el uso de <strong>CPU</strong>, <strong>memoria</strong>,
+<strong>disco</strong> y <strong>ancho de banda</strong>, la temperatura
+y el estado de los SAI.</li>
+<li><strong>Umbrales</strong> y <strong>alertas</strong> por correo o
+mensajería, con escalado.</li>
+<li><strong>Paneles</strong> y <strong>mapas</strong> de la red, e
+<strong>informes</strong> de disponibilidad y tendencias para planificar
+la capacidad.</li>
+</ul>
+<h3 id="52-análisis-del-tráfico-y-diagnóstico">5.2. Análisis del tráfico
+y diagnóstico</h3>
+<ul>
+<li><strong>Analizadores de protocolos</strong>:
+<strong>Wireshark</strong> y <strong>tcpdump</strong>, mediante
+<strong>puertos espejo</strong> (SPAN) o <em>taps</em> de red.</li>
+<li><strong>Herramientas de diagnóstico</strong>: ping, traceroute o
+tracert, <strong>mtr</strong>, nslookup y dig, arp, ip o ipconfig, ss o
+netstat, iperf3 y <strong>nmap</strong> (en la red propia y con
+autorización).</li>
+<li><strong>Analizadores de flujos</strong> (ntopng, recolectores
+NetFlow) y <strong>analizadores wifi</strong>.</li>
+<li><strong>Método de diagnóstico</strong> por capas del modelo OSI, de
+abajo arriba (cable, enlace, IP, servicio) o de arriba abajo, y por
+<strong>divide y vencerás</strong>.</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comprobación rápida de la disponibilidad de los servicios de la aplicación de notas</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> socket</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>servicios <span class="op">=</span> {<span class="st">&quot;web notas&quot;</span>: (<span class="st">&quot;10.10.20.10&quot;</span>, <span class="dv">443</span>), <span class="st">&quot;base de datos&quot;</span>: (<span class="st">&quot;10.10.20.11&quot;</span>, <span class="dv">5432</span>)}</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, (host, puerto) <span class="kw">in</span> servicios.items():</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> socket.socket() <span class="im">as</span> s:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        s.settimeout(<span class="dv">2</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        estado <span class="op">=</span> <span class="st">&quot;OK&quot;</span> <span class="cf">if</span> s.connect_ex((host, puerto)) <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">&quot;CAÍDO&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>estado<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<h3 id="53-inventario-documentación-y-automatización">5.3. Inventario,
+documentación y automatización</h3>
+<ul>
+<li><strong>Inventario</strong> y <strong>gestión de activos</strong>:
+<strong>GLPI</strong>, OCS Inventory, <strong>NetBox</strong> como
+fuente de verdad de la red.</li>
+<li><strong>Gestión de incidencias</strong>: GLPI, osTicket o la
+plataforma de soporte de la Conselleria.</li>
+<li><strong>Copias y control de versiones de las
+configuraciones</strong> de la electrónica (Oxidized, RANCID, Git).</li>
+<li><strong>Automatización</strong> con <strong>Ansible</strong>,
+<strong>PowerShell</strong> y <em>scripts</em> de <strong>Bash</strong>
+y <strong>Python</strong> (Netmiko, NAPALM), y gestión centralizada de
+la wifi con su controladora.</li>
+<li><strong>Documentación</strong> viva: esquemas de la red,
+procedimientos, wiki interna y <strong>base de conocimiento</strong> de
+incidencias resueltas.</li>
+</ul>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0226 Seguridad
+Informática y 0224 Sistemas Operativos en Red de SMR, y 0370
+Planificación y Administración de Redes y 0374 Administración de
+Sistemas Operativos de ASIR. Los llevo al aula con la situación de
+aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado administra la
+infraestructura que sostiene la aplicación: crea las cuentas y los
+grupos del profesorado y del alumnado en un dominio Samba, comparte
+carpetas con los permisos adecuados, configura SNMPv3 en los
+conmutadores y monitoriza con Zabbix y Grafana los servidores de la
+aplicación con sus alertas, analiza con Wireshark el tráfico de una
+consulta, programa copias de seguridad con la regla 3-2-1 y practica una
+restauración, y registra en GLPI las incidencias que se provocan en
+clase. La evaluación es continua y formativa, con rúbrica,
+autoevaluación y coevaluación a partir de los resultados de aprendizaje
+y criterios de evaluación del módulo, y la inclusión se atiende con los
+principios del Diseño Universal para el Aprendizaje (DUA) y las medidas
+del Decreto 104/2018 y la Orden 20/2019: guías paso a paso, máquinas
+virtuales preparadas y ampliación con la automatización de altas
+mediante Ansible o Python.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, la explotación mantiene en marcha los servicios de
+la red con procedimientos y marcos como ITIL e ISO/IEC 20000; la
+administración gestiona los usuarios y el directorio, los recursos
+compartidos y sus permisos, el despliegue y la actualización de los
+equipos, las copias de seguridad y la seguridad diaria; las facilidades
+de gestión se organizan con el modelo FCAPS y la arquitectura de
+gestores, agentes y MIB, con protocolos como SNMPv3, syslog, NetFlow o
+NETCONF; y todo se apoya en herramientas de monitorización, análisis del
+tráfico, inventario y automatización. Este tema no puede entenderse de
+forma aislada: continúa el diseño y la instalación de la red del tema
+70, se apoya en las redes locales y el software de sistemas en red
+(temas 67 y 68), en la seguridad del tema 72 y en la evaluación de
+prestaciones del tema 73, y es lo que garantiza que la nota de la alumna
+esté disponible cada día y a salvo cada noche. Para nuestro alumnado de
+Formación Profesional, dominar estos contenidos es una competencia clave
+para su empleabilidad en un sector en constante evolución, como se
+trabaja en Sistemas Operativos en Red y Seguridad Informática de SMR y
+en Planificación y Administración de Redes de ASIR, porque la
+administración de sistemas y el soporte técnico son de los puestos con
+más ofertas de empleo para estas titulaciones. Como reflexión personal,
+cuando el alumnado vive en clase una caída provocada y la resuelve con
+su monitorización y sus copias aprende que el buen trabajo de
+administración casi nunca se ve, porque consiste en que nada falle.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Limoncelli, T. A.; Hogan, C. J.; Chalup, S. R. <em>The Practice of
+System and Network Administration</em>. Addison-Wesley.</li>
+<li>Stallings, W. <em>SNMP, SNMPv2, SNMPv3 and RMON 1 and 2</em>.
+Addison-Wesley.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>AXELOS, <em>ITIL 4 Foundation</em>; ISO/IEC 20000-1 e ISO/IEC
+27001.</li>
+<li>ISO/IEC 7498-4 y UIT-T M.3400 (FCAPS); RFC 3411 a 3418 (SNMPv3), RFC
+5424 (syslog), RFC 7011 (IPFIX), RFC 6241 (NETCONF).</li>
+<li>Documentación de Zabbix, Samba y Wireshark; Portal de LliureX
+(Conselleria de Educación).</li>
+<li>Real Decreto 311/2022, Esquema Nacional de Seguridad; Reglamento
+(UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR) y RD 405/2023; currículos de
+la Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; la vida del sistema es su
+explotación · E: la profesora inicia sesión, el conmutador no se satura,
+una alerta avisa si el servidor cae, la copia de la noche incluye el 8 ·
+S: E-A-G-H.</li>
+<li><strong>Explotación</strong>: operación, atención, incidencias,
+mantenimiento, capacidad, copias, seguridad, documentación · ITIL 4 (34
+prácticas: incidentes, problemas y causa raíz, cambios, configuración y
+CMDB, peticiones, SLA) · ISO/IEC 20000-1, 27001 · coordinación TIC e
+ITACA · procedimientos, cron, ventanas de mantenimiento, prioridad =
+impacto × urgencia, escalado, informes.</li>
+<li><strong>Administración</strong>: mínimo privilegio, LDAP, Active
+Directory, Samba, Kerberos, unidades organizativas y GPO, contraseñas y
+MFA, ciclo de vida de las cuentas · SMB y NFS, permisos de recurso y de
+ficheros (el más restrictivo), impresión · clonación, PXE,
+actualizaciones con piloto, Ansible, GLPI, MDM, LliureX · copias
+completa, incremental, diferencial; 3-2-1(-1-0); RPO y RTO; probar
+restauraciones · parches, EDR, logs con NTP, SIEM, ENS y RGPD (72
+h).</li>
+<li><strong>Gestión</strong>: FCAPS: fallos, configuración,
+contabilidad, prestaciones, seguridad («Faltan Cinco Aulas Por
+Securizar») · gestor, agentes, MIB, OID, SMI; en banda y fuera de banda
+· SNMP UDP 161/162, Get, GetNext, GetBulk, Set, Trap, Inform; v1/v2c
+comunidades, v3 autenticación y cifrado · RMON, syslog 0–7,
+NetFlow/IPFIX/sFlow, NETCONF/YANG, RESTCONF, telemetría · SSH, RDP,
+nunca Telnet · LLDP, ICMP, WinRM.</li>
+<li><strong>Herramientas</strong>: Zabbix, Nagios, Icinga, PRTG,
+LibreNMS, Prometheus + Grafana; umbrales y alertas · Wireshark, tcpdump,
+SPAN; ping, traceroute, mtr, dig, ss, iperf3, nmap; diagnóstico por
+capas · GLPI, NetBox, osTicket, Oxidized y Git, Ansible, PowerShell,
+Python, wiki y base de conocimiento.</li>
+<li><strong>Aplicación en el aula</strong>: 0224, 0226, 0370, 0374 ·
+dominio Samba, carpetas y permisos, SNMPv3 + Zabbix/Grafana, Wireshark,
+copias 3-2-1 y restauración, incidencias en GLPI · rúbrica,
+autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: explotación, administración, FCAPS y
+protocolos, herramientas · I: 70 → 67/68 → 72 → 73 · N: administración y
+soporte, muchas ofertas + reflexión: el buen trabajo no se ve porque
+nada falla.</li>
+</ol>
+</body></html>

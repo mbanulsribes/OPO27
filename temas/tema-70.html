@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 70 · Diseño de sistemas en red local. Parámetros de diseño. Instalación y configuración de sistemas en red local</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-70.pdf">Descargar PDF</a></nav><h1
+id="tema-70-diseño-de-sistemas-en-red-local-parámetros-de-diseño-instalación-y-configuración-de-sistemas-en-red-local">Tema
+70. Diseño de sistemas en red local. Parámetros de diseño. Instalación y
+configuración de sistemas en red local</h1>
+<p><strong>Parada 6 · Pasillos y cableado</strong> · Sigla del índice:
+<strong>D-P-I-C</strong> («Diseño Pasillos, Instalo y Configuro»):
+Diseño, Parámetros, Instalación, Configuración.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. El diseño de sistemas en red local
+<ul>
+<li>2.1. Metodología de diseño</li>
+<li>2.2. Análisis de requisitos</li>
+<li>2.3. Diseño jerárquico y modular</li>
+</ul></li>
+<li>3. Parámetros de diseño
+<ul>
+<li>3.1. Rendimiento y capacidad</li>
+<li>3.2. Disponibilidad y redundancia</li>
+<li>3.3. Escalabilidad y segmentación</li>
+<li>3.4. Seguridad</li>
+<li>3.5. Coste, gestión y normativa</li>
+</ul></li>
+<li>4. Diseño lógico de la red
+<ul>
+<li>4.1. Direccionamiento IP y subredes</li>
+<li>4.2. Redes virtuales (VLAN)</li>
+<li>4.3. Servicios de red</li>
+</ul></li>
+<li>5. Diseño físico e instalación
+<ul>
+<li>5.1. Cableado estructurado</li>
+<li>5.2. Electrónica de red</li>
+<li>5.3. Red inalámbrica</li>
+<li>5.4. Instalación y certificación</li>
+</ul></li>
+<li>6. Configuración de sistemas en red local
+<ul>
+<li>6.1. Configuración de la electrónica de red</li>
+<li>6.2. Configuración de los equipos y servicios</li>
+<li>6.3. Pruebas y documentación</li>
+</ul></li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo.
+Ninguno de esos datos llega a su destino sin una red local bien
+diseñada: si la red se queda corta, se cae o no separa bien el tráfico,
+el resto del sistema deja de servir. Diseñar una red es decidir, antes
+de tirar un solo cable, qué necesidades debe cubrir, qué parámetros debe
+cumplir y cómo se va a instalar, configurar y documentar.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Por los pasillos y el cableado, la nota sale del portátil de la
+profesora por la wifi de la sala de profesorado, pasa a la VLAN de
+gestión, cruza el conmutador de distribución y llega al servidor de la
+aplicación, separada del tráfico de las aulas y del de la wifi de
+invitados.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: la
+metodología de diseño de redes locales; los parámetros de diseño; el
+diseño lógico; el diseño físico y la instalación; la configuración; y,
+por último, su aplicación en el aula.</p>
+<h2 id="2-el-diseño-de-sistemas-en-red-local">2. El diseño de sistemas
+en red local</h2>
+<h3 id="21-metodología-de-diseño">2.1. Metodología de diseño</h3>
+<p>El diseño sigue un enfoque <strong>descendente</strong>
+(<em>top-down</em>, Oppenheimer): primero los <strong>objetivos</strong>
+de la organización y las aplicaciones, después la red lógica y por
+último la física. El ciclo de vida de la red de Cisco,
+<strong>PPDIOO</strong>, distingue las fases de
+<strong>preparar</strong>, <strong>planificar</strong>,
+<strong>diseñar</strong>, <strong>implementar</strong>,
+<strong>operar</strong> y <strong>optimizar</strong>. Fases
+prácticas:</p>
+<ol type="1">
+<li>Análisis de <strong>requisitos</strong> y de la red existente.</li>
+<li><strong>Diseño lógico</strong>: topología, direccionamiento, VLAN,
+protocolos y seguridad.</li>
+<li><strong>Diseño físico</strong>: cableado, ubicación de los armarios,
+electrónica y wifi.</li>
+<li><strong>Instalación</strong> y <strong>configuración</strong>.</li>
+<li><strong>Pruebas</strong>, <strong>documentación</strong> y puesta en
+marcha.</li>
+<li><strong>Explotación</strong> y mejora continua (tema 71).</li>
+</ol>
+<h3 id="22-análisis-de-requisitos">2.2. Análisis de requisitos</h3>
+<ul>
+<li><strong>Requisitos de negocio</strong>: objetivos, presupuesto,
+plazos y crecimiento previsto.</li>
+<li><strong>Requisitos técnicos</strong>: número de
+<strong>usuarios</strong> y de <strong>puestos</strong>,
+<strong>aplicaciones</strong> y su tráfico (gestión académica, aulas de
+informática, videoconferencias, acceso a internet),
+<strong>ubicaciones</strong> y <strong>distancias</strong>,
+disponibilidad, seguridad y movilidad.</li>
+<li><strong>Inventario</strong> de la red existente: planos del
+edificio, cableado, equipos, servicios.</li>
+<li><strong>Caracterización del tráfico</strong>: flujos entre clientes
+y servidores, picos (el inicio de las clases, las evaluaciones) y
+tráfico sensible al retardo (voz y vídeo).</li>
+<li><strong>Restricciones</strong>: arquitectura del edificio, normativa
+y políticas de la organización (en los centros públicos valencianos, la
+red y los servicios de la Conselleria).</li>
+</ul>
+<h3 id="23-diseño-jerárquico-y-modular">2.3. Diseño jerárquico y
+modular</h3>
+<p>El <strong>modelo jerárquico de tres capas</strong> divide la red
+en:</p>
+<ul>
+<li><strong>Acceso</strong>: conecta los equipos finales; conmutadores
+con muchos puertos, <strong>PoE</strong> para puntos de acceso y
+teléfonos IP, VLAN y seguridad de puertos.</li>
+<li><strong>Distribución</strong>: agrega el acceso, aplica
+<strong>políticas</strong>, <strong>enruta entre VLAN</strong> y filtra;
+aporta redundancia.</li>
+<li><strong>Núcleo</strong>: conmutación rápida y fiable entre las
+distribuciones; sin filtrados que lo ralenticen.</li>
+</ul>
+<p>En redes pequeñas o medianas como las de un instituto, el núcleo y la
+distribución se fusionan en un <strong>núcleo contraído</strong>
+(<em>collapsed core</em>). Los <strong>centros de datos</strong> usan la
+topología <strong>hoja-columna</strong> (<em>leaf-spine</em>). El diseño
+<strong>modular</strong> separa bloques: campus, centro de datos o sala
+de servidores, borde de internet, wifi y gestión.</p>
+<h2 id="3-parámetros-de-diseño">3. Parámetros de diseño</h2>
+<h3 id="31-rendimiento-y-capacidad">3.1. Rendimiento y capacidad</h3>
+<ul>
+<li><strong>Ancho de banda</strong> necesario por puesto y por enlace, y
+<strong>sobresuscripción</strong> aceptable entre capas (por ejemplo,
+20:1 en el acceso y 4:1 en la distribución).</li>
+<li><strong>Latencia</strong> (retardo), <strong>jitter</strong>
+(variación del retardo) y <strong>pérdida de paquetes</strong>, críticos
+para voz y vídeo.</li>
+<li><strong>Caudal</strong> (<em>throughput</em>) real frente al
+nominal.</li>
+<li><strong>Calidad de servicio</strong> (QoS): clasificar y priorizar
+el tráfico (DSCP, 802.1p).</li>
+<li>Tamaño de los <strong>dominios de difusión</strong> y de
+<strong>colisión</strong>.</li>
+</ul>
+<h3 id="32-disponibilidad-y-redundancia">3.2. Disponibilidad y
+redundancia</h3>
+<ul>
+<li><strong>Disponibilidad</strong> como porcentaje de tiempo en
+servicio (99,9 % son unas 8,8 horas de caída al año).</li>
+<li><strong>Redundancia</strong> de enlaces, de equipos y de
+alimentación, evitando <strong>puntos únicos de fallo</strong>.</li>
+<li><strong>Protocolos de árbol de expansión</strong> (STP, RSTP, MSTP)
+para evitar bucles en las redes redundantes.</li>
+<li><strong>Agregación de enlaces</strong> (LACP, 802.3ad).</li>
+<li><strong>Redundancia de la puerta de enlace</strong> (VRRP,
+HSRP).</li>
+<li><strong>Sistemas de alimentación ininterrumpida</strong> (SAI) y
+doble fuente en los equipos críticos.</li>
+</ul>
+<h3 id="33-escalabilidad-y-segmentación">3.3. Escalabilidad y
+segmentación</h3>
+<ul>
+<li>La red debe poder <strong>crecer</strong> sin rediseñarse: reserva
+de puertos (un 20-30 %), de direcciones y de espacio en los
+armarios.</li>
+<li><strong>Segmentación</strong> en <strong>VLAN</strong> y
+<strong>subredes</strong> para limitar la difusión, mejorar el
+rendimiento y aplicar políticas: profesorado, alumnado por aulas,
+administración, servidores, wifi, invitados, telefonía, videovigilancia
+y gestión.</li>
+<li><strong>Direccionamiento jerárquico</strong> que permita
+<strong>resumir rutas</strong>.</li>
+</ul>
+<h3 id="34-seguridad">3.4. Seguridad</h3>
+<ul>
+<li><strong>Seguridad por capas</strong> (defensa en profundidad) y
+<strong>segmentación</strong> con cortafuegos entre zonas.</li>
+<li><strong>Zona desmilitarizada</strong> (DMZ) para los servicios
+publicados.</li>
+<li><strong>Control de acceso a la red</strong>: <strong>802.1X</strong>
+con RADIUS, seguridad de puertos y filtrado de direcciones MAC.</li>
+<li>Wifi con <strong>WPA3</strong>, separación de la red de invitados y
+portal cautivo.</li>
+<li>Seguridad física de los armarios y de la electrónica.</li>
+<li>Cumplimiento del <strong>Esquema Nacional de Seguridad</strong> y
+protección de los datos personales del alumnado (RGPD y LOPDGDD) (tema
+72).</li>
+</ul>
+<h3 id="35-coste-gestión-y-normativa">3.5. Coste, gestión y
+normativa</h3>
+<ul>
+<li><strong>Coste total de propiedad</strong>: compra, instalación,
+mantenimiento, energía y formación.</li>
+<li><strong>Gestionabilidad</strong>: equipos gestionables con SNMP, red
+de gestión separada y documentación (tema 71).</li>
+<li><strong>Normativa</strong>: normas de cableado <strong>ISO/IEC
+11801</strong>, <strong>EN 50173</strong> y
+<strong>ANSI/TIA-568</strong>, de administración
+<strong>TIA-606</strong> y de instalación <strong>EN 50174</strong>; en
+España, el <strong>Reglamento Electrotécnico para Baja Tensión</strong>
+y la normativa de prevención de riesgos laborales; y la
+<strong>eficiencia energética</strong> de los equipos.</li>
+</ul>
+<h2 id="4-diseño-lógico-de-la-red">4. Diseño lógico de la red</h2>
+<h3 id="41-direccionamiento-ip-y-subredes">4.1. Direccionamiento IP y
+subredes</h3>
+<ul>
+<li>Uso de <strong>direcciones privadas</strong> (RFC 1918: 10.0.0.0/8,
+172.16.0.0/12 y 192.168.0.0/16) con <strong>NAT</strong> en la salida a
+internet.</li>
+<li><strong>Subnetting</strong> con máscaras de longitud variable
+(<strong>VLSM</strong>): por ejemplo, con 10.10.0.0/16, la VLAN del
+profesorado 10.10.10.0/24 (254 equipos) y la de gestión 10.10.99.0/27
+(30 equipos). El número de direcciones útiles de una subred con h bits
+de equipo es <strong>2^h − 2</strong>.</li>
+<li><strong>Plan de direccionamiento</strong> documentado: direcciones
+fijas para servidores, impresoras y electrónica, y dinámicas por
+<strong>DHCP</strong> para el resto.</li>
+<li><strong>IPv6</strong>: direcciones globales y locales únicas,
+autoconfiguración (SLAAC) o DHCPv6, y planificación de la <strong>doble
+pila</strong>.</li>
+</ul>
+<h3 id="42-redes-virtuales-vlan">4.2. Redes virtuales (VLAN)</h3>
+<ul>
+<li>Una <strong>VLAN</strong> (IEEE <strong>802.1Q</strong>) es un
+dominio de difusión lógico independiente de la ubicación física.</li>
+<li><strong>Puertos de acceso</strong> (una VLAN, tráfico sin etiquetar)
+y <strong>troncales</strong> (varias VLAN etiquetadas).</li>
+<li><strong>Enrutamiento entre VLAN</strong> en un conmutador de capa 3
+(interfaces virtuales SVI) o en un enrutador con subinterfaces
+(<em>router-on-a-stick</em>), con listas de control de acceso entre
+ellas.</li>
+<li>Buenas prácticas: no usar la VLAN 1 para datos, VLAN de gestión
+dedicada y VLAN nativa cambiada.</li>
+</ul>
+<h3 id="43-servicios-de-red">4.3. Servicios de red</h3>
+<ul>
+<li><strong>DHCP</strong> con reservas y <strong>retransmisión</strong>
+(<em>relay</em>) entre subredes.</li>
+<li><strong>DNS</strong> interno y reenviadores.</li>
+<li><strong>Directorio</strong> y autenticación centralizada (LDAP,
+Active Directory, Samba) (tema 68).</li>
+<li><strong>Enrutamiento</strong>: rutas estáticas o protocolos
+dinámicos (<strong>OSPF</strong>) y ruta por defecto hacia el
+cortafuegos.</li>
+<li><strong>Cortafuegos</strong> perimetral, <strong>proxy</strong> y
+filtrado de contenidos, y <strong>VPN</strong> para el acceso remoto
+(tema 69).</li>
+<li><strong>NTP</strong> para sincronizar la hora, servidores de
+ficheros e impresión y monitorización (tema 71).</li>
+</ul>
+<h2 id="5-diseño-físico-e-instalación">5. Diseño físico e
+instalación</h2>
+<h3 id="51-cableado-estructurado">5.1. Cableado estructurado</h3>
+<p>El <strong>sistema de cableado estructurado</strong> (ISO/IEC 11801,
+EN 50173, TIA-568) es una infraestructura genérica, independiente de las
+aplicaciones, organizada en subsistemas:</p>
+<ul>
+<li><strong>Campus</strong> o troncal entre edificios: normalmente
+<strong>fibra óptica</strong>.</li>
+<li><strong>Vertical</strong> o troncal del edificio: entre el
+<strong>distribuidor del edificio</strong> (armario principal) y los
+<strong>distribuidores de planta</strong>, con fibra o cobre.</li>
+<li><strong>Horizontal</strong>: del distribuidor de planta a cada
+<strong>toma de usuario</strong>, con <strong>cobre de par
+trenzado</strong> y un máximo de <strong>90 m</strong> de enlace
+permanente más 10 m de latiguillos (100 m de canal).</li>
+<li><strong>Áreas de trabajo</strong>, con las tomas RJ45, y
+<strong>salas de equipos</strong> y de <strong>entrada de
+servicios</strong>.</li>
+</ul>
+<p>Medios: par trenzado <strong>categoría 6</strong> o
+<strong>6A</strong> (10 Gb/s hasta 100 m), con apantallamiento U/UTP,
+F/UTP o S/FTP según las interferencias; <strong>fibra multimodo</strong>
+(OM3, OM4, hasta unos cientos de metros a 10 Gb/s) y
+<strong>monomodo</strong> (OS2, kilómetros). Elementos:
+<strong>armarios</strong> (<em>racks</em>) de 19 pulgadas,
+<strong>paneles de parcheo</strong>, latiguillos, canaletas y bandejas,
+con la norma de colores <strong>T568A</strong> o <strong>T568B</strong>
+y el <strong>etiquetado</strong> según TIA-606.</p>
+<h3 id="52-electrónica-de-red">5.2. Electrónica de red</h3>
+<ul>
+<li><strong>Conmutadores</strong> (<em>switches</em>) de acceso,
+distribución y núcleo: número y velocidad de puertos (1, 2,5 y 10 Gb/s),
+puertos de enlace ascendente SFP+, <strong>PoE</strong> y su presupuesto
+de potencia (802.3af, at y bt), gestión, apilamiento y capa 2 o 3.</li>
+<li><strong>Enrutadores</strong> y <strong>cortafuegos</strong> de nueva
+generación en el borde.</li>
+<li><strong>Puntos de acceso</strong> inalámbricos y
+<strong>controladora</strong> wifi.</li>
+<li><strong>Servidores</strong>, sistemas de almacenamiento y
+<strong>SAI</strong>.</li>
+<li>Dimensionado de los armarios: unidades de rack, ventilación,
+alimentación y espacio para crecer.</li>
+</ul>
+<h3 id="53-red-inalámbrica">5.3. Red inalámbrica</h3>
+<ul>
+<li>Estándares <strong>IEEE 802.11</strong>: <strong>Wi-Fi 5</strong>
+(802.11ac, 5 GHz), <strong>Wi-Fi 6</strong> y <strong>6E</strong>
+(802.11ax, 2,4, 5 y 6 GHz) y <strong>Wi-Fi 7</strong> (802.11be).</li>
+<li><strong>Estudio de cobertura</strong> (<em>site survey</em>) previo
+y posterior, teniendo en cuenta paredes y materiales; diseño por
+<strong>capacidad</strong> (número de dispositivos por aula, unos 30 o
+más) y no solo por cobertura.</li>
+<li><strong>Planificación de canales</strong> sin solapamiento (1, 6 y
+11 en 2,4 GHz) y ajuste de potencia.</li>
+<li>Varios <strong>SSID</strong> asociados a VLAN (profesorado,
+alumnado, invitados) y seguridad con <strong>WPA3-Enterprise</strong> y
+802.1X; <strong>itinerancia</strong> entre puntos de acceso.</li>
+</ul>
+<h3 id="54-instalación-y-certificación">5.4. Instalación y
+certificación</h3>
+<ol type="1">
+<li><strong>Replanteo</strong> sobre los planos y ubicación de armarios
+y tomas.</li>
+<li>Tendido del cableado respetando los <strong>radios de
+curvatura</strong>, la separación de las líneas eléctricas y la longitud
+máxima.</li>
+<li><strong>Conectorizado</strong> y montaje en los paneles de
+parcheo.</li>
+<li><strong>Etiquetado</strong> de tomas, cables, paneles y
+puertos.</li>
+<li><strong>Certificación</strong> del cableado con un certificador:
+mapa de cableado, longitud, <strong>atenuación</strong> o pérdida de
+inserción, <strong>diafonía</strong> (NEXT, PS-NEXT), pérdida de retorno
+y retardo; en fibra, la atenuación con un medidor de potencia o un
+reflectómetro (OTDR).</li>
+<li>Instalación de la electrónica y de los SAI, con la <strong>toma de
+tierra</strong> adecuada.</li>
+</ol>
+<h2 id="6-configuración-de-sistemas-en-red-local">6. Configuración de
+sistemas en red local</h2>
+<h3 id="61-configuración-de-la-electrónica-de-red">6.1. Configuración de
+la electrónica de red</h3>
+<ul>
+<li>Configuración básica: nombre, contraseñas seguras, acceso de gestión
+solo por <strong>SSH</strong> desde la VLAN de gestión, banner y copia
+de la configuración.</li>
+<li><strong>VLAN</strong>, puertos de acceso y troncales,
+<strong>STP</strong> con el puente raíz elegido, <strong>agregación de
+enlaces</strong> y <strong>PoE</strong>.</li>
+<li><strong>Seguridad de puertos</strong>, 802.1X, <em>DHCP
+snooping</em> y protección frente a suplantaciones ARP.</li>
+<li><strong>Enrutamiento entre VLAN</strong>, rutas y listas de control
+de acceso.</li>
+<li><strong>QoS</strong> para voz y vídeo, <strong>SNMPv3</strong>,
+<strong>syslog</strong> y <strong>NTP</strong>.</li>
+</ul>
+<pre class="text"><code>! Conmutador de acceso de la sala de profesorado (sintaxis tipo Cisco IOS)
+vlan 10
+ name PROFESORADO
+interface range GigabitEthernet1/0/1-24
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+interface GigabitEthernet1/0/48
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99</code></pre>
+<h3 id="62-configuración-de-los-equipos-y-servicios">6.2. Configuración
+de los equipos y servicios</h3>
+<ul>
+<li><strong>Equipos finales</strong>: dirección por DHCP o estática,
+puerta de enlace, DNS y pertenencia al dominio (Windows y GNU/Linux con
+NetworkManager o netplan).</li>
+<li><strong>Servidores</strong>: DHCP, DNS, directorio, ficheros e
+impresión, con direcciones fijas.</li>
+<li><strong>Cortafuegos</strong>: zonas, NAT, reglas mínimas y VPN.</li>
+<li><strong>Wifi</strong>: SSID, VLAN, autenticación y canales en la
+controladora.</li>
+<li><strong>Automatización</strong> de la configuración con plantillas,
+<strong>Ansible</strong> o <em>scripts</em> en <strong>Python</strong>
+(Netmiko, NAPALM) para evitar errores y repetir configuraciones, y
+<strong>redes definidas por software</strong> (SDN).</li>
+</ul>
+<h3 id="63-pruebas-y-documentación">6.3. Pruebas y documentación</h3>
+<ul>
+<li><strong>Pruebas</strong> de conectividad (ping, traceroute), de
+resolución de nombres (nslookup, dig), de rendimiento
+(<strong>iperf3</strong>), de cobertura wifi y de seguridad (escaneo con
+nmap autorizado), y de <strong>conmutación por error</strong>
+desconectando enlaces redundantes.</li>
+<li><strong>Documentación</strong>: <strong>planos</strong> con las
+tomas y los armarios, <strong>esquemas</strong> lógico y físico de la
+red, <strong>plan de direccionamiento</strong> y de VLAN,
+<strong>inventario</strong> de equipos con su número de serie y
+firmware, <strong>copias de las configuraciones</strong>, informes de
+<strong>certificación</strong> del cableado, contraseñas en un gestor
+seguro y <strong>procedimientos</strong> de operación. Herramientas:
+draw.io, NetBox (fuente de verdad de la red) y control de versiones de
+las configuraciones.</li>
+</ul>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0225 Redes Locales de SMR
+y 0370 Planificación y Administración de Redes de ASIR. Los llevo al
+aula con la situación de aprendizaje que recorre todo el temario, «El
+instituto necesita una aplicación de notas», en la que el alumnado
+diseña la red del instituto que dará servicio a la aplicación: analiza
+los requisitos de cada zona, elabora el plan de direccionamiento con
+VLSM y las VLAN del profesorado, las aulas, la wifi y los servidores,
+dibuja el esquema lógico y físico con el cableado estructurado, monta y
+certifica un pequeño tramo de cableado en el taller, y configura los
+conmutadores y el enrutamiento entre VLAN en Packet Tracer y en equipos
+reales, documentándolo todo. La evaluación es continua y formativa, con
+rúbrica, autoevaluación y coevaluación a partir de los resultados de
+aprendizaje y criterios de evaluación del módulo, y la inclusión se
+atiende con los principios del Diseño Universal para el Aprendizaje
+(DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019: plantillas
+del plan de direccionamiento, calculadoras de subredes y ampliación con
+la redundancia y la automatización con Ansible.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, diseñar una red local exige seguir una metodología
+descendente que parte de los requisitos y aplica el modelo jerárquico;
+cumplir unos parámetros de rendimiento, disponibilidad, escalabilidad,
+seguridad, coste y normativa; elaborar el diseño lógico con el
+direccionamiento, las VLAN y los servicios; realizar el diseño físico
+con el cableado estructurado, la electrónica y la wifi; e instalar,
+certificar, configurar, probar y documentar el resultado. Este tema no
+puede entenderse de forma aislada: aplica los fundamentos de las redes y
+de la arquitectura por niveles (temas 61 a 66), las redes de área local
+(tema 67), el software de sistemas en red (tema 68) y la interconexión
+(tema 69), se protege con la seguridad del tema 72 y continúa con la
+explotación y administración del tema 71, porque es el camino físico y
+lógico por el que viaja la nota de la alumna. Para nuestro alumnado de
+Formación Profesional, dominar estos contenidos es una competencia clave
+para su empleabilidad en un sector en constante evolución, como se
+trabaja en Redes Locales de SMR y en Planificación y Administración de
+Redes de ASIR, porque instalar y configurar redes es una de las salidas
+más directas de estos ciclos. Como reflexión personal, cuando el
+alumnado diseña la red de su propio instituto descubre que una red bien
+documentada es un regalo para quien tenga que mantenerla después, aunque
+nunca llegue a conocerlo.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Oppenheimer, P. <em>Top-Down Network Design</em>. Cisco Press.</li>
+<li>Tanenbaum, A. S.; Feamster, N.; Wetherall, D. J. <em>Redes de
+computadoras</em>. Pearson.</li>
+<li>Kurose, J. F.; Ross, K. W. <em>Redes de computadoras: un enfoque
+descendente</em>. Pearson.</li>
+<li>Cisco Networking Academy, <em>CCNA: Enterprise Networking</em>
+(netacad.com).</li>
+<li>ISO/IEC 11801, EN 50173, EN 50174, ANSI/TIA-568 y TIA-606 (cableado
+estructurado); IEEE 802.1Q, 802.3 y 802.11; RFC 1918.</li>
+<li>Real Decreto 842/2002, Reglamento Electrotécnico para Baja Tensión;
+Real Decreto 311/2022, Esquema Nacional de Seguridad.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1691/2007 (SMR), RD 1629/2009 (ASIR) y RD 405/2023; currículos de
+la Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; sin red no llega nada;
+decidir antes de tirar un cable · E: la nota sale por la wifi del
+profesorado, VLAN de gestión, distribución y servidor, separada de aulas
+e invitados · S: D-P-I-C.</li>
+<li><strong>Diseño</strong>: descendente (Oppenheimer), PPDIOO ·
+requisitos, lógico, físico, instalación, pruebas, explotación ·
+requisitos de negocio y técnicos, inventario, tráfico, restricciones ·
+jerárquico: acceso (PoE, VLAN), distribución (políticas, inter-VLAN),
+núcleo; núcleo contraído; leaf-spine; modular.</li>
+<li><strong>Parámetros</strong>: ancho de banda, sobresuscripción,
+latencia, jitter, pérdida, QoS · disponibilidad (99,9 % ≈ 8,8 h),
+redundancia, STP/RSTP, LACP, VRRP, SAI · escalabilidad (20-30 % de
+reserva), segmentación en VLAN · seguridad: capas, DMZ, 802.1X, WPA3,
+ENS, RGPD · coste, gestión, ISO/IEC 11801, EN 50173, TIA-568, REBT.</li>
+<li><strong>Lógico</strong>: RFC 1918 + NAT, VLSM, 2^h − 2, plan de
+direcciones, DHCP, IPv6 y doble pila · VLAN 802.1Q, acceso y troncal,
+inter-VLAN (SVI, router-on-a-stick), no VLAN 1 · DHCP relay, DNS,
+directorio, OSPF, cortafuegos, proxy, VPN, NTP.</li>
+<li><strong>Físico</strong>: campus, vertical, horizontal (90 + 10 m),
+áreas de trabajo, salas · Cat 6/6A, U/UTP, F/UTP, S/FTP, fibra OM3/OM4 y
+OS2, racks, paneles, T568A/B, TIA-606 · conmutadores (puertos, SFP+, PoE
+af/at/bt, capa 3), cortafuegos, AP y controladora · Wi-Fi 5, 6, 6E, 7,
+site survey, capacidad, canales 1-6-11, SSID por VLAN · replanteo,
+tendido, etiquetado, certificación (atenuación, NEXT, OTDR),
+tierra.</li>
+<li><strong>Configuración</strong>: SSH, VLAN, troncales, STP raíz,
+LACP, PoE, seguridad de puertos, DHCP snooping, ACL, QoS, SNMPv3,
+syslog, NTP · equipos, servidores, cortafuegos, wifi · Ansible, Python
+(Netmiko), SDN · ping, traceroute, dig, iperf3, failover · planos,
+esquemas, plan IP, inventario, configuraciones, certificación,
+NetBox.</li>
+<li><strong>Aplicación en el aula</strong>: 0225 y 0370 · red del
+instituto para la aplicación de notas: VLSM y VLAN, esquemas, certificar
+un tramo, Packet Tracer y equipos reales · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: metodología, parámetros, lógico, físico,
+configuración · I: 61–66 → 67 → 68/69 → 72 → 71 · N: instalar redes,
+salida directa de SMR y ASIR + reflexión: documentar es un regalo para
+quien mantiene.</li>
+</ol>
+</body></html>

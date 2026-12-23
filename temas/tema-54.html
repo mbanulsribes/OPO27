@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 54 · Diseño de interfaces de usuario. Criterios de diseño. Descripción de interfaces. Documentación. Herramientas para la construcción de interfaces</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-54.pdf">Descargar PDF</a></nav><h1
+id="tema-54-diseño-de-interfaces-de-usuario-criterios-de-diseño-descripción-de-interfaces-documentación-herramientas-para-la-construcción-de-interfaces">Tema
+54. Diseño de interfaces de usuario. Criterios de diseño. Descripción de
+interfaces. Documentación. Herramientas para la construcción de
+interfaces</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>I-C-D-D-H</strong> («Interfaces Claras Dan Datos Humanos»):
+Interfaces, Criterios, Descripción, Documentación, Herramientas.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Interfaces de usuario
+<ul>
+<li>2.1. Concepto e interacción persona-ordenador</li>
+<li>2.2. Tipos de interfaces</li>
+<li>2.3. El proceso de diseño centrado en el usuario</li>
+</ul></li>
+<li>3. Criterios de diseño
+<ul>
+<li>3.1. Principios de usabilidad</li>
+<li>3.2. Accesibilidad</li>
+<li>3.3. Diseño visual y de la información</li>
+<li>3.4. Diseño adaptable y multiplataforma</li>
+</ul></li>
+<li>4. Descripción de interfaces
+<ul>
+<li>4.1. Bocetos, wireframes, maquetas y prototipos</li>
+<li>4.2. Diagramas de navegación y de estados</li>
+<li>4.3. Sistemas de diseño y guías de estilo</li>
+</ul></li>
+<li>5. Documentación
+<ul>
+<li>5.1. Documentación del diseño</li>
+<li>5.2. Documentación para la persona usuaria</li>
+</ul></li>
+<li>6. Herramientas para la construcción de interfaces
+<ul>
+<li>6.1. Herramientas de diseño y prototipado</li>
+<li>6.2. Bibliotecas y marcos de escritorio y móvil</li>
+<li>6.3. Tecnologías y marcos web</li>
+</ul></li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Pero
+para la mayoría de las personas el sistema informático es lo que ven en
+la pantalla: si la interfaz es confusa, lenta o inaccesible, el sistema
+fracasa aunque por dentro funcione perfectamente. Diseñar interfaces
+usables y accesibles es, además, una obligación legal en el sector
+público.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+El viaje empieza y termina en una interfaz: el formulario en el que la
+profesora escribe la nota, que debe impedir que teclee un 80 por error,
+y la pantalla del móvil en la que la familia la consulta, que debe
+leerse bien con un lector de pantalla o con poca vista.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: las
+interfaces de usuario y su proceso de diseño; los criterios de diseño;
+la descripción de interfaces; la documentación; las herramientas para
+construirlas; y, por último, su aplicación en el aula.</p>
+<h2 id="2-interfaces-de-usuario">2. Interfaces de usuario</h2>
+<h3 id="21-concepto-e-interacción-persona-ordenador">2.1. Concepto e
+interacción persona-ordenador</h3>
+<p>La <strong>interfaz de usuario</strong> es el conjunto de elementos
+de un sistema a través de los cuales una persona interactúa con él: lo
+que <strong>percibe</strong> (pantallas, sonidos) y lo que <strong>usa
+para actuar</strong> (teclado, ratón, pantalla táctil, voz). La
+<strong>interacción persona-ordenador</strong> (IPO o HCI) es la
+disciplina que estudia esa interacción, combinando informática,
+psicología cognitiva, diseño y ergonomía.</p>
+<p>Conceptos clave: la <strong>usabilidad</strong> (ISO 9241-11: grado
+en que un producto permite a unas personas concretas alcanzar sus
+objetivos con <strong>eficacia</strong>, <strong>eficiencia</strong> y
+<strong>satisfacción</strong> en un contexto), la <strong>experiencia de
+usuario</strong> (UX), que incluye emociones y percepciones antes,
+durante y después del uso, y la <strong>accesibilidad</strong>.</p>
+<h3 id="22-tipos-de-interfaces">2.2. Tipos de interfaces</h3>
+<ul>
+<li><strong>De línea de órdenes</strong> (CLI): texto y órdenes;
+potentes y automatizables, pero difíciles de aprender.</li>
+<li><strong>De texto a pantalla completa</strong> con menús (TUI).</li>
+<li><strong>Gráficas</strong> (GUI) con el paradigma
+<strong>WIMP</strong> (ventanas, iconos, menús y puntero), nacidas en el
+Xerox PARC.</li>
+<li><strong>Web</strong>, que se ejecutan en el navegador.</li>
+<li><strong>Táctiles</strong> y <strong>móviles</strong>, con
+gestos.</li>
+<li><strong>De voz</strong> y <strong>conversacionales</strong>
+(asistentes, <em>chatbots</em>), <strong>multimodales</strong>, de
+<strong>realidad aumentada y virtual</strong>, y
+<strong>naturales</strong> (gestos, mirada).</li>
+</ul>
+<h3 id="23-el-proceso-de-diseño-centrado-en-el-usuario">2.3. El proceso
+de diseño centrado en el usuario</h3>
+<p>La norma <strong>ISO 9241-210</strong> define el <strong>diseño
+centrado en las personas</strong>, un proceso iterativo con cuatro
+actividades:</p>
+<ol type="1">
+<li><strong>Comprender y especificar el contexto de uso</strong>: quién
+usará el sistema, para qué y dónde, con técnicas como entrevistas,
+observación, <strong>personas</strong> (perfiles ficticios
+representativos) y <strong>escenarios</strong>.</li>
+<li><strong>Especificar los requisitos</strong> de las personas
+usuarias.</li>
+<li><strong>Producir soluciones de diseño</strong>: arquitectura de la
+información, flujos, bocetos y prototipos.</li>
+<li><strong>Evaluar</strong> el diseño frente a los requisitos, con
+<strong>pruebas con personas usuarias</strong> y <strong>evaluación
+heurística</strong>, y volver a iterar.</li>
+</ol>
+<p>Técnicas de evaluación: <strong>test de usabilidad</strong> con
+tareas y pensamiento en voz alta, <strong>evaluación heurística</strong>
+por personas expertas, <strong>recorrido cognitivo</strong>,
+<strong>pruebas A/B</strong>, <strong>ordenación de tarjetas</strong>
+(<em>card sorting</em>), mapas de calor y cuestionarios como el
+<strong>SUS</strong> (<em>System Usability Scale</em>).</p>
+<h2 id="3-criterios-de-diseño">3. Criterios de diseño</h2>
+<h3 id="31-principios-de-usabilidad">3.1. Principios de usabilidad</h3>
+<p>Las <strong>10 heurísticas de Nielsen</strong> (1994):</p>
+<ol type="1">
+<li><strong>Visibilidad del estado</strong> del sistema (un mensaje de
+«nota guardada»).</li>
+<li><strong>Correspondencia</strong> con el mundo real y el lenguaje de
+las personas usuarias.</li>
+<li><strong>Control y libertad</strong> (deshacer, cancelar).</li>
+<li><strong>Consistencia y estándares</strong>.</li>
+<li><strong>Prevención de errores</strong> (solo admitir notas de 0 a
+10).</li>
+<li><strong>Reconocer mejor que recordar</strong>.</li>
+<li><strong>Flexibilidad y eficiencia</strong> (atajos para las personas
+expertas).</li>
+<li><strong>Diseño estético y minimalista</strong>.</li>
+<li><strong>Ayudar a reconocer, diagnosticar y recuperarse de los
+errores</strong> con mensajes claros.</li>
+<li><strong>Ayuda y documentación</strong>.</li>
+</ol>
+<p>Otros principios: las <strong>ocho reglas de oro de
+Shneiderman</strong>, los principios de <strong>Norman</strong>
+(<em>affordances</em> o pistas de uso, señales, correspondencia,
+realimentación y modelos mentales), la <strong>ley de Fitts</strong>
+(los objetivos grandes y cercanos se alcanzan antes), la <strong>ley de
+Hick</strong> (más opciones, más tiempo para decidir) y los principios
+de diálogo de la <strong>ISO 9241-110</strong>.</p>
+<h3 id="32-accesibilidad">3.2. Accesibilidad</h3>
+<p>Una interfaz <strong>accesible</strong> puede usarse por todas las
+personas, incluidas las que tienen discapacidad visual, auditiva, motriz
+o cognitiva. Referencias:</p>
+<ul>
+<li><strong>WCAG 2.2</strong> del W3C, basadas en cuatro principios
+(<strong>POUR</strong>): <strong>perceptible</strong>,
+<strong>operable</strong>, <strong>comprensible</strong> y
+<strong>robusto</strong>, con tres niveles de conformidad (A, AA y AAA).
+La administración exige el nivel <strong>AA</strong>.</li>
+<li>Norma europea <strong>EN 301 549</strong>, <strong>Directiva (UE)
+2016/2102</strong> y <strong>Real Decreto 1112/2018</strong>, sobre
+accesibilidad de los sitios web y aplicaciones móviles del sector
+público, y <strong>Directiva (UE) 2019/882</strong> (Acta Europea de
+Accesibilidad), aplicable desde 2025 a productos y servicios privados,
+transpuesta por la Ley 11/2023.</li>
+<li>Buenas prácticas: textos alternativos en las imágenes,
+<strong>contraste</strong> suficiente (4,5:1 en texto normal),
+navegación con <strong>teclado</strong> y foco visible, etiquetas en los
+formularios, no depender solo del color, subtítulos, lenguaje claro,
+tamaños de texto adaptables y atributos <strong>ARIA</strong> cuando
+hagan falta.</li>
+<li>Herramientas: lectores de pantalla (NVDA, VoiceOver, TalkBack),
+validadores como WAVE, axe y Lighthouse.</li>
+</ul>
+<h3 id="33-diseño-visual-y-de-la-información">3.3. Diseño visual y de la
+información</h3>
+<ul>
+<li><strong>Arquitectura de la información</strong>: organizar,
+etiquetar y estructurar los contenidos y la navegación.</li>
+<li><strong>Principios de la Gestalt</strong>: proximidad, semejanza,
+continuidad, cierre y figura-fondo.</li>
+<li><strong>Jerarquía visual</strong>, <strong>rejilla</strong>,
+<strong>espacio en blanco</strong> y <strong>alineación</strong>.</li>
+<li><strong>Tipografía</strong> legible y <strong>paleta de
+color</strong> coherente y con contraste.</li>
+<li><strong>Iconografía</strong> reconocible y
+<strong>microinteracciones</strong> que dan realimentación.</li>
+<li><strong>Formularios</strong>: etiquetas claras, agrupación lógica,
+validación en línea, valores por defecto y mensajes de error junto al
+campo.</li>
+</ul>
+<h3 id="34-diseño-adaptable-y-multiplataforma">3.4. Diseño adaptable y
+multiplataforma</h3>
+<ul>
+<li><strong>Diseño adaptable</strong> (<em>responsive</em>, Marcotte,
+2010): rejillas fluidas, imágenes flexibles y <strong>consultas de
+medios</strong> para adaptarse a cualquier pantalla. Enfoque
+<strong>móvil primero</strong>.</li>
+<li>Guías de cada plataforma: <strong>Material Design</strong> (Google),
+<strong>Human Interface Guidelines</strong> (Apple) y
+<strong>Fluent</strong> (Microsoft).</li>
+<li><strong>Internacionalización</strong> y
+<strong>localización</strong>: textos externos, formatos de fechas y
+números, y en la Comunitat Valenciana, interfaces en valenciano y
+castellano.</li>
+<li><strong>Modo oscuro</strong>, preferencia de movimiento reducido y
+rendimiento percibido.</li>
+</ul>
+<h2 id="4-descripción-de-interfaces">4. Descripción de interfaces</h2>
+<h3 id="41-bocetos-wireframes-maquetas-y-prototipos">4.1. Bocetos,
+wireframes, maquetas y prototipos</h3>
+<p>Por orden de fidelidad:</p>
+<ul>
+<li><strong>Bocetos</strong> (<em>sketches</em>): dibujos rápidos en
+papel para explorar ideas.</li>
+<li><strong>Wireframes</strong> o esquemas de página: la estructura y la
+disposición de los elementos, sin diseño visual.</li>
+<li><strong>Maquetas</strong> (<em>mockups</em>): el diseño visual
+estático, con colores, tipografía e imágenes.</li>
+<li><strong>Prototipos</strong>: versiones
+<strong>interactivas</strong>, de baja fidelidad (papel) o de alta
+fidelidad (casi el producto final), que permiten <strong>probar</strong>
+con personas usuarias antes de programar.</li>
+</ul>
+<h3 id="42-diagramas-de-navegación-y-de-estados">4.2. Diagramas de
+navegación y de estados</h3>
+<ul>
+<li><strong>Mapa del sitio</strong> o <strong>diagrama de
+navegación</strong>: las pantallas y los caminos entre ellas.</li>
+<li><strong>Flujo de usuario</strong> (<em>user flow</em>): los pasos
+para completar una tarea (poner las notas de un grupo).</li>
+<li><strong>Storyboards</strong> y <strong>mapa del recorrido de la
+persona usuaria</strong> (<em>customer journey map</em>).</li>
+<li><strong>Diagramas de estados</strong> UML para el comportamiento de
+la interfaz, y <strong>casos de uso</strong> y <strong>diagramas de
+secuencia</strong> para la interacción con el sistema (tema 56).</li>
+<li><strong>Patrones de interfaz</strong> (menús, pestañas, asistentes
+paso a paso, búsqueda, paginación) y el patrón arquitectónico
+<strong>modelo-vista-controlador</strong> (MVC) o sus variantes
+<strong>MVP</strong> y <strong>MVVM</strong>, que separan la interfaz de
+la lógica.</li>
+</ul>
+<h3 id="43-sistemas-de-diseño-y-guías-de-estilo">4.3. Sistemas de diseño
+y guías de estilo</h3>
+<p>Un <strong>sistema de diseño</strong> reúne los
+<strong>principios</strong>, los <strong>tokens</strong> de diseño
+(colores, tipografías, espacios), los <strong>componentes</strong>
+reutilizables (botones, campos, tablas) con sus estados y las normas de
+uso, para que todas las pantallas sean coherentes. Ejemplos: Material
+Design, el <strong>sistema de diseño de la Generalitat</strong> y las
+guías de la Administración. En el código se materializa en una
+<strong>biblioteca de componentes</strong>.</p>
+<h2 id="5-documentación">5. Documentación</h2>
+<h3 id="51-documentación-del-diseño">5.1. Documentación del diseño</h3>
+<ul>
+<li><strong>Requisitos</strong> de usabilidad y accesibilidad,
+<strong>personas</strong> y escenarios.</li>
+<li><strong>Mapa de navegación</strong>, flujos, wireframes y prototipos
+de cada pantalla.</li>
+<li><strong>Especificación</strong> de cada pantalla: objetivo, campos
+con su tipo, validaciones y mensajes, acciones y navegación.</li>
+<li><strong>Guía de estilo</strong> o sistema de diseño.</li>
+<li><strong>Informes de evaluación</strong> (tests de usabilidad,
+heurísticas, auditoría de accesibilidad) y la <strong>declaración de
+accesibilidad</strong> que exige el RD 1112/2018 a la
+Administración.</li>
+<li>En <strong>Métrica v3</strong>, la especificación de interfaces
+forma parte de los procesos ASI y DSI, con prototipos de pantallas,
+formularios e informes.</li>
+</ul>
+<h3 id="52-documentación-para-la-persona-usuaria">5.2. Documentación
+para la persona usuaria</h3>
+<ul>
+<li><strong>Ayuda contextual</strong>: textos de ayuda, descripciones
+emergentes y mensajes de error claros.</li>
+<li><strong>Manual de usuario</strong>, guías rápidas, <strong>preguntas
+frecuentes</strong> y <strong>videotutoriales</strong>, en formatos
+accesibles.</li>
+<li><strong>Recorridos guiados</strong> (<em>onboarding</em>) para quien
+usa la aplicación por primera vez.</li>
+<li>Herramientas: Markdown con generadores como MkDocs, sistemas de
+ayuda en línea y wikis (tema 30).</li>
+</ul>
+<h2 id="6-herramientas-para-la-construcción-de-interfaces">6.
+Herramientas para la construcción de interfaces</h2>
+<h3 id="61-herramientas-de-diseño-y-prototipado">6.1. Herramientas de
+diseño y prototipado</h3>
+<p><strong>Figma</strong>, <strong>Penpot</strong> (libre), Adobe XD,
+Sketch, Balsamiq (wireframes), Axure y draw.io (flujos). Permiten el
+trabajo colaborativo, los prototipos interactivos y la exportación de
+medidas y estilos para el desarrollo.</p>
+<h3 id="62-bibliotecas-y-marcos-de-escritorio-y-móvil">6.2. Bibliotecas
+y marcos de escritorio y móvil</h3>
+<ul>
+<li><strong>Java</strong>: <strong>Swing</strong>, y
+<strong>JavaFX</strong> con diseño declarativo en <strong>FXML</strong>
+y el editor visual <strong>Scene Builder</strong>.</li>
+<li><strong>Python</strong>: <strong>Tkinter</strong>,
+<strong>PyQt</strong> o <strong>PySide</strong> (con Qt Designer) y
+<strong>Kivy</strong>.</li>
+<li><strong>.NET</strong>: Windows Forms, <strong>WPF</strong> con XAML
+y <strong>.NET MAUI</strong> (multiplataforma).</li>
+<li><strong>Móvil</strong>: <strong>Android</strong> con <strong>Jetpack
+Compose</strong> (Kotlin), <strong>iOS</strong> con
+<strong>SwiftUI</strong>, y multiplataforma con <strong>Flutter</strong>
+(Dart) y <strong>React Native</strong>.</li>
+<li><strong>Escritorio con tecnologías web</strong>: Electron y
+Tauri.</li>
+<li>Los <strong>entornos de desarrollo</strong> (IntelliJ IDEA, Android
+Studio, Visual Studio, NetBeans) incluyen editores visuales de
+interfaces.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// JavaFX: campo de nota que solo acepta valores de 0 a 10</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">TextField</span> campoNota <span class="op">=</span> <span class="kw">new</span> <span class="bu">TextField</span><span class="op">();</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Label</span> error <span class="op">=</span> <span class="kw">new</span> <span class="bu">Label</span><span class="op">();</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>campoNota<span class="op">.</span><span class="fu">textProperty</span><span class="op">().</span><span class="fu">addListener</span><span class="op">((</span>obs<span class="op">,</span> viejo<span class="op">,</span> nuevo<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> n <span class="op">=</span> <span class="bu">Double</span><span class="op">.</span><span class="fu">parseDouble</span><span class="op">(</span>nuevo<span class="op">);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        error<span class="op">.</span><span class="fu">setText</span><span class="op">(</span>n <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> n <span class="op">&gt;</span> <span class="dv">10</span> <span class="op">?</span> <span class="st">&quot;La nota debe estar entre 0 y 10&quot;</span> <span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">);</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">NumberFormatException</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        error<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="st">&quot;Escribe un número&quot;</span><span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div>
+<h3 id="63-tecnologías-y-marcos-web">6.3. Tecnologías y marcos web</h3>
+<ul>
+<li><strong>HTML5</strong> semántico, <strong>CSS3</strong> (Flexbox,
+Grid, consultas de medios) y <strong>JavaScript</strong> o
+<strong>TypeScript</strong>.</li>
+<li>Marcos y bibliotecas: <strong>React</strong>,
+<strong>Angular</strong>, <strong>Vue</strong> y Svelte; marcos de CSS
+como <strong>Bootstrap</strong> y <strong>Tailwind CSS</strong>.</li>
+<li><strong>Aplicaciones web progresivas</strong> (PWA), que se instalan
+en el móvil y funcionan sin conexión.</li>
+<li>Pruebas de interfaz: <strong>Selenium</strong>,
+<strong>Playwright</strong> y Cypress, y de accesibilidad con
+<strong>axe</strong> y <strong>Lighthouse</strong> (tema 57).</li>
+</ul>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0488 Desarrollo de
+Interfaces de DAM y 0615 Diseño de Interfaces Web de DAW. Los llevo al
+aula con la situación de aprendizaje que recorre todo el temario, «El
+instituto necesita una aplicación de notas», en la que el alumnado
+define las personas del profesorado y de las familias, dibuja los
+bocetos y el prototipo en Figma o Penpot de la pantalla para poner notas
+y de la consulta en el móvil, lo prueba con compañeras y compañeros
+aplicando las heurísticas de Nielsen, lo construye con JavaFX o con HTML
+y CSS adaptable, y lo audita con un lector de pantalla y con Lighthouse
+según las WCAG 2.2. La evaluación es continua y formativa, con rúbrica,
+autoevaluación y coevaluación a partir de los resultados de aprendizaje
+y criterios de evaluación del módulo, y la inclusión se atiende con los
+principios del Diseño Universal para el Aprendizaje (DUA) y las medidas
+del Decreto 104/2018 y la Orden 20/2019: plantillas de wireframes,
+componentes de partida y ampliación con la versión en Jetpack Compose o
+con el modo oscuro.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, el diseño de interfaces de usuario se basa en la
+interacción persona-ordenador y en un proceso iterativo centrado en las
+personas; sigue criterios de usabilidad como las heurísticas de Nielsen,
+de accesibilidad como las WCAG 2.2 y la normativa europea y española, de
+diseño visual y de adaptación a cualquier dispositivo; se describe con
+bocetos, wireframes, maquetas, prototipos, diagramas de navegación y
+sistemas de diseño; se documenta para quien lo desarrolla y para quien
+lo usa; y se construye con herramientas como Figma, JavaFX, Tkinter,
+Jetpack Compose, Flutter o React. Este tema no puede entenderse de forma
+aislada: parte del análisis de requisitos y de los casos de uso (temas
+48 y 56), se apoya en el diseño lógico de funciones y de datos (temas 52
+y 53), se programa con los lenguajes de los temas 24 a 27 y se evalúa
+con las pruebas de usabilidad y accesibilidad del tema 57, porque la
+nota de la alumna solo tiene valor si su familia puede verla y
+entenderla. Para nuestro alumnado de Formación Profesional, dominar
+estos contenidos es una competencia clave para su empleabilidad en un
+sector en constante evolución, como se trabaja en Desarrollo de
+Interfaces de DAM y Diseño de Interfaces Web de DAW, porque el diseño UX
+y el desarrollo de interfaces son de los perfiles más demandados y la
+accesibilidad ya es obligatoria por ley. Como reflexión personal, cuando
+el alumnado navega su propia aplicación con los ojos cerrados y un
+lector de pantalla entiende que diseñar para todas las personas es,
+sobre todo, un acto de empatía.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Nielsen, J. <em>Usability Engineering</em>. Morgan Kaufmann; Nielsen
+Norman Group (nngroup.com).</li>
+<li>Norman, D. A. <em>La psicología de los objetos cotidianos</em>.
+Nerea.</li>
+<li>Shneiderman, B. y otros. <em>Designing the User Interface</em>.
+Pearson.</li>
+<li>Krug, S. <em>No me hagas pensar</em>. Anaya.</li>
+<li>Marcotte, E. <em>Responsive Web Design</em>. A Book Apart.</li>
+<li>ISO 9241-11, ISO 9241-110 e ISO 9241-210; W3C, <em>WCAG 2.2</em>
+(w3.org/WAI); EN 301 549; Material Design (m3.material.io).</li>
+<li>Directiva (UE) 2016/2102 y Real Decreto 1112/2018, sobre
+accesibilidad de los sitios web y aplicaciones para dispositivos móviles
+del sector público; Directiva (UE) 2019/882 y Ley 11/2023.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; para la gente, el sistema
+es la pantalla; accesibilidad obligatoria · E: el formulario que impide
+teclear un 80 y el móvil que se lee con lector de pantalla · S:
+I-C-D-D-H.</li>
+<li><strong>Interfaces</strong>: percibir y actuar · IPO/HCI ·
+usabilidad ISO 9241-11 (eficacia, eficiencia, satisfacción), UX,
+accesibilidad · CLI, TUI, GUI WIMP, web, táctil, voz, multimodal, RA/RV
+· ISO 9241-210: contexto (personas, escenarios), requisitos, soluciones,
+evaluar · test con usuarios, heurística, A/B, card sorting, SUS.</li>
+<li><strong>Criterios</strong>: 10 heurísticas de Nielsen (estado, mundo
+real, control, consistencia, prevención, reconocer, flexibilidad,
+minimalismo, errores, ayuda) · Shneiderman, Norman (affordances,
+realimentación), Fitts, Hick · WCAG 2.2 POUR, A/AA/AAA, EN 301 549, RD
+1112/2018, Ley 11/2023 · contraste 4,5:1, teclado, alt, ARIA · Gestalt,
+jerarquía, formularios · responsive, móvil primero, Material, HIG,
+Fluent, i18n.</li>
+<li><strong>Descripción</strong>: bocetos → wireframes → maquetas →
+prototipos · navegación, user flow, storyboard, journey map, estados UML
+· patrones, MVC, MVP, MVVM · sistema de diseño: tokens, componentes,
+normas.</li>
+<li><strong>Documentación</strong>: requisitos, personas, flujos,
+especificación de pantallas, guía de estilo, evaluaciones, declaración
+de accesibilidad, Métrica v3 · ayuda contextual, manual, FAQ, vídeos,
+onboarding.</li>
+<li><strong>Herramientas</strong>: Figma, Penpot, Balsamiq · Swing,
+JavaFX (FXML, Scene Builder), Tkinter, PyQt, WPF, MAUI, Jetpack Compose,
+SwiftUI, Flutter, React Native, Electron · HTML5, CSS3, JS/TS, React,
+Angular, Vue, Bootstrap, Tailwind, PWA · Playwright, axe,
+Lighthouse.</li>
+<li><strong>Aplicación en el aula</strong>: 0488 y 0615 · personas,
+prototipo en Figma, heurísticas, JavaFX o HTML adaptable, auditoría WCAG
+· rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: interfaces, criterios, descripción,
+documentación, herramientas · I: 48/56 → 52/53 → 24–27 → 57 · N: UX
+demandado y accesibilidad por ley + reflexión: diseñar para todos es
+empatía.</li>
+</ol>
+</body></html>

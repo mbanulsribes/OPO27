@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 58 · Ayudas automatizadas para el desarrollo de software (herramientas CASE). Tipos. Estructura. Prestaciones</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-58.pdf">Descargar PDF</a></nav><h1
+id="tema-58-ayudas-automatizadas-para-el-desarrollo-de-software-herramientas-case-tipos-estructura-prestaciones">Tema
+58. Ayudas automatizadas para el desarrollo de software (herramientas
+CASE). Tipos. Estructura. Prestaciones</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>C-T-E-P</strong> («CASE Te Echa una Pata»): Concepto, Tipos,
+Estructura, Prestaciones.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Las herramientas CASE
+<ul>
+<li>2.1. Concepto y evolución</li>
+<li>2.2. Objetivos, ventajas e inconvenientes</li>
+</ul></li>
+<li>3. Tipos de herramientas CASE
+<ul>
+<li>3.1. Según la fase del ciclo de vida</li>
+<li>3.2. Según su función</li>
+<li>3.3. Según su integración</li>
+</ul></li>
+<li>4. Estructura de un entorno CASE
+<ul>
+<li>4.1. El repositorio</li>
+<li>4.2. Componentes y niveles de integración</li>
+<li>4.3. Estándares de intercambio</li>
+</ul></li>
+<li>5. Prestaciones
+<ul>
+<li>5.1. Modelado y diagramación</li>
+<li>5.2. Generación de código e ingeniería inversa</li>
+<li>5.3. Documentación, validación y gestión</li>
+<li>5.4. Las ayudas automatizadas actuales</li>
+</ul></li>
+<li>6. Selección e implantación de herramientas CASE</li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. El
+software que los trata es tan grande que no puede desarrollarse solo con
+papel y un editor de texto: dibujar los modelos, mantenerlos coherentes
+con el código, generar documentación, controlar las versiones y probar
+en cada cambio exige ayudas automatizadas. Esas ayudas son las
+herramientas CASE, que hoy van desde los modeladores UML hasta los
+asistentes de programación con inteligencia artificial.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En el despacho de dirección, el equipo de la aplicación de notas dibuja
+el diagrama entidad-relación en una herramienta que genera el script
+SQL, el diagrama de clases que genera el esqueleto en Java, guarda todo
+en un repositorio Git y deja que la integración continua compile y
+pruebe cada cambio.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+concepto y la evolución de las herramientas CASE; sus tipos; la
+estructura de un entorno CASE; sus prestaciones; su selección e
+implantación; y, por último, su aplicación en el aula.</p>
+<h2 id="2-las-herramientas-case">2. Las herramientas CASE</h2>
+<h3 id="21-concepto-y-evolución">2.1. Concepto y evolución</h3>
+<p><strong>CASE</strong> (<em>Computer Aided Software Engineering</em>,
+ingeniería del software asistida por ordenador) es el conjunto de
+<strong>herramientas y métodos</strong> que automatizan o ayudan en las
+actividades del <strong>ciclo de vida del software</strong> (tema 48),
+desde la planificación hasta el mantenimiento.</p>
+<p>Evolución:</p>
+<ul>
+<li><strong>Años setenta</strong>: ensambladores, compiladores, editores
+y depuradores aislados.</li>
+<li><strong>Años ochenta</strong>: herramientas de
+<strong>diagramación</strong> para el análisis y diseño estructurado
+(DFD, entidad-relación) y <strong>generadores de código</strong> y de
+informes, con productos como Excelerator, IEW de Knowledgeware o Oracle
+Designer.</li>
+<li><strong>Años noventa</strong>: herramientas <strong>orientadas a
+objetos</strong> basadas en UML (Rational Rose) y <strong>entornos
+integrados</strong> con repositorio común (I-CASE).</li>
+<li><strong>Desde 2000</strong>: <strong>entornos de desarrollo
+integrados</strong> (IDE) como Eclipse, NetBeans, IntelliJ IDEA o Visual
+Studio, <strong>desarrollo dirigido por modelos</strong> (MDA), control
+de versiones distribuido, <strong>integración y entrega
+continuas</strong>, plataformas <em>low-code</em> y, desde 2021,
+<strong>asistentes de programación con inteligencia
+artificial</strong>.</li>
+</ul>
+<h3 id="22-objetivos-ventajas-e-inconvenientes">2.2. Objetivos, ventajas
+e inconvenientes</h3>
+<p><strong>Objetivos</strong>: mejorar la <strong>productividad</strong>
+y la <strong>calidad</strong> del software, automatizar tareas
+repetitivas, aplicar una <strong>metodología</strong> de forma uniforme,
+facilitar la <strong>reutilización</strong> y el
+<strong>mantenimiento</strong>, y mantener la
+<strong>coherencia</strong> entre modelos, código y documentación.</p>
+<p><strong>Ventajas</strong>:</p>
+<ul>
+<li>Diagramas y documentación normalizados y siempre actualizados.</li>
+<li>Validación automática de los modelos (detecta inconsistencias).</li>
+<li>Generación de código y de esquemas de bases de datos, con menos
+errores.</li>
+<li>Trabajo en equipo sobre un repositorio común.</li>
+<li>Menor coste de mantenimiento y mejor trazabilidad entre requisitos,
+diseño y código.</li>
+</ul>
+<p><strong>Inconvenientes</strong>:</p>
+<ul>
+<li>Coste de las licencias y de la <strong>formación</strong>.</li>
+<li><strong>Curva de aprendizaje</strong> y resistencia al cambio.</li>
+<li><strong>Dependencia</strong> del fabricante y problemas de
+interoperabilidad.</li>
+<li>Riesgo de dedicar más esfuerzo al modelo que al producto o de
+generar código difícil de mantener.</li>
+<li>No sustituyen el criterio del equipo: una herramienta no arregla un
+mal análisis.</li>
+</ul>
+<h2 id="3-tipos-de-herramientas-case">3. Tipos de herramientas CASE</h2>
+<h3 id="31-según-la-fase-del-ciclo-de-vida">3.1. Según la fase del ciclo
+de vida</h3>
+<ul>
+<li><strong>Upper CASE</strong> (U-CASE) o de alto nivel: ayudan en la
+<strong>planificación</strong>, el <strong>análisis de
+requisitos</strong> y el <strong>modelado del negocio</strong> y
+conceptual (diagramas de casos de uso, entidad-relación, flujo de
+datos).</li>
+<li><strong>Middle CASE</strong> (M-CASE) o de nivel medio: ayudan en el
+<strong>análisis y el diseño</strong> (diagramas de clases, de
+estructura, diseño lógico de datos e interfaces).</li>
+<li><strong>Lower CASE</strong> (L-CASE) o de bajo nivel: ayudan en la
+<strong>construcción</strong>, las <strong>pruebas</strong>, la
+implantación y el <strong>mantenimiento</strong> (generadores de código,
+compiladores, depuradores, herramientas de pruebas).</li>
+<li><strong>I-CASE</strong> o integradas: cubren <strong>todo el ciclo
+de vida</strong> con un repositorio común.</li>
+</ul>
+<h3 id="32-según-su-función">3.2. Según su función</h3>
+<p>Clasificación de Pressman, entre otras:</p>
+<ul>
+<li>De <strong>planificación y gestión de proyectos</strong>:
+estimación, planificación y seguimiento (MS Project, Jira, GitHub
+Projects) (tema 59).</li>
+<li>De <strong>gestión de requisitos</strong>: captura y trazabilidad
+(IBM DOORS, Jama).</li>
+<li>De <strong>modelado y análisis</strong>: diagramas UML y
+entidad-relación (StarUML, Visual Paradigm, Enterprise Architect,
+Modelio, MySQL Workbench, PlantUML).</li>
+<li>De <strong>diseño de interfaces</strong> y prototipado (Figma,
+Penpot, Scene Builder) (tema 54).</li>
+<li>De <strong>programación</strong>: editores, compiladores,
+intérpretes y <strong>IDE</strong> (IntelliJ IDEA, Eclipse, Visual
+Studio Code, NetBeans, PyCharm).</li>
+<li><strong>Generadores de código</strong> y de aplicaciones, y
+plataformas <em>low-code</em> (OutSystems, Mendix, Power Apps).</li>
+<li>De <strong>pruebas y calidad</strong>: JUnit, pytest, Selenium,
+JMeter, SonarQube (tema 57).</li>
+<li>De <strong>gestión de la configuración y de versiones</strong>: Git,
+GitHub, GitLab.</li>
+<li>De <strong>construcción y despliegue</strong>: Maven, Gradle, pip,
+Docker, GitHub Actions, Jenkins.</li>
+<li>De <strong>documentación</strong>: Javadoc, Doxygen, Sphinx, MkDocs
+(tema 30).</li>
+<li>De <strong>ingeniería inversa y reingeniería</strong> y de
+<strong>mantenimiento</strong>.</li>
+</ul>
+<h3 id="33-según-su-integración">3.3. Según su integración</h3>
+<ul>
+<li><strong>Herramientas</strong> aisladas: automatizan una tarea
+concreta.</li>
+<li><strong>Bancos de trabajo</strong> (<em>workbenches</em>): conjunto
+integrado de herramientas para una fase o una actividad (por ejemplo, el
+análisis y diseño).</li>
+<li><strong>Entornos</strong> de ingeniería del software: integran
+varios bancos de trabajo para todo el proceso, sobre un repositorio
+común.</li>
+</ul>
+<p>Otra clasificación distingue las herramientas
+<strong>verticales</strong> (una fase) y <strong>horizontales</strong>
+(transversales a todas las fases, como la documentación o la gestión de
+la configuración).</p>
+<h2 id="4-estructura-de-un-entorno-case">4. Estructura de un entorno
+CASE</h2>
+<h3 id="41-el-repositorio">4.1. El repositorio</h3>
+<p>El <strong>repositorio</strong> o <strong>diccionario de
+datos</strong> del entorno es su núcleo: una <strong>base de
+datos</strong> que almacena todos los elementos del proyecto, como
+requisitos, modelos, diagramas, especificaciones, código, pruebas y
+documentación, y sus <strong>relaciones</strong>. Funciones:</p>
+<ul>
+<li><strong>Integridad</strong> y <strong>coherencia</strong> entre los
+modelos (si se renombra una clase, cambia en todos los diagramas).</li>
+<li><strong>Compartir</strong> la información entre herramientas y entre
+las personas del equipo.</li>
+<li><strong>Control de versiones</strong>, de
+<strong>configuración</strong> y de <strong>accesos</strong>.</li>
+<li><strong>Metamodelo</strong>: la descripción de los tipos de
+elementos que puede guardar y sus reglas.</li>
+<li><strong>Trazabilidad</strong> de requisitos a diseño, código y
+pruebas.</li>
+</ul>
+<p>Hoy ese papel lo cumplen en gran parte los <strong>repositorios
+Git</strong> junto con plataformas como GitHub o GitLab, que unen el
+código, las incidencias, la documentación y la integración continua.</p>
+<h3 id="42-componentes-y-niveles-de-integración">4.2. Componentes y
+niveles de integración</h3>
+<p>Una arquitectura típica tiene, de abajo arriba:</p>
+<ol type="1">
+<li>La <strong>plataforma</strong> de hardware y sistema operativo.</li>
+<li>El <strong>sistema de gestión del repositorio</strong> y de los
+objetos.</li>
+<li>Un <strong>marco de integración</strong> con servicios comunes.</li>
+<li>Las <strong>herramientas</strong> CASE.</li>
+<li>Una <strong>interfaz de usuario</strong> homogénea.</li>
+</ol>
+<p>Niveles de <strong>integración</strong> (Wasserman):</p>
+<ul>
+<li><strong>De datos</strong>: las herramientas comparten la información
+a través del repositorio o de formatos comunes.</li>
+<li><strong>De control</strong>: unas herramientas pueden activar a
+otras (al guardar el código, se lanzan las pruebas).</li>
+<li><strong>De presentación</strong>: interfaz común y coherente.</li>
+<li><strong>De proceso</strong>: las herramientas siguen una misma
+metodología.</li>
+<li><strong>De plataforma</strong>: funcionan sobre la misma
+infraestructura.</li>
+</ul>
+<p>Los IDE actuales consiguen esta integración con
+<strong>extensiones</strong> o <strong>complementos</strong>
+(<em>plugins</em>) y con protocolos como el <strong>Language Server
+Protocol</strong> (LSP).</p>
+<h3 id="43-estándares-de-intercambio">4.3. Estándares de
+intercambio</h3>
+<ul>
+<li><strong>UML</strong> y <strong>XMI</strong> (XML Metadata
+Interchange) del OMG, para intercambiar modelos entre herramientas.</li>
+<li><strong>MOF</strong> (Meta-Object Facility) para describir
+metamodelos, y <strong>MDA</strong> (<em>Model Driven Architecture</em>)
+del OMG, que transforma modelos independientes de la plataforma
+(<strong>PIM</strong>) en modelos específicos (<strong>PSM</strong>) y
+en código.</li>
+<li><strong>BPMN</strong> para los procesos de negocio.</li>
+<li><strong>SQL DDL</strong> para los esquemas de datos y
+<strong>OpenAPI</strong> para las interfaces REST.</li>
+<li><strong>ISO/IEC 14102</strong> (evaluación y selección de
+herramientas CASE) e <strong>ISO/IEC 14471</strong> (adopción de
+herramientas CASE).</li>
+</ul>
+<h2 id="5-prestaciones">5. Prestaciones</h2>
+<h3 id="51-modelado-y-diagramación">5.1. Modelado y diagramación</h3>
+<ul>
+<li>Editores gráficos de diagramas <strong>UML</strong> (casos de uso,
+clases, secuencia, estados, actividad, componentes, despliegue) (tema
+56), <strong>entidad-relación</strong> (tema 50), <strong>DFD</strong> y
+diagramas de estructura (tema 52), <strong>BPMN</strong> y diagramas de
+arquitectura.</li>
+<li><strong>Validación</strong> de las reglas de la notación y de la
+coherencia entre diagramas.</li>
+<li><strong>Diagramas como código</strong> con PlantUML o Mermaid, que
+se versionan junto al proyecto.</li>
+</ul>
+<h3 id="52-generación-de-código-e-ingeniería-inversa">5.2. Generación de
+código e ingeniería inversa</h3>
+<ul>
+<li><strong>Ingeniería directa</strong>: generar código a partir de los
+modelos, como el esqueleto de las clases Java o el script SQL DDL desde
+el diagrama de datos.</li>
+<li><strong>Ingeniería inversa</strong>: obtener los modelos a partir
+del código o de una base de datos existente, por ejemplo el diagrama de
+una base de datos heredada.</li>
+<li><strong>Ingeniería de ida y vuelta</strong> (<em>round-trip</em>):
+mantener sincronizados modelo y código en ambos sentidos.</li>
+<li><strong>Reingeniería</strong>: reestructurar un sistema existente,
+apoyada por la <strong>refactorización</strong> automática de los
+IDE.</li>
+<li>Generadores de <strong>interfaces</strong>, de
+<strong>informes</strong>, de <strong>API</strong> (desde OpenAPI) y de
+<strong>pruebas</strong>.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Script generado por la herramienta a partir del diagrama ER de la aplicación de notas</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> modulo (cod_modulo <span class="dt">CHAR</span>(<span class="dv">4</span>) <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, nombre <span class="dt">VARCHAR</span>(<span class="dv">80</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>);</span></code></pre></div>
+<h3 id="53-documentación-validación-y-gestión">5.3. Documentación,
+validación y gestión</h3>
+<ul>
+<li><strong>Generación automática de documentación</strong> e informes
+del repositorio (diccionario de datos, especificaciones), y
+documentación del código con Javadoc, Doxygen o Sphinx.</li>
+<li><strong>Análisis estático</strong> del código, métricas y detección
+de errores (SonarQube, linters como Checkstyle o Ruff) (tema 57).</li>
+<li><strong>Ejecución y cobertura de pruebas</strong>.</li>
+<li><strong>Gestión de la configuración</strong>, de versiones, de
+incidencias y de cambios.</li>
+<li><strong>Integración continua</strong>: compilación, pruebas y
+despliegue automáticos en cada cambio.</li>
+<li><strong>Gestión del proyecto</strong> y trazabilidad de los
+requisitos.</li>
+</ul>
+<h3 id="54-las-ayudas-automatizadas-actuales">5.4. Las ayudas
+automatizadas actuales</h3>
+<ul>
+<li><strong>IDE</strong> con autocompletado inteligente, depuración,
+refactorización, control de versiones y terminal integrados.</li>
+<li><strong>Contenedores</strong> (Docker) y <strong>entornos de
+desarrollo en la nube</strong> (GitHub Codespaces).</li>
+<li><strong>DevOps</strong> y <strong>CI/CD</strong> (GitHub Actions,
+GitLab CI, Jenkins) e infraestructura como código.</li>
+<li><strong>Plataformas <em>low-code</em> y <em>no-code</em></strong>,
+herederas de los generadores de aplicaciones.</li>
+<li><strong>Asistentes de programación con inteligencia
+artificial</strong> (como GitHub Copilot o los asistentes basados en
+grandes modelos de lenguaje): sugieren código, explican fragmentos,
+generan pruebas y documentación. Exigen <strong>revisar</strong> siempre
+lo que proponen, cuidar la <strong>seguridad</strong> y la
+<strong>propiedad intelectual</strong> y cumplir el <strong>Reglamento
+(UE) 2024/1689 de inteligencia artificial</strong>.</li>
+</ul>
+<h2 id="6-selección-e-implantación-de-herramientas-case">6. Selección e
+implantación de herramientas CASE</h2>
+<ul>
+<li><strong>Criterios de selección</strong> (ISO/IEC 14102): cobertura
+del ciclo de vida y de la metodología, notaciones soportadas,
+integración y estándares de intercambio, facilidad de uso, rendimiento,
+soporte multiusuario, coste y licencias (software libre o privativo),
+soporte del fabricante y comunidad.</li>
+<li><strong>Implantación</strong> (ISO/IEC 14471): estudio de
+necesidades, prueba piloto en un proyecto real, formación del equipo,
+adaptación a la metodología de la organización y evaluación de los
+resultados.</li>
+<li>En la Administración pública, <strong>Métrica v3</strong> recomienda
+el uso de herramientas que soporten sus técnicas, y se favorece el
+<strong>software libre</strong> y la reutilización a través del
+<strong>Centro de Transferencia de Tecnología</strong> (CTT).</li>
+</ul>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en el módulo 0487 Entornos de Desarrollo
+de DAM y DAW. Los llevo al aula con la situación de aprendizaje que
+recorre todo el temario, «El instituto necesita una aplicación de
+notas», en la que el alumnado dibuja los diagramas de casos de uso y de
+clases de la aplicación en una herramienta CASE libre, genera el
+esqueleto del código en Java, obtiene por ingeniería inversa el diagrama
+de su base de datos, configura un proyecto en IntelliJ IDEA o Visual
+Studio Code con Git, Maven y pruebas, prepara una integración continua
+en GitHub Actions y analiza de forma crítica qué propone un asistente de
+inteligencia artificial y qué errores comete. La evaluación es continua
+y formativa, con rúbrica, autoevaluación y coevaluación a partir de los
+resultados de aprendizaje y criterios de evaluación del módulo, y la
+inclusión se atiende con los principios del Diseño Universal para el
+Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019:
+guías visuales de instalación, proyectos de partida configurados y
+ampliación con la comparación entre dos herramientas según la ISO/IEC
+14102.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, las herramientas CASE automatizan o ayudan en todas
+las actividades del ciclo de vida del software, desde los primeros
+diagramadores hasta los IDE, la integración continua y los asistentes de
+inteligencia artificial; se clasifican según la fase (upper, middle,
+lower e I-CASE), su función y su grado de integración; se estructuran
+alrededor de un repositorio común con distintos niveles de integración y
+estándares como UML, XMI y MDA; y ofrecen prestaciones de modelado,
+generación de código, ingeniería inversa, documentación, validación,
+pruebas y gestión, que deben seleccionarse e implantarse con criterio.
+Este tema no puede entenderse de forma aislada: da soporte a las
+metodologías y al ciclo de vida del tema 48, a los modelos de los temas
+50, 52, 53 y 56, a las interfaces del tema 54, a las utilidades de
+desarrollo del tema 29, a la calidad y las pruebas del tema 57 y a la
+gestión de proyectos del tema 59, de modo que la aplicación que lleva la
+nota de la alumna se construye con un equipo bien equipado. Para nuestro
+alumnado de Formación Profesional, dominar estos contenidos es una
+competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en Entornos de Desarrollo de DAM y DAW,
+porque las empresas esperan que sepan trabajar desde el primer día con
+un IDE, Git, la integración continua y las herramientas de modelado.
+Como reflexión personal, enseñar a usar un asistente de inteligencia
+artificial con espíritu crítico es hoy tan importante como enseñar a
+programar, porque la herramienta propone, pero la responsabilidad sigue
+siendo de quien firma el código.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Pressman, R. S.; Maxim, B. R. <em>Ingeniería del software: un
+enfoque práctico</em>. McGraw-Hill.</li>
+<li>Sommerville, I. <em>Ingeniería de software</em>. Pearson.</li>
+<li>Piattini, M. y otros. <em>Análisis y diseño de aplicaciones
+informáticas de gestión</em>. Ra-Ma.</li>
+<li>Wasserman, A. I. (1990). «Tool Integration in Software Engineering
+Environments». <em>Software Engineering Environments</em>,
+Springer.</li>
+<li>OMG: UML, XMI, MOF y MDA (omg.org); ISO/IEC 14102 e ISO/IEC 14471;
+Métrica v3 (administracionelectronica.gob.es); Centro de Transferencia
+de Tecnología.</li>
+<li>Reglamento (UE) 2024/1689, de inteligencia artificial.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; el software es demasiado
+grande para papel y editor · E: el ER genera el SQL, el diagrama de
+clases genera Java, Git y la integración continua prueban cada cambio ·
+S: C-T-E-P.</li>
+<li><strong>CASE</strong>: ingeniería del software asistida por
+ordenador · años 70 herramientas sueltas, 80 diagramadores y
+generadores, 90 UML e I-CASE, 2000 IDE, MDA, CI/CD, low-code, IA ·
+objetivos: productividad, calidad, metodología, coherencia · ventajas y
+inconvenientes (coste, curva, dependencia).</li>
+<li><strong>Tipos</strong>: upper (planificación, requisitos,
+conceptual), middle (análisis y diseño), lower (construcción, pruebas,
+mantenimiento), I-CASE · por función: gestión, requisitos, modelado,
+interfaces, IDE, generadores, pruebas, versiones, despliegue,
+documentación, reingeniería · herramientas, bancos de trabajo, entornos
+· verticales y horizontales.</li>
+<li><strong>Estructura</strong>: repositorio (integridad, compartir,
+versiones, metamodelo, trazabilidad; hoy Git y GitHub) · plataforma,
+gestor del repositorio, marco de integración, herramientas, interfaz ·
+integración de datos, control, presentación, proceso, plataforma
+(Wasserman); plugins y LSP · UML, XMI, MOF, MDA (PIM → PSM), BPMN,
+OpenAPI, ISO/IEC 14102 y 14471.</li>
+<li><strong>Prestaciones</strong>: modelado y validación, diagramas como
+código · ingeniería directa, inversa, de ida y vuelta, reingeniería y
+refactorización · documentación automática, análisis estático, pruebas,
+configuración, CI · IDE, Docker, Codespaces, DevOps, low-code,
+asistentes de IA (revisar, seguridad, Reglamento 2024/1689).</li>
+<li><strong>Selección e implantación</strong>: criterios ISO/IEC 14102,
+piloto, formación y evaluación (ISO/IEC 14471) · Métrica v3, software
+libre y CTT.</li>
+<li><strong>Aplicación en el aula</strong>: 0487 · casos de uso y clases
+en una herramienta CASE, generar Java, ingeniería inversa de la base de
+datos, IDE + Git + Maven + GitHub Actions, IA con espíritu crítico ·
+rúbrica, autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: concepto, tipos, estructura, prestaciones
+· I: 48 → 50/52/53/56 → 54 → 29 → 57 → 59 · N: IDE, Git y CI desde el
+primer día + reflexión: la IA propone, la responsabilidad es de quien
+firma.</li>
+</ol>
+</body></html>
