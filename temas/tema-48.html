@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 48 · Ingeniería del software. Ciclo de desarrollo del software. Tipos de ciclos de desarrollo. Metodologías de desarrollo. Características distintivas de las principales metodologías de desarrollo utilizadas en la Unión Europea</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-48.pdf">Descargar PDF</a></nav><h1
+id="tema-48-ingeniería-del-software-ciclo-de-desarrollo-del-software-tipos-de-ciclos-de-desarrollo-metodologías-de-desarrollo-características-distintivas-de-las-principales-metodologías-de-desarrollo-utilizadas-en-la-unión-europea">Tema
+48. Ingeniería del software. Ciclo de desarrollo del software. Tipos de
+ciclos de desarrollo. Metodologías de desarrollo. Características
+distintivas de las principales metodologías de desarrollo utilizadas en
+la Unión Europea</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>I-C-M-E</strong> («Ideas Claras, Método Europeo»): Ingeniería
+del software, Ciclos, Metodologías, Europa.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Ingeniería del software
+<ul>
+<li>2.1. Concepto y origen</li>
+<li>2.2. Elementos y principios</li>
+</ul></li>
+<li>3. Ciclos de desarrollo del software
+<ul>
+<li>3.1. Etapas del desarrollo del software</li>
+<li>3.2. Modelos de ciclo de vida
+<ul>
+<li>3.2.1. Modelo en cascada</li>
+<li>3.2.2. Modelo en V</li>
+<li>3.2.3. Modelos incremental e iterativo</li>
+<li>3.2.4. Modelo en espiral</li>
+<li>3.2.5. Prototipos y desarrollo rápido</li>
+</ul></li>
+</ul></li>
+<li>4. Metodologías de desarrollo
+<ul>
+<li>4.1. Metodologías tradicionales
+<ul>
+<li>4.1.1. RUP</li>
+<li>4.1.2. MSF</li>
+</ul></li>
+<li>4.2. Metodologías ágiles
+<ul>
+<li>4.2.1. Manifiesto y prácticas habituales</li>
+<li>4.2.2. Scrum</li>
+<li>4.2.3. Programación extrema (XP)</li>
+<li>4.2.4. Kanban y DevOps</li>
+</ul></li>
+</ul></li>
+<li>5. Metodologías utilizadas en la Unión Europea
+<ul>
+<li>5.1. Merise</li>
+<li>5.2. SSADM</li>
+<li>5.3. Métrica versión 3</li>
+<li>5.4. Otras referencias europeas</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. El
+software que los gestiona es cada vez más grande y crítico, y ya no
+puede construirse de forma artesanal: necesita un proceso ordenado, con
+fases, métodos y herramientas, igual que cualquier otra ingeniería. Sin
+ese proceso, los proyectos se retrasan, cuestan más de lo previsto o no
+hacen lo que se necesitaba.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+Antes de que ese viaje fuera posible, en el despacho de dirección
+alguien tuvo que decidir que el instituto necesitaba una aplicación de
+notas, recoger qué querían el profesorado y las familias, elegir cómo
+organizar el proyecto y planificar su análisis, diseño, programación,
+pruebas e implantación. Esa es la tarea de la ingeniería del
+software.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: la
+ingeniería del software; los ciclos de desarrollo y sus tipos; las
+metodologías de desarrollo, tradicionales y ágiles; las metodologías
+utilizadas en la Unión Europea; y, por último, su aplicación en el
+aula.</p>
+<h2 id="2-ingeniería-del-software">2. Ingeniería del software</h2>
+<h3 id="21-concepto-y-origen">2.1. Concepto y origen</h3>
+<p>La <strong>ingeniería del software</strong> es la aplicación de un
+enfoque sistemático, disciplinado y cuantificable al desarrollo, la
+operación y el mantenimiento del software (definición del IEEE, norma
+610.12). El término se popularizó en la <strong>conferencia de la OTAN
+de 1968</strong> en Garmisch, como respuesta a la <strong>crisis del
+software</strong>: proyectos que se retrasaban, superaban su
+presupuesto, tenían errores y eran difíciles de mantener.</p>
+<p>El <strong>software</strong> no es solo el programa: incluye los
+datos, la documentación y los procedimientos. A diferencia del hardware,
+no se desgasta, pero se deteriora con los cambios, y su mayor coste
+suele estar en el <strong>mantenimiento</strong>.</p>
+<h3 id="22-elementos-y-principios">2.2. Elementos y principios</h3>
+<p>Pressman describe la ingeniería del software como una tecnología en
+capas:</p>
+<ul>
+<li><strong>Compromiso con la calidad</strong> como base (tema 57).</li>
+<li><strong>Proceso</strong>: el marco de trabajo y sus fases.</li>
+<li><strong>Métodos</strong>: cómo hacer cada tarea técnica (análisis,
+diseño, pruebas).</li>
+<li><strong>Herramientas</strong>: soporte automatizado, como las
+herramientas CASE o los entornos integrados.</li>
+</ul>
+<p>Principios: abstracción, modularidad (tema 26), ocultación de
+información, separación de responsabilidades, reutilización,
+verificación continua y gestión del cambio. El cuerpo de conocimientos
+de la disciplina está recogido en la guía <strong>SWEBOK</strong> del
+IEEE, y los procesos del ciclo de vida, en la norma <strong>ISO/IEC/IEEE
+12207</strong>.</p>
+<h2 id="3-ciclos-de-desarrollo-del-software">3. Ciclos de desarrollo del
+software</h2>
+<p>El <strong>ciclo de vida del software</strong> es el conjunto de
+etapas por las que pasa un producto desde que se concibe hasta que se
+retira.</p>
+<h3 id="31-etapas-del-desarrollo-del-software">3.1. Etapas del
+desarrollo del software</h3>
+<ol type="1">
+<li><strong>Planificación</strong> y estudio de viabilidad (tema
+59).</li>
+<li><strong>Análisis de requisitos</strong>: qué debe hacer el sistema;
+requisitos funcionales y no funcionales (temas 50 y 51).</li>
+<li><strong>Diseño</strong>: cómo lo hará; arquitectura, datos,
+funciones e interfaces (temas 52 y 56).</li>
+<li><strong>Codificación</strong> o implementación (temas 23 a 27).</li>
+<li><strong>Pruebas</strong>: unitarias, de integración, de sistema y de
+aceptación (temas 30 y 57).</li>
+<li><strong>Implantación</strong> o despliegue, con formación de las
+personas usuarias.</li>
+<li><strong>Mantenimiento</strong>: <strong>correctivo</strong>
+(corregir errores), <strong>adaptativo</strong> (adaptarse a cambios del
+entorno), <strong>perfectivo</strong> (mejorar) y
+<strong>preventivo</strong>.</li>
+</ol>
+<p>La <strong>documentación</strong> y la <strong>gestión de la
+configuración</strong> acompañan a todas las etapas.</p>
+<h3 id="32-modelos-de-ciclo-de-vida">3.2. Modelos de ciclo de vida</h3>
+<h4 id="321-modelo-en-cascada">3.2.1. Modelo en cascada</h4>
+<p>Propuesto por <strong>Royce</strong> (1970): las etapas se suceden de
+forma lineal y cada una empieza cuando termina la anterior, con
+documentación al final de cada fase. Es fácil de planificar y controlar,
+pero rígido: los requisitos deben estar claros desde el principio y el
+cliente no ve el producto hasta el final. Su versión con
+<strong>realimentación</strong> permite volver a fases anteriores.</p>
+<h4 id="322-modelo-en-v">3.2.2. Modelo en V</h4>
+<p>Variante del modelo en cascada que asocia cada fase de desarrollo con
+una fase de prueba: los requisitos con las pruebas de aceptación, el
+diseño del sistema con las de sistema, el diseño de la arquitectura con
+las de integración y el diseño detallado con las unitarias. Pone el
+acento en la <strong>verificación y validación</strong>.</p>
+<h4 id="323-modelos-incremental-e-iterativo">3.2.3. Modelos incremental
+e iterativo</h4>
+<ul>
+<li><strong>Incremental</strong>: el producto se entrega por partes
+funcionales (incrementos), cada una con su ciclo; el cliente dispone
+pronto de una versión útil.</li>
+<li><strong>Iterativo</strong>: el producto completo se refina en
+sucesivas versiones.</li>
+<li>La combinación de ambos es la base de las metodologías ágiles y de
+RUP.</li>
+</ul>
+<h4 id="324-modelo-en-espiral">3.2.4. Modelo en espiral</h4>
+<p>Propuesto por <strong>Boehm</strong> (1986): el desarrollo avanza en
+vueltas de una espiral, y cada vuelta tiene cuatro sectores: determinar
+objetivos, <strong>analizar los riesgos</strong>, desarrollar y probar,
+y planificar la siguiente vuelta. Es adecuado para proyectos grandes y
+con mucha incertidumbre.</p>
+<h4 id="325-prototipos-y-desarrollo-rápido">3.2.5. Prototipos y
+desarrollo rápido</h4>
+<ul>
+<li><strong>Prototipado</strong>: se construye una versión simplificada
+para validar los requisitos con el cliente; puede ser
+<strong>desechable</strong> o <strong>evolutivo</strong>.</li>
+<li><strong>Desarrollo rápido de aplicaciones</strong> (RAD): ciclos muy
+cortos con herramientas de generación de código, y hoy plataformas
+<em>low-code</em>.</li>
+</ul>
+<h2 id="4-metodologías-de-desarrollo">4. Metodologías de desarrollo</h2>
+<p>Una <strong>metodología</strong> define qué hacer, cómo, cuándo y
+quién en cada fase: procesos, actividades, roles, técnicas y
+productos.</p>
+<h3 id="41-metodologías-tradicionales">4.1. Metodologías
+tradicionales</h3>
+<p>Planificación detallada, mucha documentación y procesos bien
+definidos. Adecuadas para proyectos grandes, con requisitos estables o
+en sectores regulados.</p>
+<h4 id="411-rup">4.1.1. RUP</h4>
+<p>El <strong>Proceso Unificado de Rational</strong> (Jacobson, Booch y
+Rumbaugh) es iterativo e incremental, <strong>dirigido por casos de
+uso</strong>, <strong>centrado en la arquitectura</strong> y basado en
+<strong>UML</strong> (tema 56). Tiene cuatro <strong>fases</strong>
+(inicio, elaboración, construcción y transición) y disciplinas como el
+modelado del negocio, los requisitos, el análisis y diseño, la
+implementación, las pruebas y el despliegue, que se reparten de forma
+distinta en cada fase.</p>
+<h4 id="412-msf">4.1.2. MSF</h4>
+<p><strong>Microsoft Solutions Framework</strong>: marco de Microsoft
+con un modelo de equipo de roles iguales (gestión del producto, del
+programa, desarrollo, pruebas, experiencia de usuario y entrega) y un
+proceso por fases con hitos: visión, planificación, desarrollo,
+estabilización y despliegue. Sus versiones más recientes incorporan
+prácticas ágiles.</p>
+<h3 id="42-metodologías-ágiles">4.2. Metodologías ágiles</h3>
+<h4 id="421-manifiesto-y-prácticas-habituales">4.2.1. Manifiesto y
+prácticas habituales</h4>
+<p>El <strong>Manifiesto Ágil</strong> (2001) valora más a <strong>las
+personas y sus interacciones</strong> que los procesos y las
+herramientas, el <strong>software que funciona</strong> que la
+documentación exhaustiva, la <strong>colaboración con el
+cliente</strong> que la negociación de contratos, y la <strong>respuesta
+al cambio</strong> que seguir un plan; y lo desarrolla en doce
+principios.</p>
+<p>Prácticas habituales: entregas frecuentes en iteraciones cortas,
+historias de usuario, reuniones diarias breves, equipos autoorganizados
+y multidisciplinares, integración continua, pruebas automatizadas,
+desarrollo guiado por pruebas (TDD) y mejora continua mediante
+retrospectivas.</p>
+<h4 id="422-scrum">4.2.2. Scrum</h4>
+<p>Marco ágil (Schwaber y Sutherland, guía oficial de 2020) para
+desarrollar productos complejos en iteraciones llamadas
+<strong>sprints</strong>, de una a cuatro semanas.</p>
+<ul>
+<li><strong>Roles</strong>: <em><strong>product owner</strong></em>
+(maximiza el valor y gestiona la pila del producto), <em><strong>scrum
+master</strong></em> (facilita y elimina impedimentos) y
+<strong>desarrolladores</strong>.</li>
+<li><strong>Eventos</strong>: planificación del sprint, <strong>reunión
+diaria</strong> (15 minutos), revisión del sprint y retrospectiva.</li>
+<li><strong>Artefactos</strong>: <strong>pila del producto</strong>
+(<em>product backlog</em>), <strong>pila del sprint</strong> e
+<strong>incremento</strong>, con su definición de terminado.</li>
+</ul>
+<h4 id="423-programación-extrema-xp">4.2.3. Programación extrema
+(XP)</h4>
+<p>Propuesta por <strong>Kent Beck</strong> (1999). Valores:
+comunicación, simplicidad, realimentación, valentía y respeto.
+Prácticas: <strong>programación en parejas</strong>,
+<strong>TDD</strong>, integración continua,
+<strong>refactorización</strong>, diseño simple, propiedad colectiva del
+código, entregas pequeñas, estándares de código, cliente en el sitio y
+ritmo sostenible.</p>
+<h4 id="424-kanban-y-devops">4.2.4. Kanban y DevOps</h4>
+<ul>
+<li><strong>Kanban</strong>: gestión visual del flujo de trabajo con un
+tablero (pendiente, en curso, hecho), limitando el trabajo en
+curso.</li>
+<li><strong>Lean</strong>: eliminar desperdicios.</li>
+<li><strong>DevOps</strong>: une desarrollo y operaciones con
+automatización, <strong>integración y entrega continuas</strong> (CI/CD)
+y supervisión, para desplegar con frecuencia y fiabilidad.</li>
+<li><strong>Marcos ágiles a escala</strong>, como SAFe, para grandes
+organizaciones.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Tradicionales</th>
+<th>Ágiles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planificación</td>
+<td>Detallada al inicio</td>
+<td>Adaptativa por iteraciones</td>
+</tr>
+<tr class="even">
+<td>Requisitos</td>
+<td>Estables y cerrados</td>
+<td>Cambiantes, priorizados</td>
+</tr>
+<tr class="odd">
+<td>Documentación</td>
+<td>Exhaustiva</td>
+<td>La necesaria</td>
+</tr>
+<tr class="even">
+<td>Cliente</td>
+<td>Al principio y al final</td>
+<td>Durante todo el proyecto</td>
+</tr>
+<tr class="odd">
+<td>Entregas</td>
+<td>Al final</td>
+<td>Frecuentes</td>
+</tr>
+<tr class="even">
+<td>Adecuadas para</td>
+<td>Proyectos grandes y regulados</td>
+<td>Entornos cambiantes y equipos pequeños</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-metodologías-utilizadas-en-la-unión-europea">5. Metodologías
+utilizadas en la Unión Europea</h2>
+<p>En Europa, las administraciones públicas crearon metodologías
+estructuradas para ordenar el desarrollo de sus sistemas de
+información.</p>
+<h3 id="51-merise">5.1. Merise</h3>
+<p>Metodología francesa de los años setenta y ochenta, impulsada por el
+Ministerio de Industria de Francia. Su rasgo distintivo es que separa el
+tratamiento de los <strong>datos</strong> y de los
+<strong>procesos</strong> en tres niveles de abstracción:
+<strong>conceptual</strong> (qué), <strong>organizativo o
+lógico</strong> (quién, cuándo, dónde) y <strong>físico</strong> (cómo).
+Su modelo conceptual de datos es muy similar al modelo entidad-relación
+(tema 50).</p>
+<h3 id="52-ssadm">5.2. SSADM</h3>
+<p><strong>Structured Systems Analysis and Design Method</strong>,
+metodología del Gobierno del Reino Unido (1981), obligatoria durante
+años en su Administración. Es estructurada y en cascada, y se distingue
+por usar tres vistas complementarias del sistema: el <strong>modelado
+lógico de datos</strong>, los <strong>diagramas de flujo de
+datos</strong> y la <strong>historia de la vida de las
+entidades</strong>, en una serie de módulos y etapas con productos
+definidos.</p>
+<h3 id="53-métrica-versión-3">5.3. Métrica versión 3</h3>
+<p>Metodología del <strong>Consejo Superior de Administración
+Electrónica</strong> del Gobierno de España (versión de 2001), pensada
+para el desarrollo de sistemas en la Administración pública. Rasgos
+distintivos:</p>
+<ul>
+<li>Cubre tanto el <strong>desarrollo estructurado</strong> como el
+<strong>orientado a objetos</strong>.</li>
+<li>Se organiza en <strong>procesos</strong>: <strong>Planificación de
+Sistemas de Información</strong> (PSI) y <strong>Desarrollo</strong>
+(estudio de viabilidad EVS, análisis ASI, diseño DSI, construcción CSI e
+implantación y aceptación IAS), además de <strong>Mantenimiento</strong>
+(MSI).</li>
+<li>Incluye <strong>interfaces</strong> transversales: gestión de
+proyectos, aseguramiento de la calidad, seguridad y gestión de la
+configuración.</li>
+<li>Define actividades, tareas, productos, técnicas y participantes, y
+se apoya en las normas ISO/IEC 12207 e ISO/IEC 15504.</li>
+</ul>
+<h3 id="54-otras-referencias-europeas">5.4. Otras referencias
+europeas</h3>
+<ul>
+<li><strong>PM²</strong>: metodología de gestión de proyectos de la
+<strong>Comisión Europea</strong> (2016), que combina buenas prácticas
+tradicionales con una guía ágil (PM² Agile), de uso libre.</li>
+<li>Otras metodologías nacionales históricas: <strong>V-Modell</strong>
+(Alemania), <strong>Euromethod</strong> (marco europeo para la
+contratación de sistemas de información) y <strong>PRINCE2</strong>
+(gestión de proyectos, Reino Unido).</li>
+<li>En la actualidad, las administraciones europeas combinan estas
+metodologías con prácticas ágiles y con los requisitos de seguridad e
+interoperabilidad (Esquema Nacional de Seguridad y Esquema Nacional de
+Interoperabilidad en España).</li>
+</ul>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0487 Entornos de
+Desarrollo y en el módulo de Proyecto intermodular de DAM y DAW. Los
+llevo al aula con la situación de aprendizaje que recorre todo el
+temario, «El instituto necesita una aplicación de notas», en la que el
+alumnado organiza el desarrollo de la aplicación como un proyecto real:
+compara qué modelo de ciclo de vida y qué metodología convienen, redacta
+la pila del producto con historias de usuario del profesorado y las
+familias, y trabaja en sprints de dos semanas con Scrum, con sus roles
+rotativos, un tablero Kanban en GitHub Projects y una revisión con el
+«cliente» al final de cada sprint. La evaluación es continua y
+formativa, con rúbrica, autoevaluación y coevaluación a partir de los
+resultados de aprendizaje y criterios de evaluación del módulo, y la
+inclusión se atiende con los principios del Diseño Universal para el
+Aprendizaje (DUA) y las medidas del Decreto 104/2018 y la Orden 20/2019:
+plantillas de historias de usuario, roles adaptados a cada estudiante y
+ampliación con la comparación entre Scrum y Métrica v3.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, la ingeniería del software aplica un enfoque
+sistemático al desarrollo; organiza el ciclo de vida en etapas con
+modelos como la cascada, la V, el incremental, la espiral o los
+prototipos; lo concreta en metodologías tradicionales como RUP y MSF o
+ágiles como Scrum, XP, Kanban y DevOps; y, en Europa, en metodologías
+públicas como Merise, SSADM, Métrica v3 y PM². Este tema no puede
+entenderse de forma aislada: es el marco que ordena todo el desarrollo
+de la aplicación que recibe la nota de la alumna, desde el análisis de
+los datos (tema 50) y el diseño de funciones y de objetos (temas 52 y
+56) hasta la programación (temas 23 a 27), la calidad y las pruebas
+(temas 30 y 57) y la gestión del proyecto (tema 59). Para nuestro
+alumnado de Formación Profesional, dominar estos contenidos es una
+competencia clave para su empleabilidad en un sector en constante
+evolución, como se trabaja en Entornos de Desarrollo y en el Proyecto
+intermodular de DAM y DAW, porque las empresas de desarrollo trabajan
+con metodologías, y casi todas con prácticas ágiles. Como reflexión
+personal, vivir un proyecto con sprints, revisiones y retrospectivas
+enseña al alumnado a trabajar en equipo, a recibir críticas y a mejorar,
+competencias tan valiosas como saber programar.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Pressman, R. S.; Maxim, B. R. <em>Ingeniería del software: un
+enfoque práctico</em>. McGraw-Hill.</li>
+<li>Sommerville, I. <em>Ingeniería de software</em>. Pearson.</li>
+<li>Schwaber, K.; Sutherland, J. <em>La Guía de Scrum</em> (2020).
+scrumguides.org.</li>
+<li>Beck, K. <em>Extreme Programming Explained</em>.
+Addison-Wesley.</li>
+<li>Boehm, B. W. (1988). «A Spiral Model of Software Development and
+Enhancement». <em>IEEE Computer</em>.</li>
+<li>Manifiesto por el Desarrollo Ágil de Software (agilemanifesto.org);
+SWEBOK v4 (IEEE); ISO/IEC/IEEE 12207.</li>
+<li>Métrica versión 3 (Portal de Administración Electrónica,
+administracionelectronica.gob.es); PM² (Comisión Europea).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; el software ya no puede
+ser artesanal · E: dirección decide la aplicación de notas, recoge
+requisitos, elige metodología y planifica · S: I-C-M-E.</li>
+<li><strong>Ingeniería del software</strong>: enfoque sistemático,
+disciplinado y cuantificable (IEEE 610.12) · OTAN 1968, crisis del
+software · software = programas + datos + documentación; el coste está
+en el mantenimiento · capas de Pressman: calidad, proceso, métodos,
+herramientas · principios · SWEBOK, ISO/IEC/IEEE 12207.</li>
+<li><strong>Ciclos</strong>: planificación, análisis, diseño,
+codificación, pruebas, implantación, mantenimiento (correctivo,
+adaptativo, perfectivo, preventivo) · cascada (Royce 1970), V
+(verificación), incremental e iterativo, espiral (Boehm, riesgos),
+prototipos desechables o evolutivos, RAD y low-code.</li>
+<li><strong>Metodologías</strong>: tradicionales: RUP (casos de uso,
+arquitectura, UML; inicio, elaboración, construcción, transición), MSF
+(roles iguales, fases con hitos) · ágiles: Manifiesto 2001 (personas,
+software que funciona, colaboración, cambio), Scrum (product owner,
+scrum master, desarrolladores; sprint, reunión diaria, revisión,
+retrospectiva; pilas e incremento), XP (Beck; parejas, TDD,
+refactorización), Kanban, Lean, DevOps y CI/CD · tabla comparativa.</li>
+<li><strong>Unión Europea</strong>: Merise (Francia; datos y procesos;
+conceptual, organizativo, físico) · SSADM (Reino Unido; datos lógicos,
+DFD, historia de vida de entidades) · Métrica v3 (España; estructurado y
+OO; PSI, EVS, ASI, DSI, CSI, IAS, MSI; interfaces: proyectos, calidad,
+seguridad, configuración) · PM² (Comisión Europea), V-Modell,
+Euromethod, PRINCE2.</li>
+<li><strong>Aplicación en el aula</strong>: 0487 y Proyecto intermodular
+· la aplicación de notas como proyecto Scrum: pila con historias de
+usuario, sprints, Kanban, revisión con el cliente · rúbrica,
+autoevaluación y coevaluación · DUA (Decreto 104/2018, Orden
+20/2019).</li>
+<li><strong>FIN</strong> · F: ingeniería, ciclos, metodologías, Europa ·
+I: 50 → 52/56 → 23–27 → 30/57 → 59 · N: las empresas trabajan con
+metodologías ágiles + reflexión: trabajar en equipo y mejorar.</li>
+</ol>
+</body></html>

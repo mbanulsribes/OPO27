@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 52 · Diseño lógico de funciones. Definición de funciones. Descomposición modular. Técnicas descriptivas. Documentación</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-52.pdf">Descargar PDF</a></nav><h1
+id="tema-52-diseño-lógico-de-funciones-definición-de-funciones-descomposición-modular-técnicas-descriptivas-documentación">Tema
+52. Diseño lógico de funciones. Definición de funciones. Descomposición
+modular. Técnicas descriptivas. Documentación</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>D-F-M-T-D</strong> («Dirección Fija Módulos, Traza y
+Documenta»): Diseño lógico, Funciones, Módulos, Técnicas,
+Documentación.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. El diseño lógico de funciones
+<ul>
+<li>2.1. Del análisis al diseño</li>
+<li>2.2. Principios de diseño</li>
+</ul></li>
+<li>3. Definición de funciones
+<ul>
+<li>3.1. Concepto de función</li>
+<li>3.2. Especificación de una función</li>
+</ul></li>
+<li>4. Descomposición modular
+<ul>
+<li>4.1. Concepto de módulo</li>
+<li>4.2. Acoplamiento</li>
+<li>4.3. Cohesión</li>
+<li>4.4. Otros criterios de calidad modular</li>
+<li>4.5. Estrategias de descomposición</li>
+</ul></li>
+<li>5. Técnicas descriptivas
+<ul>
+<li>5.1. Diagramas de estructura</li>
+<li>5.2. Del diagrama de flujo de datos al diagrama de estructura</li>
+<li>5.3. Otras técnicas</li>
+</ul></li>
+<li>6. Documentación</li>
+<li>7. Aplicación en el aula</li>
+<li>8. Conclusión</li>
+<li>9. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Para
+tratarlos no basta con saber qué debe hacer el sistema: hay que decidir
+cómo se reparte ese trabajo en piezas pequeñas, independientes y
+comprensibles, que puedan programarse, probarse y mantenerse por
+separado. Esa es la tarea del diseño lógico de funciones.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En el despacho de dirección, el análisis ya dijo qué debe hacer la
+aplicación de notas: registrar la nota, validarla, calcular la media y
+avisar a la familia. Ahora el diseño decide qué módulos harán cada cosa,
+cómo se comunican y en qué orden se llaman.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+diseño lógico de funciones; la definición de funciones; la
+descomposición modular y sus criterios de calidad; las técnicas
+descriptivas; la documentación; y, por último, su aplicación en el
+aula.</p>
+<h2 id="2-el-diseño-lógico-de-funciones">2. El diseño lógico de
+funciones</h2>
+<h3 id="21-del-análisis-al-diseño">2.1. Del análisis al diseño</h3>
+<p>El <strong>análisis</strong> especifica <strong>qué</strong> debe
+hacer el sistema; el <strong>diseño</strong> decide
+<strong>cómo</strong> lo hará. En el enfoque estructurado, el diseño
+parte del modelo de procesos del análisis (los <strong>diagramas de
+flujo de datos</strong>, tema 49) y del modelo de datos (tema 50) y
+obtiene:</p>
+<ul>
+<li>El <strong>diseño arquitectónico</strong>: la estructura de módulos
+y sus relaciones.</li>
+<li>El <strong>diseño de datos</strong>: el modelo lógico y físico
+(temas 53 y 55).</li>
+<li>El <strong>diseño de interfaces</strong>: con las personas usuarias
+y con otros sistemas.</li>
+<li>El <strong>diseño procedimental</strong> o detallado: los algoritmos
+de cada módulo (tema 23).</li>
+</ul>
+<p>El <strong>diseño lógico</strong> es independiente del lenguaje y de
+la plataforma concretos; el <strong>diseño físico</strong> los tiene en
+cuenta. En <strong>Métrica v3</strong>, corresponde al proceso
+<strong>DSI</strong> (Diseño del Sistema de Información), con
+actividades como definir la arquitectura, diseñar los casos de uso
+reales o los módulos, el modelo físico de datos y las interfaces.</p>
+<h3 id="22-principios-de-diseño">2.2. Principios de diseño</h3>
+<ul>
+<li><strong>Abstracción</strong>: centrarse en lo esencial y ocultar los
+detalles; abstracción procedimental, de datos y de control.</li>
+<li><strong>Refinamiento sucesivo</strong> (Wirth, 1971): descomponer de
+arriba abajo en pasos cada vez más detallados.</li>
+<li><strong>Modularidad</strong>: dividir el sistema en módulos con
+nombre propio.</li>
+<li><strong>Ocultación de información</strong> (Parnas, 1972): cada
+módulo oculta sus decisiones de diseño y solo muestra su interfaz.</li>
+<li><strong>Independencia funcional</strong>: módulos con <strong>alta
+cohesión</strong> y <strong>bajo acoplamiento</strong>.</li>
+<li><strong>Jerarquía de control</strong> y <strong>arquitectura en
+capas</strong> (presentación, lógica, datos).</li>
+</ul>
+<h2 id="3-definición-de-funciones">3. Definición de funciones</h2>
+<h3 id="31-concepto-de-función">3.1. Concepto de función</h3>
+<p>Una <strong>función</strong> del sistema es una transformación que, a
+partir de unas entradas, produce unas salidas para cumplir un objetivo
+de negocio, como <em>registrar la nota</em> o <em>calcular la media de
+la evaluación</em>. En el diseño, cada función se asigna a uno o varios
+<strong>módulos</strong>, y las funciones complejas se descomponen en
+subfunciones.</p>
+<p>Las funciones se obtienen de los <strong>requisitos
+funcionales</strong> y de los <strong>procesos</strong> del diagrama de
+flujo de datos. Se clasifican, por ejemplo, en funciones de
+<strong>entrada</strong> o captura, de <strong>proceso</strong> o
+cálculo, de <strong>salida</strong> o consulta e informes, de
+<strong>control</strong> y de <strong>mantenimiento</strong> de
+datos.</p>
+<h3 id="32-especificación-de-una-función">3.2. Especificación de una
+función</h3>
+<p>Para cada función se define:</p>
+<ul>
+<li><strong>Nombre</strong> e identificador, con un verbo y un objeto:
+<em>ValidarNota</em>.</li>
+<li><strong>Objetivo</strong> y descripción.</li>
+<li><strong>Entradas</strong> y <strong>salidas</strong>, con su tipo y
+origen o destino.</li>
+<li><strong>Precondiciones</strong> y <strong>postcondiciones</strong>:
+qué debe cumplirse antes y qué garantiza después (la nota está entre 0 y
+10).</li>
+<li><strong>Lógica</strong> o algoritmo, en pseudocódigo, tabla o árbol
+de decisión.</li>
+<li><strong>Tratamiento de errores</strong> y excepciones.</li>
+<li><strong>Restricciones</strong> de rendimiento o seguridad.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Valida una nota<span class="co">. </span>Pre<span class="co">:</span> ninguna<span class="co">.</span> Post<span class="co">:</span> devuelve true si <span class="co">0</span> <span class="er">&lt;</span><span class="co">=</span> nota <span class="er">&lt;</span><span class="co">=</span> <span class="co">10.</span> <span class="co">*/</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">boolean</span> <span class="fu">validarNota</span><span class="op">(</span><span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nota <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> nota <span class="op">&lt;=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validar_nota(nota: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Devuelve True si la nota está entre 0 y 10.&quot;&quot;&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span> <span class="op">&lt;=</span> nota <span class="op">&lt;=</span> <span class="dv">10</span></span></code></pre></div>
+<h2 id="4-descomposición-modular">4. Descomposición modular</h2>
+<h3 id="41-concepto-de-módulo">4.1. Concepto de módulo</h3>
+<p>Un <strong>módulo</strong> es una unidad de programa con nombre, que
+realiza una función bien definida, tiene una <strong>interfaz</strong>
+(entradas y salidas) y puede compilarse, probarse y mantenerse por
+separado: un procedimiento, una función, una clase o un paquete (tema
+26). Ventajas: reduce la complejidad, permite el trabajo en equipo,
+facilita la reutilización, las pruebas y el mantenimiento, y localiza
+los errores.</p>
+<h3 id="42-acoplamiento">4.2. Acoplamiento</h3>
+<p>El <strong>acoplamiento</strong> mide el grado de
+<strong>interdependencia entre módulos</strong>. Debe ser
+<strong>bajo</strong>. De mejor a peor (Yourdon y Constantine):</p>
+<ol type="1">
+<li><strong>Normal</strong> o de datos: se pasan solo los parámetros
+necesarios.</li>
+<li><strong>De marca</strong> o estampado: se pasa una estructura
+completa de la que solo se usa una parte.</li>
+<li><strong>De control</strong>: se pasa un indicador que decide qué
+hace el otro módulo.</li>
+<li><strong>Externo</strong>: dependen de un formato o dispositivo
+externo común.</li>
+<li><strong>Común</strong>: comparten datos globales.</li>
+<li><strong>De contenido</strong>: un módulo accede o modifica el
+interior de otro.</li>
+</ol>
+<h3 id="43-cohesión">4.3. Cohesión</h3>
+<p>La <strong>cohesión</strong> mide el grado de <strong>relación entre
+los elementos de un módulo</strong>. Debe ser <strong>alta</strong>. De
+mejor a peor:</p>
+<ol type="1">
+<li><strong>Funcional</strong>: todo el módulo contribuye a una única
+función (<em>CalcularMedia</em>).</li>
+<li><strong>Secuencial</strong>: la salida de una parte es la entrada de
+la siguiente.</li>
+<li><strong>Comunicacional</strong>: las partes usan los mismos
+datos.</li>
+<li><strong>Procedimental</strong>: las partes siguen un orden de
+ejecución.</li>
+<li><strong>Temporal</strong>: se ejecutan en el mismo momento
+(inicialización).</li>
+<li><strong>Lógica</strong>: hacen cosas parecidas y se elige cuál con
+un indicador.</li>
+<li><strong>Coincidental</strong>: no tienen relación.</li>
+</ol>
+<p>Truco: el buen diseño tiene <strong>cohesión alta y acoplamiento
+bajo</strong>, como un equipo de profesorado en el que cada departamento
+hace bien lo suyo y se coordina poco y con claridad.</p>
+<h3 id="44-otros-criterios-de-calidad-modular">4.4. Otros criterios de
+calidad modular</h3>
+<ul>
+<li><strong>Tamaño</strong> adecuado del módulo: comprensible de un
+vistazo.</li>
+<li><strong>Fan-out</strong> o abanico de salida (módulos a los que
+llama) moderado, y <strong>fan-in</strong> o abanico de entrada (módulos
+que lo llaman) alto en los módulos de utilidad, porque indica
+reutilización.</li>
+<li><strong>Alcance de efecto dentro del alcance de control</strong>:
+una decisión solo afecta a módulos subordinados al que la toma.</li>
+<li>Interfaces <strong>simples</strong> y <strong>sin efectos
+laterales</strong>.</li>
+<li>Evitar estructuras <strong>demasiado planas</strong> o
+<strong>demasiado profundas</strong>.</li>
+<li>En orientación a objetos, los principios <strong>SOLID</strong>
+traducen estas ideas (responsabilidad única = cohesión; inversión de
+dependencias = acoplamiento bajo) (tema 56).</li>
+</ul>
+<h3 id="45-estrategias-de-descomposición">4.5. Estrategias de
+descomposición</h3>
+<ul>
+<li><strong>Descendente</strong> (<em>top-down</em>): del problema
+general a los detalles, por refinamiento sucesivo.</li>
+<li><strong>Ascendente</strong> (<em>bottom-up</em>): de módulos básicos
+reutilizables hacia el sistema.</li>
+<li><strong>Análisis de transformación</strong>: cuando el flujo de
+datos tiene una entrada, una transformación central y una salida, se
+identifica el <strong>centro de transformación</strong> y se crean
+módulos aferentes (entrada), de transformación y eferentes
+(salida).</li>
+<li><strong>Análisis de transacción</strong>: cuando un dato de entrada
+provoca uno de varios caminos, se crea un <strong>centro de
+transacción</strong> que despacha a un módulo por cada tipo de
+transacción (por ejemplo, el menú de la aplicación).</li>
+</ul>
+<h2 id="5-técnicas-descriptivas">5. Técnicas descriptivas</h2>
+<h3 id="51-diagramas-de-estructura">5.1. Diagramas de estructura</h3>
+<p>El <strong>diagrama de estructura</strong> de
+<strong>Constantine</strong> (diseño estructurado de Yourdon y
+Constantine, 1979) es la técnica principal. Representa:</p>
+<ul>
+<li><strong>Módulos</strong> con rectángulos; los <strong>módulos
+predefinidos</strong> o de biblioteca, con doble línea lateral.</li>
+<li><strong>Llamadas</strong> o conexiones con flechas, en una jerarquía
+de arriba abajo.</li>
+<li><strong>Parámetros</strong> con pequeñas flechas: de
+<strong>datos</strong> (círculo vacío) y de <strong>control</strong> o
+indicadores (círculo relleno).</li>
+<li><strong>Iteración</strong> (flecha curva sobre las llamadas),
+<strong>decisión</strong> o llamada condicional (rombo) y, en su caso,
+módulos de datos.</li>
+</ul>
+<p>Ejemplo: <em>GestionarNotas</em> llama a <em>LeerNota</em>,
+<em>ValidarNota</em>, <em>GuardarNota</em>, <em>CalcularMedia</em> y
+<em>AvisarFamilia</em>; <em>ValidarNota</em> devuelve un indicador de
+nota correcta.</p>
+<h3
+id="52-del-diagrama-de-flujo-de-datos-al-diagrama-de-estructura">5.2.
+Del diagrama de flujo de datos al diagrama de estructura</h3>
+<ol type="1">
+<li>Revisar y refinar el diagrama de flujo de datos del análisis.</li>
+<li>Decidir si el flujo es de <strong>transformación</strong> o de
+<strong>transacción</strong>.</li>
+<li>Identificar el centro de transformación o de transacción.</li>
+<li>Construir el primer nivel del diagrama de estructura.</li>
+<li>Descomponer cada rama en módulos subordinados.</li>
+<li><strong>Refinar</strong> con los criterios de cohesión,
+acoplamiento, fan-in y fan-out.</li>
+<li>Especificar cada módulo.</li>
+</ol>
+<h3 id="53-otras-técnicas">5.3. Otras técnicas</h3>
+<ul>
+<li><strong>Pseudocódigo</strong>, <strong>diagramas de flujo</strong>
+(ordinogramas), <strong>diagramas de Nassi-Shneiderman</strong> y
+<strong>Jackson</strong> para la lógica interna de cada módulo (tema
+23).</li>
+<li><strong>Tablas de decisión</strong> y <strong>árboles de
+decisión</strong> para la lógica con muchas condiciones.</li>
+<li><strong>Diagramas HIPO</strong> (jerarquía más
+entrada-proceso-salida) de IBM.</li>
+<li><strong>Diagrama de Warnier-Orr</strong>, para estructuras
+jerárquicas de datos y procesos.</li>
+<li><strong>Diagramas de transición de estados</strong> para el
+comportamiento dependiente del estado.</li>
+<li>En el enfoque orientado a objetos: <strong>diagramas de
+secuencia</strong>, <strong>actividad</strong> y
+<strong>componentes</strong> UML (tema 56).</li>
+</ul>
+<h2 id="6-documentación">6. Documentación</h2>
+<p>La documentación del diseño forma parte de la <strong>especificación
+del diseño</strong>, base para la codificación y el mantenimiento:</p>
+<ul>
+<li><strong>Descripción de la arquitectura</strong> y diagramas de
+estructura completos.</li>
+<li><strong>Especificación de cada módulo</strong>: nombre, función,
+interfaz (parámetros de entrada y salida y su tipo), precondiciones y
+postcondiciones, módulos que llama y que lo llaman, datos que usa,
+lógica en pseudocódigo y tratamiento de errores.</li>
+<li><strong>Matriz de trazabilidad</strong> entre requisitos, funciones
+y módulos.</li>
+<li><strong>Especificación de interfaces</strong> y del <strong>plan de
+pruebas</strong> de integración (tema 30).</li>
+<li>Se mantiene con <strong>control de versiones</strong> y se apoya en
+herramientas <strong>CASE</strong> (tema 58), generadores de
+documentación como <strong>Javadoc</strong>, <strong>Doxygen</strong> o
+las <em>docstrings</em> de Python con <strong>Sphinx</strong>, y
+documentación en <strong>Markdown</strong> junto al código.</li>
+</ul>
+<p>En Métrica v3, estos productos se obtienen en el proceso
+<strong>DSI</strong> y se completan en <strong>CSI</strong>
+(construcción).</p>
+<h2 id="7-aplicación-en-el-aula">7. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0485 Programación y 0487
+Entornos de Desarrollo de DAM y DAW. Los llevo al aula con la situación
+de aprendizaje que recorre todo el temario, «El instituto necesita una
+aplicación de notas», en la que el alumnado parte del diagrama de flujo
+de datos de la aplicación, dibuja su diagrama de estructura con el menú
+como centro de transacción y los módulos de leer, validar, guardar,
+calcular la media y avisar a la familia, especifica cada módulo con su
+interfaz y sus precondiciones, y después lo programa en Java y en
+Python, comprobando la cohesión y el acoplamiento de su propio código.
+La evaluación es continua y formativa, con rúbrica, autoevaluación y
+coevaluación a partir de los resultados de aprendizaje y criterios de
+evaluación del módulo, y la inclusión se atiende con los principios del
+Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto
+104/2018 y la Orden 20/2019: plantillas de especificación, diagramas
+parcialmente resueltos y ampliación con la refactorización de un código
+muy acoplado.</p>
+<h2 id="8-conclusión">8. Conclusión</h2>
+<p>Como hemos visto, el diseño lógico de funciones transforma el qué del
+análisis en el cómo, definiendo cada función con sus entradas, salidas y
+condiciones, descomponiendo el sistema en módulos con cohesión alta y
+acoplamiento bajo mediante el análisis de transformación y de
+transacción, representándolo con diagramas de estructura y otras
+técnicas, y documentándolo para su construcción y mantenimiento. Este
+tema no puede entenderse de forma aislada: parte del análisis de datos y
+de procesos (temas 49 y 50), forma parte de las metodologías del tema
+48, se convierte en código con la programación estructurada y modular
+(temas 25 y 26) y se verifica con las pruebas (temas 30 y 57), para que
+la nota de la alumna pase por módulos que hacen bien cada paso de su
+viaje. Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en Programación y Entornos de
+Desarrollo de DAM y DAW, porque un código bien dividido es el que se
+puede mantener, probar y ampliar en una empresa. Como reflexión
+personal, pedir al alumnado que diseñe antes de programar le enseña que
+dibujar diez minutos ahorra horas de errores.</p>
+<h2 id="9-bibliografía-webgrafía-y-normativa">9. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Yourdon, E.; Constantine, L. L. <em>Structured Design</em>. Prentice
+Hall, 1979.</li>
+<li>Parnas, D. L. (1972). «On the Criteria To Be Used in Decomposing
+Systems into Modules». <em>Communications of the ACM</em>.</li>
+<li>Wirth, N. (1971). «Program Development by Stepwise Refinement».
+<em>Communications of the ACM</em>.</li>
+<li>Pressman, R. S.; Maxim, B. R. <em>Ingeniería del software: un
+enfoque práctico</em>. McGraw-Hill.</li>
+<li>Page-Jones, M. <em>The Practical Guide to Structured Systems
+Design</em>. Prentice Hall.</li>
+<li>Métrica versión 3: proceso DSI y técnica de diagrama de estructura
+(administracionelectronica.gob.es).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; repartir el trabajo en
+piezas pequeñas · E: el análisis dijo qué (registrar, validar, media,
+avisar); el diseño decide qué módulos y cómo se llaman · S:
+D-F-M-T-D.</li>
+<li><strong>Diseño lógico</strong>: qué → cómo · arquitectónico, datos,
+interfaces, procedimental · lógico (independiente) frente a físico ·
+Métrica v3: DSI · principios: abstracción, refinamiento (Wirth),
+modularidad, ocultación (Parnas), independencia funcional, capas.</li>
+<li><strong>Funciones</strong>: transformación entradas → salidas · de
+requisitos y DFD · entrada, proceso, salida, control, mantenimiento ·
+especificación: nombre verbo + objeto, objetivo, E/S, pre y
+postcondiciones, lógica, errores, restricciones · validarNota en Java y
+Python.</li>
+<li><strong>Descomposición modular</strong>: módulo = nombre + función +
+interfaz · acoplamiento bajo: datos, marca, control, externo, común,
+contenido · cohesión alta: funcional, secuencial, comunicacional,
+procedimental, temporal, lógica, coincidental · fan-in alto, fan-out
+moderado, efecto dentro del control, SOLID · descendente, ascendente,
+transformación (aferente, transformación, eferente), transacción.</li>
+<li><strong>Técnicas</strong>: diagrama de estructura de Constantine
+(módulos, llamadas, parámetros de datos y control, iteración, decisión)
+· DFD → estructura en 7 pasos · pseudocódigo, Nassi-Shneiderman,
+Jackson, tablas y árboles de decisión, HIPO, Warnier-Orr, estados,
+UML.</li>
+<li><strong>Documentación</strong>: arquitectura + diagramas +
+especificación de cada módulo + trazabilidad + interfaces + pruebas de
+integración · versiones, CASE, Javadoc, Doxygen, Sphinx, Markdown · DSI
+y CSI.</li>
+<li><strong>Aplicación en el aula</strong>: 0485 y 0487 · diagrama de
+estructura de la aplicación de notas con el menú como transacción,
+especificar y programar en Java y Python · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: diseño, funciones, módulos, técnicas,
+documentación · I: 49/50 → 48 → 25/26 → 30/57 · N: código bien dividido
+= mantenible + reflexión: diez minutos de diseño ahorran horas.</li>
+</ol>
+</body></html>

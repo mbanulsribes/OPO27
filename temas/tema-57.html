@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 57 · Calidad del software. Factores y métricas. Estrategias de prueba</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-57.pdf">Descargar PDF</a></nav><h1
+id="tema-57-calidad-del-software-factores-y-métricas-estrategias-de-prueba">Tema
+57. Calidad del software. Factores y métricas. Estrategias de
+prueba</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>C-F-M-P</strong> («Con Factores Medimos y Probamos»): Calidad,
+Factores, Métricas, Pruebas.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Calidad del software
+<ul>
+<li>2.1. Concepto de calidad</li>
+<li>2.2. Gestión y aseguramiento de la calidad</li>
+<li>2.3. Normas y modelos de calidad</li>
+</ul></li>
+<li>3. Factores de calidad
+<ul>
+<li>3.1. Modelo de McCall</li>
+<li>3.2. Modelo ISO/IEC 25010</li>
+</ul></li>
+<li>4. Métricas del software
+<ul>
+<li>4.1. Concepto y clasificación</li>
+<li>4.2. Métricas de tamaño</li>
+<li>4.3. Métricas de complejidad</li>
+<li>4.4. Métricas de diseño orientado a objetos</li>
+<li>4.5. Métricas de proceso y de producto en uso</li>
+</ul></li>
+<li>5. Estrategias de prueba
+<ul>
+<li>5.1. Principios de las pruebas</li>
+<li>5.2. Técnicas de diseño de casos de prueba</li>
+<li>5.3. Niveles de prueba</li>
+<li>5.4. Tipos de prueba</li>
+<li>5.5. Automatización y herramientas</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Un
+software que falla, que es lento o que expone datos personales puede
+causar daños graves, y corregir un error es mucho más caro cuanto más
+tarde se detecta. Por eso la calidad no se añade al final, sino que se
+planifica, se mide y se comprueba durante todo el desarrollo.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En el despacho de dirección se exige que la aplicación de notas no
+pierda ni cambie ese 8, que responda rápido en la semana de
+evaluaciones, que sea fácil de usar y que proteja los datos de la
+alumna. Para garantizarlo hay que definir factores de calidad, medirlos
+con métricas y diseñar una estrategia de pruebas.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: la
+calidad del software y sus normas; los factores de calidad; las métricas
+del software; las estrategias de prueba; y, por último, su aplicación en
+el aula.</p>
+<h2 id="2-calidad-del-software">2. Calidad del software</h2>
+<h3 id="21-concepto-de-calidad">2.1. Concepto de calidad</h3>
+<p>La norma <strong>ISO 9000</strong> define la calidad como el grado en
+que un conjunto de características inherentes cumple con los requisitos.
+Aplicada al software, es la concordancia con los <strong>requisitos
+funcionales</strong> y <strong>no funcionales</strong> explícitos, con
+los estándares de desarrollo y con las características implícitas que se
+esperan de todo software profesional (Pressman).</p>
+<p>Se distinguen la <strong>calidad interna</strong> (del código y el
+diseño), la <strong>externa</strong> (del comportamiento al ejecutarse)
+y la <strong>calidad en uso</strong> (la que percibe la persona usuaria
+en su contexto). El <strong>coste de la calidad</strong> incluye los
+costes de <strong>prevención</strong>, de <strong>evaluación</strong> y
+de <strong>fallos</strong> internos y externos.</p>
+<h3 id="22-gestión-y-aseguramiento-de-la-calidad">2.2. Gestión y
+aseguramiento de la calidad</h3>
+<ul>
+<li><strong>Planificación de la calidad</strong>: definir los objetivos,
+estándares y procedimientos en un <strong>plan de calidad</strong>.</li>
+<li><strong>Aseguramiento de la calidad</strong> (SQA): actividades
+sistemáticas para garantizar que el proceso y el producto cumplen los
+estándares (auditorías, revisiones).</li>
+<li><strong>Control de la calidad</strong>: verificar los productos
+concretos con <strong>revisiones</strong> técnicas,
+<strong>inspecciones</strong>, <em>walkthroughs</em> y
+<strong>pruebas</strong>.</li>
+<li><strong>Verificación</strong> (¿construimos el producto
+correctamente?) y <strong>validación</strong> (¿construimos el producto
+correcto?) (Boehm).</li>
+<li><strong>Mejora continua</strong>: ciclo <strong>PDCA</strong> de
+Deming (planificar, hacer, comprobar, actuar).</li>
+</ul>
+<h3 id="23-normas-y-modelos-de-calidad">2.3. Normas y modelos de
+calidad</h3>
+<ul>
+<li><strong>ISO 9001</strong>: sistema de gestión de la calidad de
+cualquier organización.</li>
+<li><strong>ISO/IEC 25000 (SQuaRE)</strong>: familia de normas de
+requisitos y evaluación de la calidad del producto software, que incluye
+el modelo <strong>ISO/IEC 25010</strong> y la ISO/IEC 25040 de
+evaluación.</li>
+<li><strong>ISO/IEC/IEEE 29119</strong>: pruebas del software.</li>
+<li><strong>ISO/IEC/IEEE 12207</strong>: procesos del ciclo de
+vida.</li>
+<li><strong>CMMI</strong> (SEI): modelo de <strong>madurez</strong> de
+los procesos en cinco niveles: inicial, gestionado, definido, gestionado
+cuantitativamente y en optimización.</li>
+<li><strong>ISO/IEC 33000</strong> (antes <strong>SPICE</strong>,
+ISO/IEC 15504): evaluación de procesos.</li>
+<li>En España, <strong>Métrica v3</strong> incluye la interfaz de
+<strong>aseguramiento de la calidad</strong> (tema 48), y el
+<strong>Esquema Nacional de Seguridad</strong> marca requisitos para el
+software de la Administración.</li>
+</ul>
+<h2 id="3-factores-de-calidad">3. Factores de calidad</h2>
+<h3 id="31-modelo-de-mccall">3.1. Modelo de McCall</h3>
+<p><strong>McCall</strong> (1977) organiza 11 <strong>factores</strong>
+en tres perspectivas, cada uno medido con <strong>criterios</strong> y
+métricas:</p>
+<ul>
+<li><strong>Operación del producto</strong>: corrección, fiabilidad,
+eficiencia, integridad y facilidad de uso.</li>
+<li><strong>Revisión del producto</strong>: facilidad de mantenimiento,
+flexibilidad y facilidad de prueba.</li>
+<li><strong>Transición del producto</strong>: portabilidad, reusabilidad
+e interoperabilidad.</li>
+</ul>
+<p>Otros modelos clásicos son el de <strong>Boehm</strong> (1978) y
+<strong>FURPS</strong> de Hewlett-Packard (funcionalidad, usabilidad,
+fiabilidad, rendimiento y soporte).</p>
+<h3 id="32-modelo-isoiec-25010">3.2. Modelo ISO/IEC 25010</h3>
+<p>El modelo de calidad del producto actual (versión de 2023) define
+nueve <strong>características</strong>, cada una con
+subcaracterísticas:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Subcaracterísticas principales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adecuación funcional</td>
+<td>Completitud, corrección, pertinencia</td>
+</tr>
+<tr class="even">
+<td>Eficiencia de desempeño</td>
+<td>Comportamiento temporal, uso de recursos, capacidad</td>
+</tr>
+<tr class="odd">
+<td>Compatibilidad</td>
+<td>Coexistencia, interoperabilidad</td>
+</tr>
+<tr class="even">
+<td>Capacidad de interacción (usabilidad)</td>
+<td>Facilidad de aprendizaje y de uso, protección frente a errores,
+inclusividad, autodescripción</td>
+</tr>
+<tr class="odd">
+<td>Fiabilidad</td>
+<td>Ausencia de fallos, disponibilidad, tolerancia a fallos,
+recuperabilidad</td>
+</tr>
+<tr class="even">
+<td>Seguridad</td>
+<td>Confidencialidad, integridad, no repudio, responsabilidad,
+autenticidad, resistencia</td>
+</tr>
+<tr class="odd">
+<td>Mantenibilidad</td>
+<td>Modularidad, reusabilidad, analizabilidad, modificabilidad,
+capacidad de prueba</td>
+</tr>
+<tr class="even">
+<td>Flexibilidad (portabilidad)</td>
+<td>Adaptabilidad, escalabilidad, instalabilidad, reemplazabilidad</td>
+</tr>
+<tr class="odd">
+<td>Protección (<em>safety</em>)</td>
+<td>Restricción operativa, identificación de riesgos, protección ante
+fallos, avisos</td>
+</tr>
+</tbody>
+</table>
+<p>El modelo de <strong>calidad en uso</strong> valora la efectividad,
+la eficiencia, la satisfacción, la ausencia de riesgos y la cobertura
+del contexto. En la aplicación de notas, la <strong>seguridad</strong> y
+la <strong>fiabilidad</strong> son críticas, porque se tratan datos
+personales de menores protegidos por el RGPD y la LOPDGDD.</p>
+<h2 id="4-métricas-del-software">4. Métricas del software</h2>
+<h3 id="41-concepto-y-clasificación">4.1. Concepto y clasificación</h3>
+<p>Una <strong>métrica</strong> es una medida cuantitativa del grado en
+que un sistema, componente o proceso posee un atributo. Permiten
+<strong>estimar</strong>, <strong>controlar</strong> y
+<strong>mejorar</strong>. El enfoque <strong>GQM</strong> (<em>goal,
+question, metric</em>) de Basili parte de un objetivo, plantea preguntas
+y define las métricas que las responden.</p>
+<p>Se clasifican en métricas de <strong>producto</strong> (tamaño,
+complejidad, diseño), de <strong>proceso</strong> (esfuerzo, defectos
+por fase) y de <strong>proyecto</strong> (coste, plazo); y en
+<strong>directas</strong> (líneas de código, número de errores) e
+<strong>indirectas</strong> (calidad, mantenibilidad).</p>
+<h3 id="42-métricas-de-tamaño">4.2. Métricas de tamaño</h3>
+<ul>
+<li><strong>Líneas de código</strong> (LOC, KLOC): sencillas, pero
+dependen del lenguaje; permiten calcular la productividad (LOC por
+persona y mes) y la densidad de defectos (errores por KLOC).</li>
+<li><strong>Puntos de función</strong> (Albrecht, IBM, 1979; normas
+IFPUG y COSMIC): miden la funcionalidad desde el punto de vista de la
+persona usuaria, independientemente del lenguaje. Cuentan las
+<strong>entradas</strong>, <strong>salidas</strong>,
+<strong>consultas</strong>, <strong>ficheros lógicos internos</strong> y
+<strong>ficheros de interfaz externos</strong>, con su complejidad, y
+los ajustan con 14 factores. Se usan para estimar (tema 59).</li>
+<li><strong>Puntos de casos de uso</strong> (Karner) en desarrollos
+orientados a objetos.</li>
+</ul>
+<h3 id="43-métricas-de-complejidad">4.3. Métricas de complejidad</h3>
+<ul>
+<li><strong>Complejidad ciclomática</strong> de <strong>McCabe</strong>
+(1976): número de caminos independientes del grafo de flujo de un
+módulo. Se calcula como <strong>V(G) = A − N + 2</strong> (aristas menos
+nodos más dos) o como el número de <strong>condiciones simples más
+uno</strong>. Un valor mayor que 10 indica un módulo difícil de probar y
+mantener; además, V(G) es el número mínimo de casos de prueba del
+<strong>camino básico</strong>.</li>
+<li><strong>Métricas de Halstead</strong> (1977): a partir del número de
+operadores y operandos, calculan la longitud, el volumen, la dificultad
+y el esfuerzo del programa.</li>
+<li><strong>Índice de mantenibilidad</strong>, que combina las
+anteriores con las líneas de código.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// V(G) = 3 (dos condiciones + 1): hacen falta al menos 3 casos de prueba</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">String</span> <span class="fu">calificar</span><span class="op">(</span><span class="dt">double</span> nota<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>nota <span class="op">&lt;</span> <span class="dv">5</span><span class="op">)</span> <span class="cf">return</span> <span class="st">&quot;Suspenso&quot;</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>nota <span class="op">&lt;</span> <span class="dv">9</span><span class="op">)</span> <span class="cf">return</span> <span class="st">&quot;Aprobado&quot;</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;Sobresaliente&quot;</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="44-métricas-de-diseño-orientado-a-objetos">4.4. Métricas de
+diseño orientado a objetos</h3>
+<p>Las métricas <strong>CK</strong> de <strong>Chidamber y
+Kemerer</strong> (1994):</p>
+<ul>
+<li><strong>WMC</strong>: métodos ponderados por clase.</li>
+<li><strong>DIT</strong>: profundidad en el árbol de herencia.</li>
+<li><strong>NOC</strong>: número de hijos.</li>
+<li><strong>CBO</strong>: acoplamiento entre objetos.</li>
+<li><strong>RFC</strong>: respuesta de una clase.</li>
+<li><strong>LCOM</strong>: falta de cohesión en los métodos.</li>
+</ul>
+<p>Cuanto menores sean CBO y LCOM, mejor (bajo acoplamiento y alta
+cohesión, tema 52). También se usan las métricas <strong>MOOD</strong>
+(factores de encapsulamiento, herencia y polimorfismo).</p>
+<h3 id="45-métricas-de-proceso-y-de-producto-en-uso">4.5. Métricas de
+proceso y de producto en uso</h3>
+<ul>
+<li><strong>Densidad de defectos</strong> y <strong>eficacia en la
+eliminación de defectos</strong> (DRE).</li>
+<li><strong>Cobertura de pruebas</strong>: de sentencias, de ramas o de
+condiciones.</li>
+<li><strong>Tiempo medio entre fallos</strong> (MTBF), <strong>tiempo
+medio de reparación</strong> (MTTR) y
+<strong>disponibilidad</strong>.</li>
+<li>Métricas de <strong>DevOps</strong> (DORA): frecuencia de
+despliegue, tiempo de entrega, tasa de fallos en los cambios y tiempo de
+recuperación.</li>
+<li><strong>Deuda técnica</strong>, duplicación y <em>code smells</em>,
+medidos con herramientas como <strong>SonarQube</strong>.</li>
+</ul>
+<h2 id="5-estrategias-de-prueba">5. Estrategias de prueba</h2>
+<h3 id="51-principios-de-las-pruebas">5.1. Principios de las
+pruebas</h3>
+<p><strong>Probar</strong> es ejecutar un programa con la intención de
+<strong>encontrar errores</strong> (Myers). Un buen caso de prueba es el
+que tiene alta probabilidad de encontrar un error no descubierto.
+Principios del ISTQB:</p>
+<ul>
+<li>Las pruebas muestran la presencia de defectos, no su ausencia.</li>
+<li>Las pruebas exhaustivas son imposibles.</li>
+<li>Probar pronto ahorra tiempo y dinero (<em>shift left</em>).</li>
+<li>Los defectos se agrupan: unos pocos módulos concentran la mayoría
+(Pareto).</li>
+<li>La paradoja del pesticida: los mismos casos dejan de encontrar
+errores.</li>
+<li>Las pruebas dependen del contexto.</li>
+<li>La falacia de la ausencia de errores: un sistema sin errores puede
+no servir a la persona usuaria.</li>
+</ul>
+<p>Se distinguen <strong>error</strong> (equivocación humana),
+<strong>defecto</strong> (fallo en el código) y <strong>fallo</strong>
+(comportamiento incorrecto al ejecutar). Un <strong>caso de
+prueba</strong> define las entradas, las condiciones de ejecución y el
+<strong>resultado esperado</strong>.</p>
+<h3 id="52-técnicas-de-diseño-de-casos-de-prueba">5.2. Técnicas de
+diseño de casos de prueba</h3>
+<ul>
+<li><strong>Caja blanca</strong> o estructurales (conocen el código):
+<strong>camino básico</strong> con la complejidad ciclomática, cobertura
+de <strong>sentencias</strong>, <strong>decisiones</strong> y
+<strong>condiciones</strong>, prueba de <strong>bucles</strong> y de
+<strong>flujo de datos</strong>.</li>
+<li><strong>Caja negra</strong> o funcionales (solo la especificación):
+<strong>particiones de equivalencia</strong>, <strong>análisis de
+valores límite</strong>, <strong>tablas de decisión</strong>,
+<strong>transición de estados</strong>, <strong>casos de uso</strong> y
+<strong>conjetura de errores</strong>. Para la nota: clases válida [0,
+10] e inválidas (&lt; 0 y &gt; 10), y valores límite −0,01, 0, 10 y
+10,01, y 4,99 y 5 para el aprobado.</li>
+<li><strong>Basadas en la experiencia</strong>: pruebas
+exploratorias.</li>
+</ul>
+<h3 id="53-niveles-de-prueba">5.3. Niveles de prueba</h3>
+<p>Siguen el <strong>modelo en V</strong> (tema 48):</p>
+<ol type="1">
+<li><strong>Unitarias</strong>: cada módulo o clase por separado, con
+<strong>controladores</strong> (<em>drivers</em>) y
+<strong>sustitutos</strong> (<em>stubs</em>, <em>mocks</em>).</li>
+<li><strong>De integración</strong>: la interacción entre módulos, de
+forma <strong>incremental</strong>, ya sea <strong>descendente</strong>,
+<strong>ascendente</strong> o <strong>sándwich</strong>, o <strong>no
+incremental</strong> (<em>big bang</em>).</li>
+<li><strong>De sistema</strong>: el sistema completo frente a los
+requisitos funcionales y no funcionales.</li>
+<li><strong>De aceptación</strong>: las personas usuarias validan el
+sistema; pruebas <strong>alfa</strong> (en el entorno de desarrollo) y
+<strong>beta</strong> (en su entorno real).</li>
+</ol>
+<h3 id="54-tipos-de-prueba">5.4. Tipos de prueba</h3>
+<ul>
+<li><strong>Funcionales</strong>.</li>
+<li><strong>No funcionales</strong>: de <strong>rendimiento</strong>,
+<strong>carga</strong> y <strong>estrés</strong> (toda la semana de
+evaluaciones a la vez), de <strong>usabilidad</strong> y
+<strong>accesibilidad</strong> (WCAG 2.2, Real Decreto 1112/2018), de
+<strong>seguridad</strong> (OWASP), de <strong>compatibilidad</strong> y
+de <strong>recuperación</strong>.</li>
+<li><strong>De regresión</strong>: tras cada cambio, para comprobar que
+no se ha estropeado lo que funcionaba.</li>
+<li><strong>De humo</strong> (<em>smoke</em>): verificación rápida tras
+un despliegue.</li>
+<li><strong>Estáticas</strong>: revisiones e inspecciones del código y
+análisis estático, sin ejecutarlo.</li>
+</ul>
+<h3 id="55-automatización-y-herramientas">5.5. Automatización y
+herramientas</h3>
+<ul>
+<li><strong>Desarrollo guiado por pruebas</strong> (TDD): escribir la
+prueba, verla fallar, programar lo mínimo y refactorizar (rojo, verde,
+refactorizar). <strong>BDD</strong> con escenarios en lenguaje natural
+(Gherkin).</li>
+<li><strong>Herramientas</strong>: <strong>JUnit 5</strong> y
+<strong>Mockito</strong> en Java, <strong>pytest</strong> en Python,
+<strong>Selenium</strong> y <strong>Playwright</strong> para interfaces
+web, <strong>JMeter</strong> para carga, <strong>JaCoCo</strong> y
+<strong>coverage.py</strong> para la cobertura y
+<strong>SonarQube</strong> para la calidad del código.</li>
+<li><strong>Integración continua</strong> (GitHub Actions, Jenkins): las
+pruebas se ejecutan en cada cambio.</li>
+<li>Gestión de incidencias y del plan de pruebas con herramientas como
+Jira o GitHub Issues, documentados según la ISO/IEC/IEEE 29119.</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pytest</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> notas <span class="im">import</span> calificar</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(<span class="st">&quot;nota, esperado&quot;</span>, [</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">4.99</span>, <span class="st">&quot;Suspenso&quot;</span>), (<span class="dv">5</span>, <span class="st">&quot;Aprobado&quot;</span>), (<span class="fl">8.99</span>, <span class="st">&quot;Aprobado&quot;</span>), (<span class="dv">9</span>, <span class="st">&quot;Sobresaliente&quot;</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_valores_limite(nota, esperado):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> calificar(nota) <span class="op">==</span> esperado</span></code></pre></div>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0487 Entornos de
+Desarrollo y 0485 Programación de DAM y DAW. Los llevo al aula con la
+situación de aprendizaje que recorre todo el temario, «El instituto
+necesita una aplicación de notas», en la que el alumnado define los
+requisitos de calidad de la aplicación con la ISO/IEC 25010, calcula la
+complejidad ciclomática de sus métodos, diseña casos de prueba con
+particiones de equivalencia y valores límite para la nota, los
+automatiza con JUnit y pytest, mide la cobertura y analiza su código con
+SonarQube en un flujo de integración continua en GitHub Actions. La
+evaluación es continua y formativa, con rúbrica, autoevaluación y
+coevaluación a partir de los resultados de aprendizaje y criterios de
+evaluación del módulo, y la inclusión se atiende con los principios del
+Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto
+104/2018 y la Orden 20/2019: plantillas de casos de prueba, parejas de
+prueba cruzada y ampliación con pruebas de carga o de accesibilidad.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, la calidad del software es el cumplimiento de los
+requisitos explícitos e implícitos, se gestiona con el aseguramiento y
+el control de la calidad y se apoya en normas como ISO 9001, la familia
+ISO/IEC 25000 o CMMI; se concreta en factores como los de McCall o las
+características de la ISO/IEC 25010; se mide con métricas de tamaño,
+complejidad, diseño orientado a objetos y proceso; y se comprueba con
+una estrategia de pruebas que combina técnicas de caja blanca y caja
+negra, niveles del modelo en V, distintos tipos de prueba y su
+automatización. Este tema no puede entenderse de forma aislada: forma
+parte del ciclo de vida y de las metodologías (tema 48), mide la calidad
+de los diseños de funciones y de objetos (temas 52 y 56), se aplica a
+los programas de los temas 23 a 27 con la prueba y la documentación del
+tema 30 y se planifica en la gestión del proyecto (tema 59), para que la
+nota de la alumna llegue intacta, a tiempo y protegida al móvil de su
+familia. Para nuestro alumnado de Formación Profesional, dominar estos
+contenidos es una competencia clave para su empleabilidad en un sector
+en constante evolución, como se trabaja en Entornos de Desarrollo y
+Programación de DAM y DAW, porque las empresas exigen código probado,
+medido e integrado de forma continua, y el puesto de tester o QA es una
+salida profesional en sí misma. Como reflexión personal, cuando el
+alumnado escribe la prueba antes que el código aprende a pensar en los
+casos que fallan, que es el primer paso para programar con
+responsabilidad.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Pressman, R. S.; Maxim, B. R. <em>Ingeniería del software: un
+enfoque práctico</em>. McGraw-Hill.</li>
+<li>Myers, G. J.; Badgett, T.; Sandler, C. <em>The Art of Software
+Testing</em>. Wiley.</li>
+<li>McCabe, T. J. (1976). «A Complexity Measure». <em>IEEE Transactions
+on Software Engineering</em>.</li>
+<li>Chidamber, S. R.; Kemerer, C. F. (1994). «A Metrics Suite for Object
+Oriented Design». <em>IEEE Transactions on Software
+Engineering</em>.</li>
+<li>Piattini, M. y otros. <em>Calidad de sistemas informáticos</em>.
+Ra-Ma.</li>
+<li>ISTQB, <em>Programa de estudio de nivel básico</em> (istqb.org);
+ISO/IEC 25010:2023 (iso25000.com); ISO/IEC/IEEE 29119; CMMI.</li>
+<li>Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD);
+Real Decreto 1112/2018, de accesibilidad de sitios web y aplicaciones
+móviles del sector público.</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 450/2010 (DAM), RD 686/2010 (DAW) y RD 405/2023; currículos de la
+Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; corregir tarde es caro ·
+E: que no se pierda el 8, que vaya rápido, sea fácil y proteja los datos
+· S: C-F-M-P.</li>
+<li><strong>Calidad</strong>: ISO 9000, requisitos explícitos e
+implícitos · interna, externa, en uso · coste: prevención, evaluación,
+fallos · plan, SQA, control (revisiones, inspecciones, pruebas) ·
+verificación y validación (Boehm) · PDCA · ISO 9001, ISO/IEC 25000
+SQuaRE, 29119, 12207, CMMI (5 niveles), ISO/IEC 33000 (SPICE), Métrica
+v3, ENS.</li>
+<li><strong>Factores</strong>: McCall: operación (corrección,
+fiabilidad, eficiencia, integridad, uso), revisión (mantenimiento,
+flexibilidad, prueba), transición (portabilidad, reusabilidad,
+interoperabilidad) · Boehm, FURPS · ISO/IEC 25010: 9 características
+(adecuación funcional, eficiencia, compatibilidad, interacción,
+fiabilidad, seguridad, mantenibilidad, flexibilidad, protección) +
+calidad en uso · RGPD.</li>
+<li><strong>Métricas</strong>: GQM (Basili) · producto, proceso,
+proyecto; directas e indirectas · LOC, puntos de función (Albrecht;
+entradas, salidas, consultas, ficheros internos y externos), puntos de
+casos de uso · McCabe V(G) = A − N + 2 = condiciones + 1, &gt; 10 malo ·
+Halstead · CK: WMC, DIT, NOC, CBO, RFC, LCOM · DRE, cobertura, MTBF,
+MTTR, DORA, deuda técnica, SonarQube.</li>
+<li><strong>Pruebas</strong>: probar = encontrar errores (Myers) · 7
+principios ISTQB · error, defecto, fallo · caja blanca (camino básico,
+coberturas, bucles) y caja negra (particiones, valores límite: 0, 10,
+4,99 y 5) · unitarias (drivers, stubs, mocks), integración (descendente,
+ascendente, sándwich, big bang), sistema, aceptación (alfa, beta) ·
+funcionales, rendimiento, carga, estrés, usabilidad, accesibilidad,
+seguridad, regresión, humo, estáticas · TDD, BDD, JUnit, pytest,
+Selenium, JMeter, JaCoCo, CI.</li>
+<li><strong>Aplicación en el aula</strong>: 0487 y 0485 · requisitos
+ISO/IEC 25010, McCabe, valores límite de la nota, JUnit y pytest,
+cobertura, SonarQube y GitHub Actions · rúbrica, autoevaluación y
+coevaluación · DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: calidad, factores, métricas, pruebas · I:
+48 → 52/56 → 23–27/30 → 59 · N: código probado y CI; tester/QA como
+salida + reflexión: la prueba antes que el código.</li>
+</ol>
+</body></html>

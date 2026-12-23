@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1719"><title>Tema 50 · Análisis de sistemas: modelización conceptual de datos. Técnicas descriptivas. Documentación</title><link rel="stylesheet" href="../assets/tema.css"></head><body><nav class="site-nav"><a class="btn btn-sec" href="../index.html">← Todos los temas</a><a class="btn btn-main" href="pdf/tema-50.pdf">Descargar PDF</a></nav><h1
+id="tema-50-análisis-de-sistemas-modelización-conceptual-de-datos-técnicas-descriptivas-documentación">Tema
+50. Análisis de sistemas: modelización conceptual de datos. Técnicas
+descriptivas. Documentación</h1>
+<p><strong>Parada 5 · Despacho de dirección</strong> · Sigla del índice:
+<strong>A-M-T-D</strong> («Analizo, Modelo, Trazo, Documento»):
+Análisis, Modelización conceptual, Técnicas descriptivas,
+Documentación.</p>
+<p><em>Truco: «Lucía» es solo para recordar la historia; en el examen
+escribe «una alumna» y ningún nombre (anonimato, base 7.1.1.1).</em></p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li>1. Introducción</li>
+<li>2. Análisis de sistemas
+<ul>
+<li>2.1. Concepto y objetivos</li>
+<li>2.2. El análisis en el ciclo de vida</li>
+</ul></li>
+<li>3. Modelización conceptual de los datos
+<ul>
+<li>3.1. Niveles de abstracción</li>
+<li>3.2. Modelos de datos</li>
+</ul></li>
+<li>4. Técnicas descriptivas
+<ul>
+<li>4.1. Modelo entidad-relación
+<ul>
+<li>4.1.1. Entidades</li>
+<li>4.1.2. Relaciones</li>
+<li>4.1.3. Atributos</li>
+<li>4.1.4. Extensiones del modelo entidad-relación</li>
+<li>4.1.5. Proceso de creación del modelo conceptual</li>
+<li>4.1.6. Herramientas de modelización conceptual</li>
+</ul></li>
+<li>4.2. Otras técnicas descriptivas</li>
+</ul></li>
+<li>5. Documentación
+<ul>
+<li>5.1. Proceso de documentación</li>
+<li>5.2. Herramientas de documentación</li>
+</ul></li>
+<li>6. Aplicación en el aula</li>
+<li>7. Conclusión</li>
+<li>8. Bibliografía, webgrafía y normativa</li>
+</ul>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Vivimos en una sociedad digital en la que los datos son el activo más
+valioso de cualquier organización, también de un centro educativo. Antes
+de guardar un solo dato hay que entender qué información maneja la
+organización y cómo se relaciona: un error en esta fase arrastra
+problemas a todo el sistema. La modelización conceptual de datos
+describe esa realidad de forma independiente de cualquier tecnología,
+con un lenguaje que entienden tanto el equipo técnico como las personas
+usuarias.</p>
+<p>Pensemos en algo tan cotidiano como una nota: cuando una profesora
+pone un 8 a una alumna de 1.º de DAM, ese dato inicia un viaje por el
+sistema informático del instituto hasta llegar al móvil de su familia.
+En el despacho de dirección, al analizar la aplicación de notas, se
+descubre que una nota no existe sola: pertenece a una alumna, en un
+módulo, en una evaluación, la pone un profesor o profesora y la consulta
+una familia. El modelo conceptual dibuja todas estas entidades y
+relaciones antes de construir nada.</p>
+<p>Para ello, el tema se estructura en los siguientes apartados: el
+análisis de sistemas; la modelización conceptual de los datos; las
+técnicas descriptivas, en especial el modelo entidad-relación; la
+documentación; y, por último, su aplicación en el aula.</p>
+<h2 id="2-análisis-de-sistemas">2. Análisis de sistemas</h2>
+<h3 id="21-concepto-y-objetivos">2.1. Concepto y objetivos</h3>
+<p>El <strong>análisis de sistemas</strong> es la fase del desarrollo en
+la que se estudia el sistema actual y las necesidades de la organización
+para especificar <strong>qué</strong> debe hacer el nuevo sistema, sin
+decidir todavía <strong>cómo</strong>. Objetivos:</p>
+<ul>
+<li>Comprender el dominio del problema y la organización.</li>
+<li>Obtener y especificar los <strong>requisitos</strong> funcionales y
+no funcionales.</li>
+<li>Construir los <strong>modelos</strong> del sistema: de
+<strong>datos</strong> (este tema), de <strong>procesos</strong> o
+tratamientos (tema 49) y, en el enfoque orientado a objetos, de clases y
+casos de uso (tema 56).</li>
+<li>Validar los modelos con las personas usuarias.</li>
+</ul>
+<p>Técnicas de obtención de información: entrevistas, cuestionarios,
+observación, revisión de documentos, reuniones JAD (diseño conjunto de
+aplicaciones) y prototipos.</p>
+<h3 id="22-el-análisis-en-el-ciclo-de-vida">2.2. El análisis en el ciclo
+de vida</h3>
+<p>El análisis sigue al estudio de viabilidad y precede al diseño (tema
+48). En <strong>Métrica v3</strong>, corresponde al proceso
+<strong>ASI</strong> (Análisis del Sistema de Información), cuyas
+actividades incluyen definir el sistema, establecer los requisitos,
+identificar los subsistemas, <strong>elaborar el modelo de
+datos</strong> y el de procesos, definir las interfaces y validar el
+análisis. El modelo conceptual obtenido se transforma después en el
+<strong>modelo lógico</strong> relacional en el diseño (tema 53).</p>
+<h2 id="3-modelización-conceptual-de-los-datos">3. Modelización
+conceptual de los datos</h2>
+<h3 id="31-niveles-de-abstracción">3.1. Niveles de abstracción</h3>
+<p>La arquitectura <strong>ANSI/SPARC</strong> (1975) distingue tres
+niveles para describir los datos:</p>
+<ul>
+<li><strong>Externo</strong>: la visión de cada grupo de personas
+usuarias.</li>
+<li><strong>Conceptual</strong>: la descripción global de todos los
+datos de la organización y sus relaciones,
+<strong>independiente</strong> del sistema gestor y del hardware.</li>
+<li><strong>Interno</strong> o físico: cómo se almacenan.</li>
+</ul>
+<p>La modelización conceptual trabaja en el nivel conceptual y busca
+representar fielmente la realidad, de forma comprensible y estable.</p>
+<h3 id="32-modelos-de-datos">3.2. Modelos de datos</h3>
+<p>Un <strong>modelo de datos</strong> es un conjunto de conceptos,
+reglas y notaciones para describir los datos (estructura), sus
+relaciones, sus restricciones de integridad y, a veces, sus
+operaciones.</p>
+<ul>
+<li><strong>Modelos conceptuales</strong>: de alto nivel, para el
+análisis: <strong>entidad-relación</strong> (Chen, 1976) y su versión
+extendida, y los diagramas de clases UML.</li>
+<li><strong>Modelos lógicos</strong>: dependen del tipo de sistema
+gestor: <strong>relacional</strong> (Codd, 1970), jerárquico, en red,
+orientado a objetos y modelos NoSQL (documentos, clave-valor, columnas y
+grafos).</li>
+<li><strong>Modelos físicos</strong>: estructuras de almacenamiento e
+índices (tema 55).</li>
+</ul>
+<h2 id="4-técnicas-descriptivas">4. Técnicas descriptivas</h2>
+<h3 id="41-modelo-entidad-relación">4.1. Modelo entidad-relación</h3>
+<p>Propuesto por <strong>Peter Chen</strong> en 1976, es la técnica más
+utilizada para el modelo conceptual. Representa la realidad mediante
+entidades, relaciones y atributos en un <strong>diagrama
+entidad-relación</strong> (DER).</p>
+<h4 id="411-entidades">4.1.1. Entidades</h4>
+<p>Una <strong>entidad</strong> es un objeto real o abstracto del que
+interesa guardar información y que se distingue de los demás: Alumna o
+Alumno, Módulo, Profesorado, Evaluación. Se representa con un
+<strong>rectángulo</strong>.</p>
+<ul>
+<li>Un <strong>tipo de entidad</strong> agrupa todas las ocurrencias con
+las mismas características; cada <strong>ocurrencia</strong> es un
+elemento concreto.</li>
+<li><strong>Entidad fuerte</strong>: existe por sí misma.</li>
+<li><strong>Entidad débil</strong>: depende de otra para existir (doble
+rectángulo); su dependencia puede ser <strong>de existencia</strong> o
+<strong>de identificación</strong>. Por ejemplo, la Evaluación de un
+curso concreto.</li>
+</ul>
+<h4 id="412-relaciones">4.1.2. Relaciones</h4>
+<p>Una <strong>relación</strong> es una asociación entre entidades: un
+profesor o profesora <em>imparte</em> un módulo; una alumna
+<em>obtiene</em> una nota en un módulo. Se representa con un
+<strong>rombo</strong>.</p>
+<ul>
+<li><strong>Grado</strong>: número de entidades que participan:
+<strong>unaria</strong> o reflexiva (una entidad consigo misma),
+<strong>binaria</strong> (la más habitual), <strong>ternaria</strong> o
+de grado mayor.</li>
+<li><strong>Cardinalidad</strong> o tipo de correspondencia: número
+máximo de ocurrencias de una entidad asociadas a otra:
+<strong>1:1</strong>, <strong>1:N</strong> y <strong>N:M</strong>.</li>
+<li><strong>Participación</strong> o cardinalidades mínima y máxima de
+cada entidad, como (0,1), (1,1), (0,N) o (1,N). Una alumna puede estar
+matriculada en (1,N) módulos y un módulo tiene (0,N) estudiantes.</li>
+<li>Las relaciones también pueden tener <strong>atributos</strong>: la
+nota es un atributo de la relación entre Alumna y Módulo (con la
+Evaluación).</li>
+</ul>
+<h4 id="413-atributos">4.1.3. Atributos</h4>
+<p>Un <strong>atributo</strong> es una propiedad de una entidad o
+relación (elipse o círculo), con un <strong>dominio</strong> de valores
+posibles.</p>
+<ul>
+<li><strong>Identificador</strong> o <strong>clave</strong>: atributo o
+conjunto de atributos que identifica cada ocurrencia de forma única
+(subrayado), como el NIA; puede haber <strong>claves candidatas</strong>
+y <strong>alternativas</strong>.</li>
+<li><strong>Simples</strong> o <strong>compuestos</strong> (dirección:
+calle, número, código postal).</li>
+<li><strong>Monovaluados</strong> o <strong>multivaluados</strong>
+(varios teléfonos de contacto).</li>
+<li><strong>Obligatorios</strong> u <strong>opcionales</strong>.</li>
+<li><strong>Derivados</strong>: se calculan a partir de otros (la nota
+media, la edad).</li>
+</ul>
+<h4 id="414-extensiones-del-modelo-entidad-relación">4.1.4. Extensiones
+del modelo entidad-relación</h4>
+<p>El <strong>modelo entidad-relación extendido</strong> (EER)
+añade:</p>
+<ul>
+<li><strong>Generalización y especialización</strong> (jerarquías
+<strong>es un</strong>, con un triángulo): la entidad Persona se
+especializa en Estudiante, Profesorado y Familia. Pueden ser
+<strong>totales o parciales</strong> y <strong>exclusivas o
+solapadas</strong>, y los subtipos <strong>heredan</strong> los
+atributos del supertipo.</li>
+<li><strong>Agregación</strong>: una relación se trata como una entidad
+para relacionarla con otra.</li>
+<li><strong>Restricciones</strong> entre relaciones: exclusividad,
+inclusión y exclusión.</li>
+<li><strong>Dimensión temporal</strong> de los datos.</li>
+</ul>
+<h4 id="415-proceso-de-creación-del-modelo-conceptual">4.1.5. Proceso de
+creación del modelo conceptual</h4>
+<ol type="1">
+<li>Estudiar los requisitos y el <strong>enunciado</strong> o el dominio
+del problema.</li>
+<li><strong>Identificar las entidades</strong> (suelen ser los
+sustantivos importantes).</li>
+<li><strong>Identificar las relaciones</strong> (suelen ser los verbos)
+y su grado.</li>
+<li>Determinar las <strong>cardinalidades</strong> y
+participaciones.</li>
+<li>Identificar los <strong>atributos</strong> y los
+<strong>identificadores</strong>.</li>
+<li>Detectar <strong>jerarquías</strong> y entidades débiles.</li>
+<li>Dibujar el <strong>diagrama</strong> y comprobar que no hay
+redundancias.</li>
+<li><strong>Validar</strong> el modelo con las personas usuarias y
+documentar las restricciones que el diagrama no recoge.</li>
+</ol>
+<p>Se puede seguir una estrategia <strong>descendente</strong> (de lo
+general a lo concreto), <strong>ascendente</strong>, <strong>de dentro
+hacia fuera</strong> o <strong>mixta</strong>.</p>
+<h4 id="416-herramientas-de-modelización-conceptual">4.1.6. Herramientas
+de modelización conceptual</h4>
+<p>Herramientas CASE y de diagramación (tema 58): <strong>MySQL
+Workbench</strong>, <strong>Oracle SQL Developer Data Modeler</strong>,
+<strong>draw.io</strong> (diagrams.net), <strong>Lucidchart</strong>,
+<strong>DIA</strong>, <strong>ERDPlus</strong>, StarUML y Visual
+Paradigm. Algunas generan automáticamente el modelo lógico y el código
+SQL, aplicando la <strong>ingeniería directa</strong>, o reconstruyen el
+modelo desde una base de datos existente (<strong>ingeniería
+inversa</strong>).</p>
+<h3 id="42-otras-técnicas-descriptivas">4.2. Otras técnicas
+descriptivas</h3>
+<ul>
+<li><strong>Notaciones alternativas</strong> del diagrama
+entidad-relación: la de <strong>Chen</strong> (rombos para las
+relaciones), la de <strong>pata de gallo</strong> (<em>crow's foot</em>,
+de Martin) y la de <strong>Barker</strong>, muy usadas en las
+herramientas.</li>
+<li><strong>Diagramas de clases UML</strong>, que en el enfoque
+orientado a objetos sustituyen al diagrama entidad-relación (tema
+56).</li>
+<li><strong>Diccionario de datos</strong>: descripción textual de cada
+entidad, atributo, dominio y relación.</li>
+<li><strong>Normalización</strong>, que se aplica ya en el diseño lógico
+(tema 53) para eliminar redundancias.</li>
+</ul>
+<h2 id="5-documentación">5. Documentación</h2>
+<h3 id="51-proceso-de-documentación">5.1. Proceso de documentación</h3>
+<p>La documentación del modelo conceptual forma parte de la
+<strong>especificación del análisis</strong> y debe permitir que otra
+persona entienda y mantenga el modelo. Incluye:</p>
+<ul>
+<li>El <strong>diagrama entidad-relación</strong> completo.</li>
+<li>El <strong>diccionario de datos</strong>: para cada entidad, su
+descripción, atributos, identificador y volumen estimado; para cada
+atributo, su dominio, si es obligatorio y su descripción; para cada
+relación, sus entidades, grado, cardinalidades y atributos.</li>
+<li>Las <strong>restricciones semánticas</strong> que el diagrama no
+puede expresar (por ejemplo, que una nota esté entre 0 y 10).</li>
+<li>Las <strong>decisiones</strong> tomadas y sus razones, y el
+<strong>control de versiones</strong> del modelo.</li>
+<li>La <strong>validación</strong> firmada o aprobada por las personas
+usuarias.</li>
+</ul>
+<p>En Métrica v3, el modelo de datos es un producto del proceso ASI y
+debe cumplir las normas de documentación del proyecto.</p>
+<h3 id="52-herramientas-de-documentación">5.2. Herramientas de
+documentación</h3>
+<ul>
+<li>Las propias <strong>herramientas CASE</strong>, que generan informes
+y el diccionario de datos a partir del modelo.</li>
+<li>Procesadores de texto y wikis, y documentación como código en
+<strong>Markdown</strong> con control de versiones en
+<strong>Git</strong>.</li>
+<li>Generadores de documentación de bases de datos (como SchemaSpy) a
+partir del esquema.</li>
+<li>Plantillas normalizadas del proyecto y, en su caso, de la
+metodología.</li>
+</ul>
+<h2 id="6-aplicación-en-el-aula">6. Aplicación en el aula</h2>
+<p>Estos contenidos se trabajan en los módulos 0484 Bases de Datos y
+0487 Entornos de Desarrollo de DAM y DAW, y 0372 Gestión de Bases de
+Datos de ASIR. Los llevo al aula con la situación de aprendizaje que
+recorre todo el temario, «El instituto necesita una aplicación de
+notas», en la que el alumnado entrevista al «cliente» (el profesorado y
+una familia), identifica las entidades, relaciones y atributos de la
+aplicación, dibuja el diagrama entidad-relación extendido con la
+jerarquía de personas y la nota como atributo de la relación entre
+estudiante, módulo y evaluación, lo dibuja también con una herramienta
+CASE y redacta su diccionario de datos con las restricciones. La
+evaluación es continua y formativa, con rúbrica, autoevaluación y
+coevaluación a partir de los resultados de aprendizaje y criterios de
+evaluación del módulo, y la inclusión se atiende con los principios del
+Diseño Universal para el Aprendizaje (DUA) y las medidas del Decreto
+104/2018 y la Orden 20/2019: enunciados graduados, plantillas del
+diccionario y ampliación con la transformación al modelo relacional.</p>
+<h2 id="7-conclusión">7. Conclusión</h2>
+<p>Como hemos visto, el análisis de sistemas especifica qué debe hacer
+el sistema, y la modelización conceptual describe sus datos en el nivel
+conceptual, independiente de la tecnología, sobre todo con el modelo
+entidad-relación de Chen y sus extensiones, siguiendo un proceso
+ordenado y con herramientas CASE, y documentándolo con el diagrama, el
+diccionario de datos y las restricciones. Este tema no puede entenderse
+de forma aislada: forma parte del ciclo de vida y de metodologías como
+Métrica v3 (tema 48), se complementa con el diseño de funciones (tema
+52) y con el análisis orientado a objetos (tema 56), y sus entidades
+acaban convertidas en estructuras de datos y clases en el aula de
+programación (temas 11 y 27), donde la nota de la alumna se guarda antes
+de viajar al móvil de su familia. Para nuestro alumnado de Formación
+Profesional, dominar estos contenidos es una competencia clave para su
+empleabilidad en un sector en constante evolución, como se trabaja en
+los módulos de Bases de Datos y Entornos de Desarrollo de DAM y DAW,
+porque saber traducir lo que pide un cliente a un modelo claro es lo que
+distingue a un buen analista. Como reflexión personal, entrevistar a un
+cliente real, aunque sea un compañero o compañera de clase en ese papel,
+enseña al alumnado que el análisis empieza por escuchar.</p>
+<h2 id="8-bibliografía-webgrafía-y-normativa">8. Bibliografía, webgrafía
+y normativa</h2>
+<ul>
+<li>Chen, P. P. (1976). «The Entity-Relationship Model: Toward a Unified
+View of Data». <em>ACM Transactions on Database Systems</em>.</li>
+<li>Elmasri, R.; Navathe, S. B. <em>Fundamentos de sistemas de bases de
+datos</em>. Pearson.</li>
+<li>De Miguel, A.; Piattini, M.; Marcos, E. <em>Diseño de bases de datos
+relacionales</em>. Ra-Ma.</li>
+<li>Silberschatz, A.; Korth, H. F.; Sudarshan, S. <em>Fundamentos de
+bases de datos</em>. McGraw-Hill.</li>
+<li>Métrica versión 3: proceso ASI y técnica del modelo entidad-relación
+extendido (administracionelectronica.gob.es).</li>
+<li>Ley Orgánica 2/2006, de Educación, modificada por la Ley Orgánica
+3/2020 (LOMLOE).</li>
+<li>Ley Orgánica 3/2022, de ordenación e integración de la Formación
+Profesional; RD 659/2023.</li>
+<li>Decreto 104/2018, de equidad e inclusión en el sistema educativo
+valenciano, y Orden 20/2019, de organización de la respuesta educativa
+para la inclusión.</li>
+<li>RD 1629/2009 (ASIR), RD 450/2010 (DAM), RD 686/2010 (DAW) y RD
+405/2023; currículos de la Comunitat Valenciana.</li>
+</ul>
+<h2 id="esquema-para-memorizar">Esquema para memorizar</h2>
+<ol type="1">
+<li><strong>IES</strong> · I: datos = activo; entender antes de guardar
+· E: una nota pertenece a una alumna, en un módulo, en una evaluación,
+la pone el profesorado y la ve la familia · S: A-M-T-D.</li>
+<li><strong>Análisis</strong>: qué y no cómo · comprender, requisitos,
+modelos de datos y procesos, validar · entrevistas, cuestionarios,
+observación, JAD, prototipos · Métrica v3: proceso ASI.</li>
+<li><strong>Modelización conceptual</strong>: ANSI/SPARC: externo,
+conceptual, interno · modelo de datos = estructura + relaciones +
+restricciones · conceptuales (ER, UML), lógicos (relacional de Codd
+1970, NoSQL), físicos.</li>
+<li><strong>Técnicas</strong>: ER de Chen 1976 · entidad (rectángulo),
+fuerte/débil (existencia, identificación) · relación (rombo), grado
+unaria/binaria/ternaria, cardinalidad 1:1, 1:N, N:M, participación
+(0,1), (1,N), atributos de relación · atributos (elipse), identificador
+subrayado, simple/compuesto, mono/multivaluado, derivado · EER:
+generalización/especialización (total/parcial, exclusiva/solapada),
+agregación, restricciones · proceso en 8 pasos · Workbench, Data
+Modeler, draw.io, ERDPlus · Chen, pata de gallo, Barker, UML,
+diccionario de datos.</li>
+<li><strong>Documentación</strong>: diagrama + diccionario +
+restricciones + decisiones + versiones + validación · CASE, Markdown y
+Git, SchemaSpy, plantillas.</li>
+<li><strong>Aplicación en el aula</strong>: 0484, 0487, 0372 ·
+entrevista al cliente, ER extendido de la aplicación de notas,
+herramienta CASE y diccionario · rúbrica, autoevaluación y coevaluación
+· DUA (Decreto 104/2018, Orden 20/2019).</li>
+<li><strong>FIN</strong> · F: análisis, modelo conceptual, ER,
+documentación · I: 48 → 52 → 56 → 11/27 · N: traducir al cliente, buen
+analista + reflexión: el análisis empieza por escuchar.</li>
+</ol>
+</body></html>

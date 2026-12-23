@@ -16,12 +16,12 @@
 | 27 | [Programación orientada a objetos. Objetos. Clases. Herencia. Polimorfismo. Lenguajes.](temas/tema-27.md) | [Descargar](temas/pdf/tema-27.pdf) |
 | 29 | [Utilidades para el desarrollo y prueba de programas. Compiladores. Intérpretes. Depuradores.](temas/tema-29.md) | [Descargar](temas/pdf/tema-29.pdf) |
 | 30 | [Prueba y documentación de programas. Técnicas.](temas/tema-30.md) | [Descargar](temas/pdf/tema-30.pdf) |
-| 48 | Ingeniería del software. Ciclo de desarrollo del software. Tipos de ciclos de desarrollo. Metodologías de desarrollo. Características distintivas de las principales metodologías de desarrollo utilizadas en la Unión Europea. | Próximamente |
-| 50 | Análisis de sistemas: Modelización conceptual de datos. Técnicas descriptivas. Documentación. | Próximamente |
-| 52 | Diseño lógico de funciones. Definición de funciones. Descomposición modular. Técnicas descriptivas. Documentación. | Próximamente |
-| 56 | Análisis y diseño orientado a objetos. | Próximamente |
-| 57 | Calidad del software. Factores y métricas. Estrategias de prueba. | Próximamente |
-| 59 | Gestión y control de proyectos informáticos. Estimación de recursos. Planificación temporal y organizativa. Seguimiento. | Próximamente |
+| 48 | [Ingeniería del software. Ciclo de desarrollo del software. Tipos de ciclos de desarrollo. Metodologías de desarrollo. Características distintivas de las principales metodologías de desarrollo utilizadas en la Unión Europea.](temas/tema-48.md) | [Descargar](temas/pdf/tema-48.pdf) |
+| 50 | [Análisis de sistemas: Modelización conceptual de datos. Técnicas descriptivas. Documentación.](temas/tema-50.md) | [Descargar](temas/pdf/tema-50.pdf) |
+| 52 | [Diseño lógico de funciones. Definición de funciones. Descomposición modular. Técnicas descriptivas. Documentación.](temas/tema-52.md) | [Descargar](temas/pdf/tema-52.pdf) |
+| 56 | [Análisis y diseño orientado a objetos.](temas/tema-56.md) | [Descargar](temas/pdf/tema-56.pdf) |
+| 57 | [Calidad del software. Factores y métricas. Estrategias de prueba.](temas/tema-57.md) | [Descargar](temas/pdf/tema-57.pdf) |
+| 59 | [Gestión y control de proyectos informáticos. Estimación de recursos. Planificación temporal y organizativa. Seguimiento.](temas/tema-59.md) | [Descargar](temas/pdf/tema-59.pdf) |
 | 61 | [Redes y servicios de comunicaciones.](temas/tema-61.md) | [Descargar](temas/pdf/tema-61.pdf) |
 | 62 | [Arquitecturas de sistemas de comunicaciones. Arquitecturas basadas en niveles. Estándares.](temas/tema-62.md) | [Descargar](temas/pdf/tema-62.pdf) |
 | 63 | [Funciones y servicios del nivel físico. Tipos y medios de transmisión. Adaptación al medio de transmisión. Limitaciones a la transmisión. Estándares.](temas/tema-63.md) | [Descargar](temas/pdf/tema-63.pdf) |
