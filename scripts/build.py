@@ -8,6 +8,7 @@ import html, pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMAS = ROOT / "temas"
 BLOQUES = [
+    ("Fundamentos", [1]),
     ("Programación", [11, 12, 23, 24, 25, 26, 27, 29, 30]),
     ("Redes", [61, 62, 63, 64, 65, 66, 67, 68, 69, 72]),
     ("Ingeniería del software", [48, 50, 52, 56, 57, 59]),

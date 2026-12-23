@@ -2,6 +2,7 @@
 
 | Nº | Tema | PDF |
 | --- | --- | --- |
+| 1 | [Representación y comunicación de la información.](temas/tema-1.md) | [Descargar](temas/pdf/tema-1.pdf) |
 | 11 | [Organización lógica de los datos. Estructuras estáticas.](temas/tema-11.md) | [Descargar](temas/pdf/tema-11.pdf) |
 | 12 | [Organización lógica de los datos. Estructuras dinámicas.](temas/tema-12.md) | [Descargar](temas/pdf/tema-12.pdf) |
 | 23 | [Diseño de algoritmos. Técnicas descriptivas.](temas/tema-23.md) | [Descargar](temas/pdf/tema-23.pdf) |
